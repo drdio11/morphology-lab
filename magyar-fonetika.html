@@ -393,7 +393,7 @@ const FLEX_CONCEPTS = {
 };
 for (const q of BANK) if (FLEX_CONCEPTS[q.id]) q.concepts=FLEX_CONCEPTS[q.id];
 let session=[],index=0,score=0,mistakes=[],answered=false,selectedChoice=null,answeredCount=0;
-let examMode=false,examEarned=0,examPossible=0,examAnswered=0,examMistakes=[];
+let examMode=false,testMode=false,examEarned=0,examPossible=0,examAnswered=0,examMistakes=[];
 function normalise(v){return String(v??'').toLowerCase().trim().replace(/[.!?;:,]+$/g,'').replace(/\s+/g,' ');}
 function accepted(v,ans){const x=normalise(v);return (Array.isArray(ans)?ans:[ans]).some(a=>normalise(a)===x);}
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -484,7 +484,7 @@ BANK.push(...EXAM_GROUPS);
 const EXAM_TASKS = BANK.filter(q=>q.format==='examGroup');
 function shuffleItems(items,count=10){return shuffle(items).slice(0,count);}
 function startExamSimulation(){
- examMode=true;examEarned=0;examPossible=0;examAnswered=0;examMistakes=[];
+ testMode=false;examMode=true;examEarned=0;examPossible=0;examAnswered=0;examMistakes=[];
  const taskCount=3+Math.floor(Math.random()*4);
  const chosen=shuffle(EXAM_TASKS).slice(0,taskCount);
  session=chosen.map(task=>({...task,items:shuffleItems(task.items,10)}));
@@ -494,7 +494,7 @@ function startExamSimulation(){
  $('question-view').dataset.exam='true';renderQuestion();
 }
 function renderExamTask(q){
- $('topic-pill').textContent='VIZSGASZIMULÁCIÓ';$('format-pill').textContent='ÖSSZETETT FELADAT';
+ $('topic-pill').textContent=testMode?'TESZT':'VIZSGASZIMULÁCIÓ';$('format-pill').textContent='ÖSSZETETT FELADAT';
  $('counter').textContent='Nagyfeladat '+(index+1)+' / '+session.length;
  $('progress-fill').style.width=(index/session.length*100)+'%';
  $('question-title').textContent=q.title;
@@ -549,26 +549,41 @@ function examTextMatch(value,acceptedValues){
 }
 
 function startTest(){
- examMode=false;$('question-view').dataset.exam='false';
- const allowed=new Set(['grouping','syllable','transform','gap']);
- const pool=shuffle(BANK.filter(q=>q.format!=='examGroup'&&allowed.has(q.format)));
- const chosen=[],usedTopics=new Set();
- const words=q=>(q.prompt+' '+(q.passage||'')).toLocaleLowerCase('hu').match(/[a-záéíóöőúüű]{4,}/g)||[];
- for(const q of pool){
-  if(chosen.length>=6)break;
-  if(usedTopics.has(q.topic))continue;
-  const tokens=new Set(words(q));
-  const tooSimilar=chosen.some(existing=>{
-   const other=new Set(words(existing));
-   const common=[...tokens].filter(w=>other.has(w)).length;
-   return common>=2&&common/Math.max(1,Math.min(tokens.size,other.size))>=.35;
-  });
-  if(tooSimilar)continue;
-  chosen.push(q);usedTopics.add(q.topic);
+ testMode=true;examMode=true;examEarned=0;examPossible=0;examAnswered=0;examMistakes=[];
+ const groups=[
+  {category:'csoportosítás',tasks:EXAM_TASKS.filter(q=>q.id==='harmony')},
+  {category:'szótagolás',tasks:EXAM_TASKS.filter(q=>q.id==='syllable')},
+  {category:'átalakítás',tasks:EXAM_TASKS.filter(q=>['spelling','stemAlternation'].includes(q.id))},
+  {category:'hiányos szavak',tasks:EXAM_TASKS.filter(q=>['examBasics','examSpeechOrgans','examConsonants'].includes(q.id))}
+ ];
+ const chosen=[];
+ const shuffledGroups=shuffle(groups);
+ for(const group of shuffledGroups){
+  const task=shuffle(group.tasks)[0];
+  if(task)chosen.push({...task,testCategory:group.category,items:shuffleItems(task.items,8)});
  }
- if(chosen.length<3){alert('Jelenleg nincs elegendő, egymástól kellően eltérő feladat a teszt összeállításához.');return;}
- session=chosen;index=0;score=0;mistakes=[];answered=false;answeredCount=0;
- $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();
+ // A teszt 3–6 nagyfeladatból áll; a hasonló feladattípusokból legfeljebb
+ // egyet választunk, a hiányos szavas blokk pedig különböző témákból jöhet.
+ const extras=shuffle([
+  ...EXAM_TASKS.filter(q=>['examBasics','examSpeechOrgans','examConsonants'].includes(q.id)),
+  ...EXAM_TASKS.filter(q=>q.id==='stemAlternation'||q.id==='spelling')
+ ]);
+ for(const task of extras){
+  if(chosen.length>=6)break;
+  if(chosen.some(x=>x.id===task.id))continue;
+  const category=groups.find(g=>g.tasks.some(t=>t.id===task.id))?.category;
+  const sameCategoryCount=chosen.filter(x=>x.testCategory===category).length;
+  if(sameCategoryCount>=2)continue;
+  if(chosen.some(x=>x.topic===task.topic&&category!=='hiányos szavak'))continue;
+  chosen.push({...task,testCategory:category,items:shuffleItems(task.items,8)});
+ }
+ const sessionTasks=shuffle(chosen).slice(0,3+Math.floor(Math.random()*4));
+ if(sessionTasks.length<3){alert('Jelenleg nincs elegendő különböző nagyfeladat a teszt összeállításához.');return;}
+ session=sessionTasks;
+ examPossible=session.reduce((sum,t)=>sum+t.items.length*(t.id==='pronunciation'?2:t.id==='spellingDiagnosis'?3:1),0);
+ index=0;score=0;mistakes=[];answered=false;answeredCount=0;
+ $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');
+ $('question-view').dataset.exam='true';renderQuestion();
 }
 function startSession(forceTen=false){
  if($('format-select').value==='exam'){startExamSimulation();return;}
@@ -664,7 +679,7 @@ function checkAnswer(){
  f.innerHTML='<strong>'+(ok?'✓ Helyes válasz!':'✕ Nem egészen. A megoldás / fontos szempontok:')+'</strong>'+(q.format==='grouping'?detail:(ok?'':'<div><b>'+esc(correctText(q))+'</b></div>'))+'<div style="margin-top:5px">'+esc(q.explanation||'')+'</div>';
  $('answer-area').querySelectorAll('button,textarea').forEach(x=>x.disabled=true);$('check-btn').classList.add('hidden');$('next-btn').classList.remove('hidden');
 }
-function nextQuestion(){if(index<session.length-1){index++;renderQuestion();}else if(examMode)finishExamSimulation();else finishSession();}
+function nextQuestion(){if(index<session.length-1){index++;renderQuestion();}else if(testMode)finishTest();else if(examMode)finishExamSimulation();else finishSession();}
 function skipQuestion(){if(examMode){if(!answered){const q=session[index];examAnswered+=q.items.length;const skipped=q.items.map(item=>({word:item.word,user:'Kihagyva',answer:q.id==='pronunciation'?item.pron+' / '+item.rule[0]:(q.id==='syllable'?item.answer:item.answer),earned:0,possible:q.id==='pronunciation'?2:q.id==='spellingDiagnosis'?3:1,task:q.title}));examMistakes.push(...skipped);}nextQuestion();return;}if(!answered)mistakes.push({q:session[index],user:'Kihagyva'});nextQuestion();}
 function finishSession(){
  $('question-view').classList.add('hidden');$('summary-view').classList.remove('hidden');$('progress-fill').style.width='100%';
@@ -684,6 +699,18 @@ function finishExamSimulation(){
  const review=examMistakes.length?'<div class="review"><h3 style="font-size:14px">Javítandó részfeladatok ('+examMistakes.length+')</h3>'+examMistakes.map(m=>'<div class="review-item"><strong>'+esc(m.task)+' · '+esc(m.word)+'</strong><span>Saját válasz: '+esc(m.user)+'</span><div class="review-answer">Elvárt válasz: '+esc(m.answer)+'</div></div>').join('')+'</div>':'';
  $('summary-view').innerHTML='<div class="score" style="--angle:'+pct*3.6+'deg"><strong>'+pct+'%</strong></div><h2>Vizsgaszimuláció – eredmény</h2><p>'+examEarned+' / '+examPossible+' pont · '+examAnswered+' részfeladat</p><div class="result-stats"><div class="result-stat"><strong>'+examEarned+' / '+examPossible+'</strong><span>Ez a vizsgaszimuláció</span></div><div class="result-stat"><strong>'+pct+'%</strong><span>Elért százalék</span></div><div class="result-stat"><strong>'+examMistakes.length+'</strong><span>Javítandó részfeladat</span></div></div><div class="summary-section"><h3>Összesített statisztika – minden korábbi gyakorlás</h3><div class="result-stats"><div class="result-stat"><strong>'+(global.sessions||0)+'</strong><span>Gyakorlások</span></div><div class="result-stat"><strong>'+(global.answered||0)+'</strong><span>Megválaszolt kérdések</span></div><div class="result-stat"><strong>'+(global.answered?totalPct+'%':'—')+'</strong><span>Összesített pontosság</span></div></div></div><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap"><button class="primary" id="retry-btn">Új vizsgaszimuláció →</button><button class="quiet" id="back-btn">Vissza a beállításokhoz</button></div>'+review;
  $('retry-btn').addEventListener('click',startExamSimulation);$('back-btn').addEventListener('click',()=>{$('summary-view').classList.add('hidden');$('welcome-view').classList.remove('hidden');});
+}
+ 
+function finishTest(){
+ $('question-view').classList.add('hidden');$('summary-view').classList.remove('hidden');$('progress-fill').style.width='100%';
+ saveStats(examEarned,examPossible);
+ const pct=examPossible?examEarned/examPossible:0;
+ const grade=Math.max(1,Math.min(10,1+Math.round(pct*9)));
+ const passed=grade>4;
+ const global=getStats();const totalPct=global.answered?Math.round((global.correct||0)/global.answered*100):0;
+ const review=examMistakes.length?'<div class="review"><h3 style="font-size:14px">Javítandó részfeladatok ('+examMistakes.length+')</h3>'+examMistakes.map(m=>'<div class="review-item"><strong>'+esc(m.task)+' · '+esc(m.word)+'</strong><span>Saját válasz: '+esc(m.user)+'</span><div class="review-answer">Elvárt válasz: '+esc(m.answer)+'</div></div>').join('')+'</div>':'';
+ $('summary-view').innerHTML='<div class="score" style="--angle:'+Math.round(pct*360)+'deg"><strong>'+grade+'</strong></div><h2>Teszt eredménye – '+(passed?'Sikeres':'Sikertelen')+'</h2><p>Jegy: <b>'+grade+'</b> / 10 · '+examEarned+' / '+examPossible+' tudáspont · '+examAnswered+' részfeladat</p><div class="result-stats"><div class="result-stat"><strong>1 pont</strong><span>Megjelenés</span></div><div class="result-stat"><strong>'+Math.round(pct*100)+'%</strong><span>Tudáspont</span></div><div class="result-stat"><strong>'+(passed?'Átment':'Megbukott')+'</strong><span>Minősítés</span></div></div><p style="max-width:680px;margin:12px auto;color:#6c7690;font-size:11px;line-height:1.6">A jegy számítása: 1 automatikus pont a megjelenésért + legfeljebb 9 pont a tudásért. Az 5–10-es jegy átmenő, az 1–4-es elégtelen.</p><div class="summary-section"><h3>Összesített statisztika – minden korábbi gyakorlás</h3><div class="result-stats"><div class="result-stat"><strong>'+(global.sessions||0)+'</strong><span>Gyakorlások</span></div><div class="result-stat"><strong>'+(global.answered||0)+'</strong><span>Megválaszolt pontok</span></div><div class="result-stat"><strong>'+(global.answered?totalPct+'%':'—')+'</strong><span>Összesített pontosság</span></div></div></div><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap"><button class="primary" id="retry-btn">Új teszt →</button><button class="quiet" id="back-btn">Vissza a beállításokhoz</button></div>'+review;
+ $('retry-btn').addEventListener('click',startTest);$('back-btn').addEventListener('click',()=>{$('summary-view').classList.add('hidden');$('welcome-view').classList.remove('hidden');});
 }
 
 function startMistakes(){examMode=false;session=shuffle([...new Map(mistakes.map(m=>[m.q.id,m.q])).values()]);index=0;score=0;mistakes=[];answered=false;answeredCount=0;$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();}
