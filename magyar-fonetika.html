@@ -420,7 +420,7 @@ const EXAM_TASKS = [
  ]},
  {id:'harmony',title:'Magánhangzó-harmónia',instruction:'Állapítsd meg minden szó hangrendjét: magas, mély vagy vegyes. Minden helyes besorolás 1 pont.',items:[
   ...['tükör','erdő','füzet','gyümölcs','szekrény','szőlő','felhő','üveg','kesztyű','színész'].map(word=>({word,answer:'magas'})),
-  ...['ablak','asztal','kapu','virág','papír','autó','szabály','madár','szomszéd?','ország'].map(word=>({word,answer:word==='szomszéd?'?'vegyes':'mély'})),
+  ...['ablak','asztal','kapu','virág','papír','autó','szabály','madár','ország','udvar'].map(word=>({word,answer:'mély'})),
   ...['ceruza','sofőr','kávé','telefon','radír','harmónia','citrom','pizsama','parfüm','opera'].map(word=>({word,answer:['ceruza','sofőr','kávé','telefon','radír','harmónia','citrom','pizsama','parfüm','opera'].includes(word)?'vegyes':'vegyes'}))
  ]},
  {id:'spelling',title:'Helyesírási alak visszaállítása',instruction:'Írd le a helyes helyesírású alakot. Minden helyes szó 1 pont.',items:[
@@ -435,7 +435,7 @@ const EXAM_TASKS = [
   {word:'dijó',status:'hibás',answer:'dió',reason:['hiátus','hiátustöltő j téves jelölése','a kiejtés megtévesztő','j betoldása']},
   {word:'teja',status:'hibás',answer:'tea',reason:['hiátus','hiátustöltő j téves jelölése','a kiejtés megtévesztő','j betoldása']},
   {word:'ajtó',status:'helyes',answer:'ajtó',reason:['helyes íráskép','nincs hiba','szabályos írásmód']},
-  {word:'kijes',status:'hibás',answer:'kies',reason:['j betoldása','hiátus','kiejtés szerinti tévesztés']},
+  {word:'pijóca',status:'hibás',answer:'pióca',reason:['j betoldása','hiátus','kiejtés szerinti tévesztés']},
   {word:'tojás',status:'helyes',answer:'tojás',reason:['helyes íráskép','nincs hiba','szabályos írásmód']},
   {word:'sijel',status:'hibás',answer:'síel',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']},
   {word:'rádijó',status:'hibás',answer:'rádió',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']},
@@ -479,14 +479,19 @@ function renderExamTask(q){
  $('topic-pill').textContent='VIZSGASZIMULÁCIÓ';$('format-pill').textContent='ÖSSZETETT FELADAT';
  $('counter').textContent='Nagyfeladat '+(index+1)+' / '+session.length;
  $('progress-fill').style.width=(index/session.length*100)+'%';
- $('question-title').textContent=q.title;$('question-note').textContent='10 részfeladat · '+(q.id==='pronunciation'?'20 pont': '10 pont');
+ $('question-title').textContent=q.title;
+ const pointsPerItem=q.id==='pronunciation'?2:q.id==='spellingDiagnosis'?3:1;
+ $('question-note').textContent=q.items.length+' részfeladat · '+(q.items.length*pointsPerItem)+' pont';
  let rows='';
  q.items.forEach((item,i)=>{
   if(q.id==='pronunciation'){
    rows+='<div class="exam-row"><div class="exam-word">'+(i+1)+'. '+esc(item.word)+'</div><div><label class="exam-label" for="exam-a-'+i+'">Kiejtés</label><input id="exam-a-'+i+'" data-exam-answer="pron" data-index="'+i+'" placeholder="Pl. halgat"></div><div><label class="exam-label" for="exam-b-'+i+'">Hangtörvény</label><input id="exam-b-'+i+'" data-exam-answer="rule" data-index="'+i+'" placeholder="A szabály neve"></div></div>';
+  }else if(q.id==='spellingDiagnosis'){
+   rows+='<div class="exam-row diagnosis-row"><div class="exam-word">'+(i+1)+'. '+esc(item.word)+'</div><div><label class="exam-label" for="exam-s-'+i+'">Helyes vagy hibás?</label><input id="exam-s-'+i+'" data-exam-answer="status" data-index="'+i+'" placeholder="hibás / helyes"></div><div><label class="exam-label" for="exam-c-'+i+'">Javított alak</label><input id="exam-c-'+i+'" data-exam-answer="correction" data-index="'+i+'" placeholder="Helyes íráskép"></div><div><label class="exam-label" for="exam-r-'+i+'">Miért?</label><input id="exam-r-'+i+'" data-exam-answer="reason" data-index="'+i+'" placeholder="Hiba oka / szabály"></div></div>';
   }else{
-   const placeholder=q.id==='syllable'?'Pl. más-sal-hang-zó':q.id==='harmony'?'magas / mély / vegyes':'Helyes alak';
-   rows+='<div class="exam-row single"><div class="exam-word">'+(i+1)+'. '+esc(item.word)+'</div><div><label class="exam-label" for="exam-a-'+i+'">'+(q.id==='syllable'?'Szótagolás':q.id==='harmony'?'Hangrend':'Helyes alak')+'</label><input id="exam-a-'+i+'" data-exam-answer="main" data-index="'+i+'" placeholder="'+placeholder+'"></div></div>';
+   const label=q.id==='syllable'?'Szótagolás':q.id==='harmony'?'Hangrend':q.id==='consonantRules'?'Mássalhangzótörvény':q.id==='stemAlternation'?'Helyes toldalékos alak':'Helyes alak';
+   const placeholder=q.id==='syllable'?'Pl. más-sal-hang-zó':q.id==='harmony'?'magas / mély / vegyes':q.id==='consonantRules'?'Pl. összeolvadás':q.id==='stemAlternation'?'Írd le a helyes alakot':'Helyes alak';
+   rows+='<div class="exam-row single"><div class="exam-word">'+(i+1)+'. '+esc(item.word)+'</div><div><label class="exam-label" for="exam-a-'+i+'">'+label+'</label><input id="exam-a-'+i+'" data-exam-answer="main" data-index="'+i+'" placeholder="'+placeholder+'"></div></div>';
   }
  });
  $('answer-area').innerHTML='<div class="exam-task-intro">'+esc(q.instruction)+'</div><div class="exam-grid">'+rows+'</div>';
@@ -494,20 +499,26 @@ function renderExamTask(q){
 function checkExamTask(q){
  const inputs=[...$('answer-area').querySelectorAll('[data-exam-answer]')];
  let earned=0,possible=0,details=[];
+ const get=(i,key)=>inputs.find(el=>el.dataset.index===String(i)&&el.dataset.examAnswer===key)?.value||'';
  q.items.forEach((item,i)=>{
   if(q.id==='pronunciation'){
-   const pron=inputs.find(el=>el.dataset.index===String(i)&&el.dataset.examAnswer==='pron')?.value||'';
-   const rule=inputs.find(el=>el.dataset.index===String(i)&&el.dataset.examAnswer==='rule')?.value||'';
-   const pronOK=examTextMatch(pron,[item.pron]);
-   const ruleOK=examTextMatch(rule,item.rule);
+   const pron=get(i,'pron'),rule=get(i,'rule');
+   const pronOK=examTextMatch(pron,[item.pron]),ruleOK=examTextMatch(rule,item.rule);
    earned+=(pronOK?1:0)+(ruleOK?1:0);possible+=2;
    if(!pronOK||!ruleOK)details.push({word:item.word,user:(pron||'—')+' / '+(rule||'—'),answer:item.pron+' / '+item.rule[0],earned:(pronOK?1:0)+(ruleOK?1:0),possible:2});
+  }else if(q.id==='spellingDiagnosis'){
+   const statusOK=examTextMatch(get(i,'status'),[item.status]);
+   const correctionOK=examTextMatch(get(i,'correction'),[item.answer]);
+   const reasonOK=examTextMatch(get(i,'reason'),item.reason);
+   const itemEarned=(statusOK?1:0)+(correctionOK?1:0)+(reasonOK?1:0);
+   earned+=itemEarned;possible+=3;
+   if(itemEarned<3)details.push({word:item.word,user:(get(i,'status')||'—')+' / '+(get(i,'correction')||'—')+' / '+(get(i,'reason')||'—'),answer:item.status+' / '+item.answer+' / '+item.reason[0],earned:itemEarned,possible:3});
   }else{
-   const value=inputs.find(el=>el.dataset.index===String(i))?.value||'';
-   const expected=q.id==='syllable'?[item.answer]:[item.answer];
-   const ok=q.id==='syllable'?matchSyllabification(value,expected):examTextMatch(value,expected);
+   const value=get(i,'main');
+   const expected=item.answer;
+   const ok=q.id==='syllable'?matchSyllabification(value,[expected]):examTextMatch(value,Array.isArray(expected)?expected:[expected]);
    earned+=ok?1:0;possible++;
-   if(!ok)details.push({word:item.word,user:value||'—',answer:item.answer,earned:0,possible:1});
+   if(!ok)details.push({word:item.word,user:value||'—',answer:Array.isArray(expected)?expected[0]:expected,earned:0,possible:1});
   }
  });
  examEarned+=earned;examAnswered+=q.items.length;examMistakes.push(...details.map(d=>({...d,task:q.title})));
