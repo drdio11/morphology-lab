@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.11",
-  "title": "Új teszt feladatkör",
-  "message": "Elérhető az új Teszt mód: 3–6 véletlenszerű nagyfeladat csoportosításból, szótagolásból, átalakításból és hiányos szavak kiegészítéséből."
+  "version": "2026.12.17.12",
+  "title": "A Teszt mód felépítésének és értékelésének frissítése",
+  "message": "A Teszt mostantól a vizsgaszimulációhoz hasonló, több részfeladatból álló nagyfeladatokat használ. A végén jegyet kapsz: 1 pont jár a megjelenésért, a tudásodért legfeljebb 9 pont szerezhető; az 5-ös vagy jobb jegy átmenő."
 }
