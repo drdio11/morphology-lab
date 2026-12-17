@@ -30,6 +30,8 @@ main{max-width:1120px;margin:-31px auto 55px;padding:0 20px;position:relative;z-
 @media(max-width:760px){.material-list{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:span 2}}@media(max-width:540px){main{padding:0 12px}.topbar{padding:22px 18px 50px}.practice-panel,.practice{padding:17px}.choices{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.controls .field:first-child{grid-column:auto}.actions button{flex:1}.spacer{flex-basis:100%}.footer{flex-direction:column}}
 
 .topic-open{padding:clamp(22px,4vw,34px);min-height:360px}.topic-open-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}.topic-open-number{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:var(--blue-soft);color:#485ce0;font-weight:900;font-size:15px}.topic-open h2{font-size:clamp(22px,3vw,29px);margin:0}.topic-open .material-body{border:0;padding:0;font-size:14px;line-height:1.8}.topic-open .material-body h3{font-size:16px;margin:22px 0 8px}.topic-open .material-body h3:first-child{margin-top:0}.topic-open .material-body p{margin:9px 0}.topic-open .material-body li{margin:6px 0}.topic-tabs-bottom{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px}.topic-tab{display:flex;align-items:center;gap:12px;min-height:68px;padding:13px 15px;text-align:left;border:1px solid #e0e5f0;border-radius:15px;background:#fff;color:#34415f;font-weight:800;font-size:12px;transition:border .15s,background .15s,transform .15s}.topic-tab:hover{border-color:#aab4ff;background:#f8f9ff;transform:translateY(-1px)}.topic-tab-number{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:var(--blue-soft);color:#485ce0;font-size:11px}.topic-open .example{font-size:13px}
+
+.topic-overview{padding:10px 0 25px}.topic-overview-heading{padding:12px 4px 20px}.topic-overview-heading h2{font-size:clamp(23px,3vw,30px);margin:0 0 7px}.topic-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.topic-choice{display:flex;align-items:center;gap:15px;min-height:94px;padding:18px;text-align:left;background:#fff;border:1px solid #e1e6f0;border-radius:19px;color:var(--ink);box-shadow:0 8px 25px rgba(27,40,78,.045);transition:transform .2s,border-color .2s,box-shadow .2s}.topic-choice:hover{transform:translateY(-3px);border-color:#aab4ff;box-shadow:0 14px 32px rgba(27,40,78,.09)}.topic-choice .topic-open-number{width:48px;height:48px;flex-basis:48px;font-size:14px}.topic-choice-copy{display:flex;flex-direction:column;gap:5px}.topic-choice-copy strong{font-size:14px;line-height:1.35}.topic-choice-copy small{color:var(--muted);font-size:11px}.topic-screen{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:#f7f8fc;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(24px) scale(.985);transition:opacity .32s ease,transform .42s cubic-bezier(.2,.8,.2,1),visibility .42s;overflow:hidden}.topic-screen.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}body.topic-screen-active{overflow:hidden}.topic-screen-header{flex:0 0 auto;display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;align-items:center;gap:15px;padding:16px clamp(16px,4vw,48px);background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(27,40,78,.04)}.topic-back{justify-self:start;border:1px solid #dfe4ef;border-radius:999px;background:#fff;color:#425071;padding:10px 16px;font-weight:800;font-size:12px}.topic-back:hover{background:#f2f4ff;border-color:#aab4ff}.topic-screen-title-wrap{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}.topic-screen-title-wrap .topic-open-number{width:40px;height:40px;flex-basis:40px;border-radius:12px}.topic-screen-title-wrap h2{font-size:clamp(17px,2.4vw,24px);margin:0;text-align:center}.topic-screen-brand{justify-self:end;color:#8a93a8;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.topic-screen-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;padding:clamp(22px,5vw,58px) clamp(20px,8vw,110px);transition:opacity .18s ease,transform .18s ease}.topic-screen-content.is-changing{opacity:0;transform:translateY(12px)}.topic-screen-content .material-body{max-width:980px;margin:0 auto;border:0;padding:0;color:#293550;font-size:clamp(14px,1.15vw,16px);line-height:1.85}.topic-screen-content .material-body h3{font-size:clamp(17px,1.5vw,20px);margin:30px 0 9px;color:#1c2948}.topic-screen-content .material-body h3:first-child{margin-top:0}.topic-screen-content .material-body p{margin:10px 0}.topic-screen-content .material-body li{margin:7px 0}.topic-screen-content .material-body ul,.topic-screen-content .material-body ol{padding-left:24px}.topic-screen-content .example{margin:15px 0;padding:13px 16px;font-size:14px}.topic-tabs-bottom{flex:0 0 auto;display:flex;gap:9px;overflow-x:auto;padding:13px clamp(14px,4vw,48px) max(13px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 20px rgba(27,40,78,.045)}.topic-tabs-bottom .topic-tab{flex:0 0 auto;min-width:170px;max-width:230px;min-height:58px;padding:10px 13px;border-radius:13px}.topic-tabs-bottom .topic-tab span:last-child{line-height:1.3}@media(max-width:620px){.topic-screen-header{grid-template-columns:auto 1fr;padding:12px 14px;gap:10px}.topic-screen-title-wrap{justify-content:flex-end}.topic-screen-title-wrap h2{text-align:right;font-size:16px}.topic-screen-brand{display:none}.topic-back{padding:9px 12px}.topic-screen-content{padding:24px 18px}.topic-choice-grid{grid-template-columns:1fr}.topic-choice{min-height:78px}.topic-tabs-bottom .topic-tab{min-width:150px;max-width:185px}.topic-tabs-bottom{gap:7px;padding-left:12px;padding-right:12px}}@media(prefers-reduced-motion:reduce){.topic-screen,.topic-screen-content,.topic-choice{transition:none!important}}
 </style>
 </head>
 <body>
@@ -46,8 +48,19 @@ main{max-width:1120px;margin:-31px auto 55px;padding:0 20px;position:relative;z-
   </nav>
 
 <section id="materials-view">
-    <div class="topic-open panel" id="topic-open" aria-live="polite"></div>
-    <nav class="topic-tabs-bottom" id="topic-tabs-bottom" aria-label="További témakörök"></nav>
+    <div class="topic-overview" id="topic-overview">
+      <div class="topic-overview-heading"><div class="kicker">Tananyag</div><h2>Válassz témakört</h2><p class="sub">Nyiss meg egy témakört a teljes képernyős tanulófelülethez.</p></div>
+      <div class="topic-choice-grid" id="topic-choice-grid"></div>
+    </div>
+    <section class="topic-screen" id="topic-screen" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="topic-screen-title">
+      <header class="topic-screen-header">
+        <button type="button" class="topic-back" id="topic-back">← Vissza</button>
+        <div class="topic-screen-title-wrap"><span class="topic-open-number" id="topic-screen-number"></span><h2 id="topic-screen-title"></h2></div>
+        <span class="topic-screen-brand">PKE Lab</span>
+      </header>
+      <div class="topic-screen-content" id="topic-screen-content"></div>
+      <nav class="topic-tabs-bottom" id="topic-tabs-bottom" aria-label="Váltás másik témakörre"></nav>
+    </section>
     <div class="hidden" aria-hidden="true"><div class="topic-source hidden" data-topic-content="alapok"><h3>A fonetika tárgya</h3>
           <p>A fonetika elnevezése a görög <em>phōnē</em> („hang”) szóból ered; magyar megfelelője a hangtan. Szűkebb értelemben a beszédhang vizsgálata, tágabb értelemben a nyelv hangzó oldalával, a beszéddel, a beszédhanggal és a belőle felépülő egységekkel (szóelem, szó, mondat) foglalkozik.</p>
           <p>Az általános fonetika általános érvényű törvényszerűségeket keres; az egyes nyelvek fonetikája egy adott nyelv hangrendszerét vizsgálja.</p>
@@ -183,16 +196,38 @@ main{max-width:1120px;margin:-31px auto 55px;padding:0 20px;position:relative;z-
 const $ = id => document.getElementById(id);
 
 const STUDY_TOPICS = [{"id":"alapok","title":"Fonetika és alapfogalmak","number":"01"},{"id":"beszedszervek","title":"Beszédszervek","number":"02"},{"id":"maganhangzok","title":"Magánhangzók","number":"03"},{"id":"massalhangzok","title":"Mássalhangzók","number":"04"},{"id":"hangtorvenyek","title":"Mássalhangzótörvények","number":"05"},{"id":"szotag","title":"Szótag és elválasztás","number":"06"},{"id":"helyesiras","title":"Helyesírás","number":"07"}];
-function renderStudyTopic(id){
- const topic=STUDY_TOPICS.find(item=>item.id===id)||STUDY_TOPICS[0];
- const source=document.querySelector('[data-topic-content="'+topic.id+'"]');
- const open=$('topic-open'), tabs=$('topic-tabs-bottom');
- if(!source||!open||!tabs)return;
- open.innerHTML='<div class="topic-open-head"><span class="topic-open-number">'+topic.number+'</span><h2>'+topic.title+'</h2></div><div class="material-body">'+source.innerHTML+'</div>';
- tabs.innerHTML=STUDY_TOPICS.filter(item=>item.id!==topic.id).map(item=>'<button type="button" class="topic-tab" data-topic="'+item.id+'"><span class="topic-tab-number">'+item.number+'</span><span>'+item.title+'</span></button>').join('');
- tabs.querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>{renderStudyTopic(button.dataset.topic);window.scrollTo({top:0,behavior:'smooth'});}));
+let activeStudyTopic=null;
+function topicButtonMarkup(item,compact=false){
+ return '<button type="button" class="'+(compact?'topic-tab':'topic-choice')+'" data-topic="'+item.id+'">'+(compact?'<span class="topic-tab-number">'+item.number+'</span><span>'+item.title+'</span>':'<span class="topic-open-number">'+item.number+'</span><span class="topic-choice-copy"><strong>'+item.title+'</strong><small>Megnyitás →</small></span>')+'</button>';
 }
-renderStudyTopic('alapok');
+function renderTopicOverview(){
+ $('topic-choice-grid').innerHTML=STUDY_TOPICS.map(item=>topicButtonMarkup(item)).join('');
+ $('topic-choice-grid').querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>openStudyTopic(button.dataset.topic)));
+}
+function renderTopicContent(id){
+ const topic=STUDY_TOPICS.find(item=>item.id===id),source=document.querySelector('[data-topic-content="'+id+'"]');
+ if(!topic||!source)return;
+ $('topic-screen-number').textContent=topic.number;$('topic-screen-title').textContent=topic.title;
+ $('topic-screen-content').innerHTML='<div class="material-body">'+source.innerHTML+'</div>';
+ $('topic-tabs-bottom').innerHTML=STUDY_TOPICS.filter(item=>item.id!==id).map(item=>topicButtonMarkup(item,true)).join('');
+ $('topic-tabs-bottom').querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>switchStudyTopic(button.dataset.topic)));
+}
+function openStudyTopic(id){
+ activeStudyTopic=id;renderTopicContent(id);
+ const screen=$('topic-screen');screen.setAttribute('aria-hidden','false');document.body.classList.add('topic-screen-active');
+ requestAnimationFrame(()=>screen.classList.add('is-open'));
+}
+function switchStudyTopic(id){
+ if(id===activeStudyTopic)return;
+ const content=$('topic-screen-content');content.classList.add('is-changing');
+ window.setTimeout(()=>{activeStudyTopic=id;renderTopicContent(id);content.classList.remove('is-changing');content.scrollTop=0;},160);
+}
+function closeStudyTopic(){
+ const screen=$('topic-screen');screen.classList.remove('is-open');screen.setAttribute('aria-hidden','true');
+ document.body.classList.remove('topic-screen-active');activeStudyTopic=null;
+}
+renderTopicOverview();$('topic-back').addEventListener('click',closeStudyTopic);
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&activeStudyTopic)closeStudyTopic();});
 
 const TOPICS = {alapok:'Fonetika és alapfogalmak',beszedszervek:'Beszédszervek',maganhangzok:'Magánhangzók',massalhangzok:'Mássalhangzók',hangtorvenyek:'Mássalhangzótörvények',szotag:'Szótag és elválasztás',helyesiras:'Helyesírás'};
 const FORMATS = {mcq:'Feleletválasztás',definition:'Fogalom',gap:'Kiegészítés',transform:'Alkalmazás',syllable:'Szótagolás',grouping:'Csoportosítás'};
