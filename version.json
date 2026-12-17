@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.18.1",
-  "title": "Változatosabb feladatgenerálás",
-  "message": "A gyakorlás, a kereső és a nagyfeladatok mostantól figyelembe veszik a legutóbb használt kérdéseket és példákat. Az új feladatok előnyt élveznek, az ismétlésre csak akkor kerül sor, ha már kevés új feladat maradt."
+  "version": "2026.12.18.2",
+  "title": "Okosabb tananyagkereső és összesített jegyzetek",
+  "message": "A kereső mostantól ékezetfüggetlenül és több szóalakot felismerve keres. A találatokat fogalmak, magyarázatok, példák, szabályok és kivételek szerint rendezi, majd kapcsolódó gyakorlófeladatokat ajánl."
 }
