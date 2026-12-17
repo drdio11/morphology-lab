@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.18",
-  "title": "Pontosabb kulcsszavas keresés",
-  "message": "A kereső mostantól csak azokat a tananyagrészeket gyűjti össze, amelyekben az összes megadott kulcsszó szerepel; a véletlen részleges egyezések nem jelennek meg."
+  "version": "2026.12.17.19",
+  "title": "Gyakorlati feladatok a keresőben",
+  "message": "A kereső által készített feladatok mostantól nem meghatározások kiegészítését kérik, hanem gyakorlati alkalmazást: hangtörvények felismerését, szótagolást, átalakítást és csoportosítást."
 }
