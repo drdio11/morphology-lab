@@ -498,7 +498,7 @@ function startSession(forceTen=false){
  $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();
 }
 function renderQuestion(){
- const q=session[index];answered=false;selectedChoice=null;
+ const q=session[index];if(examMode){answered=false;selectedChoice=null;renderExamTask(q);$('feedback').className='feedback';$('feedback').innerHTML='';$('next-btn').classList.add('hidden');$('check-btn').classList.remove('hidden');$('check-btn').disabled=false;$('hint-btn').disabled=true;return;}answered=false;selectedChoice=null;
  $('feedback').className='feedback';$('feedback').innerHTML='';$('next-btn').classList.add('hidden');$('check-btn').classList.remove('hidden');$('check-btn').disabled=false;$('hint-btn').disabled=false;
  $('topic-pill').textContent=TOPICS[q.topic];$('format-pill').textContent=FORMATS[q.format];$('counter').textContent='Feladat '+(index+1)+' / '+session.length;
  $('progress-fill').style.width=(index/session.length*100)+'%';$('question-title').textContent=q.prompt;$('question-note').textContent=q.format==='definition'?'Fogalmazd meg a saját szavaiddal! A tartalom számít, nem a pontos szöveg vagy a szórend.':q.format==='transform'?'Írd le a megoldást a megadott formában.':q.format==='gap'?'Egészítsd ki a hiányzó részt vagy írd le a kért alakot.':q.format==='syllable'?'A szótaghatárokat jelöld kötőjellel vagy szóközzel.':q.format==='grouping'?'A szavakat mindhárom csoportba rendezd; a csoportokon belüli sorrend tetszőleges.':'Válaszd ki az egyetlen helyes választ.';
@@ -565,7 +565,8 @@ function displayUserAnswer(user){
 function showHint(){const q=session[index];$('feedback').className='feedback show';$('feedback').innerHTML='<strong>Súgó</strong><div>'+esc(q.hint||'Gondold át a kapcsolódó szabályt és példát a jegyzetben.')+'</div>';}
 function checkAnswer(){
  if(answered)return;
- const q=session[index],u=userAnswer(q);let ok=false,detail='';
+ const q=session[index];if(examMode){const result=checkExamTask(q);answered=true;const f=$('feedback');f.className='feedback show '+(result.earned===result.possible?'correct':'incorrect');f.innerHTML='<strong>'+result.earned+' / '+result.possible+' pont ezen a feladaton</strong><div>Részpontokat is kaptál a helyes részmegoldásokért.</div>'+(result.details.length?'<div class="result-detail">'+result.details.map(d=>'<div><b>'+esc(d.word)+':</b> '+esc(d.answer)+' ('+d.earned+'/'+d.possible+' pont)</div>').join('')+'</div>':'');$('answer-area').querySelectorAll('input').forEach(x=>x.disabled=true);$('check-btn').classList.add('hidden');$('next-btn').classList.remove('hidden');return;}
+ const u=userAnswer(q);let ok=false,detail='';
  if(q.format==='syllable')ok=matchSyllabification(u,q.answers);
  else if(q.format==='grouping'){
   const checks=Object.fromEntries(Object.keys(q.groups).map(key=>[key,sameSet(u[key]||'',q.groups[key])]));
@@ -584,13 +585,15 @@ function finishSession(){
  $('question-view').classList.add('hidden');$('summary-view').classList.remove('hidden');$('progress-fill').style.width='100%';
  saveStats(score,answeredCount);const pct=answeredCount?Math.round(score/answeredCount*100):0;const skipped=session.length-answeredCount;
  const title=pct>=85?'Kiváló munka!':pct>=65?'Szép haladás!':'Érdemes még gyakorolni!';
+ const global=getStats();const totalPct=global.answered?Math.round((global.correct||0)/global.answered*100):0;
  const review=mistakes.length?'<div class="review"><h3 style="font-size:14px">Feladatok, amelyeket érdemes átismételni ('+mistakes.length+')</h3>'+mistakes.map(m=>'<div class="review-item"><strong>'+esc(m.q.prompt)+'</strong><span>Saját válasz: '+esc(displayUserAnswer(m.user))+'</span><div class="review-answer">Megoldás: '+esc(correctText(m.q))+'</div></div>').join('')+'</div>':'';
- $('summary-view').innerHTML='<div class="score" style="--angle:'+pct*3.6+'deg"><strong>'+pct+'%</strong></div><h2>'+title+'</h2><p>'+score+' helyes válasz a '+answeredCount+' megválaszolt feladatból.'+(skipped?' Kihagyott feladatok: '+skipped+'.':'')+'</p><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap"><button class="primary" id="retry-btn">Új gyakorlás →</button>'+(mistakes.length?'<button class="secondary" id="retry-mistakes">Hibás feladatok újra</button>':'')+'<button class="quiet" id="back-btn">Beállítások</button></div>'+review;
+ $('summary-view').innerHTML='<div class="score" style="--angle:'+pct*3.6+'deg"><strong>'+pct+'%</strong></div><h2>'+title+'</h2><p>'+score+' helyes válasz a '+answeredCount+' megválaszolt feladatból.'+(skipped?' Kihagyott feladatok: '+skipped+'.':'')+'</p><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap"><button class="primary" id="retry-btn">Új gyakorlás →</button>'+(mistakes.length?'<button class="secondary" id="retry-mistakes">Hibás feladatok újra</button>':'')+'<button class="quiet" id="back-btn">Beállítások</button></div><div class="summary-section"><h3>Összesített statisztika – minden korábbi gyakorlás</h3><div class="result-stats"><div class="result-stat"><strong>'+(global.sessions||0)+'</strong><span>Gyakorlások</span></div><div class="result-stat"><strong>'+(global.answered||0)+'</strong><span>Megválaszolt kérdések / pontok</span></div><div class="result-stat"><strong>'+(global.answered?totalPct+'%':'—')+'</strong><span>Összesített pontosság</span></div></div></div>'+review;
  $('retry-btn').addEventListener('click',()=>startSession());if(mistakes.length)$('retry-mistakes').addEventListener('click',()=>startMistakes());$('back-btn').addEventListener('click',()=>{$('summary-view').classList.add('hidden');$('welcome-view').classList.remove('hidden');});
 }
 
 function finishExamSimulation(){
  $('question-view').classList.add('hidden');$('summary-view').classList.remove('hidden');$('progress-fill').style.width='100%';
+ saveStats(examEarned,examPossible);
  const pct=examPossible?Math.round(examEarned/examPossible*100):0;
  const global=getStats();const totalPct=global.answered?Math.round((global.correct||0)/global.answered*100):0;
  const review=examMistakes.length?'<div class="review"><h3 style="font-size:14px">Javítandó részfeladatok ('+examMistakes.length+')</h3>'+examMistakes.map(m=>'<div class="review-item"><strong>'+esc(m.task)+' · '+esc(m.word)+'</strong><span>Saját válasz: '+esc(m.user)+'</span><div class="review-answer">Elvárt válasz: '+esc(m.answer)+'</div></div>').join('')+'</div>':'';
