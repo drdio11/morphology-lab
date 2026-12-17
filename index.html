@@ -195,6 +195,16 @@
     .subject-page, .subject-coming-soon { padding:0 13px; }
     .subject-card { min-height:140px; }
   }
+
+  .update-toast { position:fixed; right:20px; bottom:20px; z-index:99999; width:min(430px,calc(100vw - 32px)); background:#fff; color:#17213a; border:1px solid #dfe5f2; border-radius:18px; padding:19px 20px; box-shadow:0 20px 65px rgba(13,25,55,.24); }
+  .update-toast[hidden] { display:none !important; }
+  .update-toast .update-kicker { color:#536dfe; font-size:10px; font-weight:850; letter-spacing:.13em; text-transform:uppercase; margin-bottom:7px; }
+  .update-toast h2 { font-size:18px; line-height:1.25; margin:0 0 7px; color:#17213a; }
+  .update-toast p { font-size:12px; line-height:1.6; margin:0; color:#65708a; }
+  .update-toast .update-actions { display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:15px; }
+  .update-toast .update-now { background:#536dfe; color:#fff; border:0; border-radius:10px; padding:10px 14px; font-size:11px; font-weight:800; }
+  .update-toast .update-later { background:#f0f2f8; color:#4d5872; border:0; border-radius:10px; padding:10px 14px; font-size:11px; font-weight:800; }
+  @media(max-width:520px){.update-toast{right:12px;bottom:12px;padding:16px}.update-toast .update-actions button{flex:1}}
   .hidden { display: none !important; }
   @media (max-width: 820px) {
     .dashboard { grid-template-columns: 1fr; }
@@ -722,5 +732,72 @@ if (AVAILABLE_MAJORS.includes(savedMajor)) {
 renderStats();
 </script>
 </div>
+
+<aside class="update-toast" id="site-update-notice" role="status" aria-live="polite" hidden>
+  <div class="update-kicker">Morphology Lab · Weboldalfrissítés</div>
+  <h2 id="site-update-title">Frissült a weboldal!</h2>
+  <p id="site-update-message"></p>
+  <div class="update-actions">
+    <button type="button" class="update-later" id="site-update-later">Később</button>
+    <button type="button" class="update-now" id="site-update-now">Frissítés most</button>
+  </div>
+</aside>
+<script>
+(function(){
+  const VERSION_FILE = './version.json';
+  const notice = document.getElementById('site-update-notice');
+  const title = document.getElementById('site-update-title');
+  const message = document.getElementById('site-update-message');
+  const nowButton = document.getElementById('site-update-now');
+  const laterButton = document.getElementById('site-update-later');
+  if (!notice || !title || !message || !nowButton || !laterButton) return;
+  let activeVersion = null;
+  let checking = false;
+
+  function storageGet(storage, key) {
+    try { return storage.getItem(key); } catch (error) { return null; }
+  }
+  function storageSet(storage, key, value) {
+    try { storage.setItem(key, value); } catch (error) {}
+  }
+  function showUpdate(data) {
+    activeVersion = data.version;
+    title.textContent = data.title || 'Frissült a weboldal!';
+    message.textContent = data.message || 'Új tartalom vagy fejlesztés érhető el. Frissítsd az oldalt a legújabb változat betöltéséhez.';
+    notice.hidden = false;
+  }
+  async function checkForUpdate() {
+    if (checking) return;
+    checking = true;
+    try {
+      const response = await fetch(VERSION_FILE + '?check=' + Date.now(), {cache:'no-store'});
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!data || !data.version) return;
+      const seen = storageGet(localStorage, 'morphologyLabSeenVersion');
+      const deferred = storageGet(sessionStorage, 'morphologyLabDeferredVersion');
+      if (data.version !== seen && data.version !== deferred) showUpdate(data);
+    } catch (error) {
+      // A tanulóoldal akkor is működik, ha az értesítési fájl átmenetileg nem érhető el.
+    } finally {
+      checking = false;
+    }
+  }
+  nowButton.addEventListener('click', function() {
+    if (activeVersion) storageSet(localStorage, 'morphologyLabSeenVersion', activeVersion);
+    window.location.reload();
+  });
+  laterButton.addEventListener('click', function() {
+    if (activeVersion) storageSet(sessionStorage, 'morphologyLabDeferredVersion', activeVersion);
+    notice.hidden = true;
+  });
+  checkForUpdate();
+  window.setInterval(checkForUpdate, 90000);
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) checkForUpdate();
+  });
+})();
+</script>
+
 </body>
 </html>
