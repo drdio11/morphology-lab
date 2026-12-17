@@ -443,7 +443,7 @@ const EXAM_TASKS = [
   {word:'rijogat',status:'hibás',answer:'riogat',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']},
   {word:'hajó',status:'helyes',answer:'hajó',reason:['helyes íráskép','nincs hiba','szabályos írásmód']},
   {word:'diják',status:'hibás',answer:'diák',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']},
-  {word:'pijóca',status:'hibás',answer:'pióca',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']}
+  {word:'fijú',status:'hibás',answer:'fiú',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']}
  ]},
  {id:'consonantRules',title:'Mássalhangzótörvények felismerése',instruction:'Nevezd meg a szóban vagy szókapcsolatban érvényesülő mássalhangzótörvényt. Minden helyes besorolás 1 pont.',items:[
   {word:'karddal',answer:['teljes hasonulás','írásban jelölt teljes hasonulás']},
@@ -470,7 +470,7 @@ function startExamSimulation(){
  const taskCount=3+Math.floor(Math.random()*4);
  const chosen=shuffle(EXAM_TASKS).slice(0,taskCount);
  session=chosen.map(task=>({...task,items:shuffleItems(task.items,10)}));
- examPossible=session.reduce((sum,t)=>sum+t.items.length*(t.id==='pronunciation'?2:1),0);
+ examPossible=session.reduce((sum,t)=>sum+t.items.length*(t.id==='pronunciation'?2:t.id==='spellingDiagnosis'?3:1),0);
  index=0;score=0;mistakes=[];answered=false;answeredCount=0;
  $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');
  $('question-view').dataset.exam='true';renderQuestion();
@@ -626,7 +626,7 @@ function checkAnswer(){
  $('answer-area').querySelectorAll('button,textarea').forEach(x=>x.disabled=true);$('check-btn').classList.add('hidden');$('next-btn').classList.remove('hidden');
 }
 function nextQuestion(){if(index<session.length-1){index++;renderQuestion();}else if(examMode)finishExamSimulation();else finishSession();}
-function skipQuestion(){if(examMode){if(!answered){const q=session[index];examAnswered+=q.items.length;const skipped=q.items.map(item=>({word:item.word,user:'Kihagyva',answer:q.id==='pronunciation'?item.pron+' / '+item.rule[0]:(q.id==='syllable'?item.answer:item.answer),earned:0,possible:q.id==='pronunciation'?2:1,task:q.title}));examMistakes.push(...skipped);}nextQuestion();return;}if(!answered)mistakes.push({q:session[index],user:'Kihagyva'});nextQuestion();}
+function skipQuestion(){if(examMode){if(!answered){const q=session[index];examAnswered+=q.items.length;const skipped=q.items.map(item=>({word:item.word,user:'Kihagyva',answer:q.id==='pronunciation'?item.pron+' / '+item.rule[0]:(q.id==='syllable'?item.answer:item.answer),earned:0,possible:q.id==='pronunciation'?2:q.id==='spellingDiagnosis'?3:1,task:q.title}));examMistakes.push(...skipped);}nextQuestion();return;}if(!answered)mistakes.push({q:session[index],user:'Kihagyva'});nextQuestion();}
 function finishSession(){
  $('question-view').classList.add('hidden');$('summary-view').classList.remove('hidden');$('progress-fill').style.width='100%';
  saveStats(score,answeredCount);const pct=answeredCount?Math.round(score/answeredCount*100):0;const skipped=session.length-answeredCount;
