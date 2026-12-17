@@ -194,7 +194,7 @@ main{max-width:1120px;margin:-31px auto 55px;padding:0 20px;position:relative;z-
     <div class="panel practice-panel">
       <div class="kicker">Gyakorló mód</div>
       <h2>Válaszd ki, mit szeretnél gyakorolni</h2>
-      <p class="sub">Válaszd ki a témakört és a gyakorlás módját. A gyakorló feladatok és a minden feladattípus mód 10 kérdésből áll. A vizsgaszimuláció és a teszt a teljes tananyagot veszi alapul.</p>
+      <p class="sub">Válaszd ki a témakört és a gyakorlás módját. A gyakorlásban kizárólag alkalmazást igénylő feladatok szerepelnek; elméleti és pusztán definíció-visszakérdező kérdések nem jelennek meg. A gyakorló módok 10 kérdésből állnak.</p>
       <div class="controls">
         <div class="field"><label for="topic-select">TÉMAKÖR</label><select id="topic-select"><option value="all">Minden témakör</option><option value="alapok">Fonetika és alapfogalmak</option><option value="beszedszervek">Beszédszervek</option><option value="maganhangzok">Magánhangzók</option><option value="massalhangzok">Mássalhangzók</option><option value="hangtorvenyek">Mássalhangzótörvények</option><option value="szotag">Szótag és elválasztás</option><option value="helyesiras">Helyesírás</option></select></div>
         <div class="field"><label for="format-select">GYAKORLÁS MÓDJA</label><select id="format-select"><option value="practical" selected>Gyakorló feladatok</option><option value="all">Minden feladattípus</option><option value="exam">Vizsgaszimuláció</option><option value="test">Teszt</option></select></div>
@@ -358,12 +358,12 @@ const EXTRA_BANK = [
 ];
 BANK.push(...EXTRA_BANK);
 
-// A vegyes feladatsor az alkalmazást helyezi előtérbe. Ezek a kérdések külön,
- // az „Elmélet és fogalmak” szűrővel továbbra is gyakorolhatók.
+// A feladatbankban külön jelöljük az elméleti, definíció-visszakérdező tételeket.
+ // Ezeket a gyakorlásból, a vizsgaszimulációból és a tesztből is kizárjuk.
 const THEORY_IDS = new Set([
  'a1','a2','a3','a4','a5','a6','a7','a8','a9',
- 'b2','b3','b4','b5','b6','b7',
- 'm1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11',
+ 'b1','b2','b3','b4','b5','b6','b7',
+ 'm1','m2','m3','m4','m5','m6','m7','m8','m9','m10',
  'c1','c2','c3','c4','c5','c6','c7','c8',
  'h1','h4','h6','h8','h10','h11',
  's1','s2','s3','s4','s8',
@@ -546,10 +546,11 @@ const THEORY_RULES = [
 {id:'tr11',topic:'hangtorvenyek',format:'mcq',theory:true,prompt:'Melyik jelenség látható a „mindnyájan” [minnyájan] kiejtésében?',choices:['Hangkiesés','Teljes hasonulás','Hangbetoldás','Metatézis'],answer:'Hangkiesés',hint:'A kiejtésből egy hang hiányzik az írott alakhoz képest.',explanation:'A mindnyájan [minnyájan] alakban hangkiesés figyelhető meg.'},
 {id:'tr12',topic:'helyesiras',format:'mcq',theory:true,prompt:'Melyik írásmód helyes a „dió” szó esetében?',choices:['dió','dijó','dijjó','gyió'],answer:'dió',hint:'A kiejtésben esetleg hallható átmeneti hangot nem írjuk be a szóba.',explanation:'A helyes íráskép dió; a kiejtésben megjelenő átmeneti j hangot nem jelöljük.'}
 ];
-BANK.push(...THEORY_RULES);
-
+// Az elméleti szabálykérdések nem kerülnek be a gyakorló feladatbankba.
 BANK.push(...EXAM_GROUPS);
-const EXAM_TASKS = BANK.filter(q=>q.format==='examGroup');
+const NON_PRACTICAL_EXAM_GROUPS = new Set(['examBasics','examSpeechOrgans','examConsonants']);
+const EXAM_TASKS = BANK.filter(q=>q.format==='examGroup'&&!NON_PRACTICAL_EXAM_GROUPS.has(q.id));
+const PRACTICE_QUESTION_POOL = BANK.filter(q=>q.format!=='examGroup'&&!q.theory&&q.format!=='definition');
 function shuffleItems(items,count=10,historyKey='exam:general'){return selectVaried(items,count,item=>item.word||item.id||JSON.stringify(item),historyKey,40);}
 function startExamSimulation(){
  testMode=false;examMode=true;examEarned=0;examPossible=0;examAnswered=0;examMistakes=[];
@@ -619,35 +620,22 @@ function examTextMatch(value,acceptedValues){
 function startTest(){
  testMode=true;examMode=true;examEarned=0;examPossible=0;examAnswered=0;examMistakes=[];
  const groups=[
-  {category:'csoportosítás',tasks:EXAM_TASKS.filter(q=>q.id==='harmony')},
-  {category:'szótagolás',tasks:EXAM_TASKS.filter(q=>q.id==='syllable')},
-  {category:'átalakítás',tasks:EXAM_TASKS.filter(q=>['spelling','stemAlternation'].includes(q.id))},
-  {category:'hiányos szavak',tasks:EXAM_TASKS.filter(q=>['examBasics','examSpeechOrgans','examConsonants'].includes(q.id))}
- ];
- const chosen=[];
- const shuffledGroups=shuffle(groups);
- for(const group of shuffledGroups){
-  const task=shuffle(group.tasks)[0];
-  if(task)chosen.push({...task,testCategory:group.category,items:shuffleItems(task.items,8,'test:'+task.id)});
- }
- // A teszt 3–6 nagyfeladatból áll; a hasonló feladattípusokból legfeljebb
- // egyet választunk, a hiányos szavas blokk pedig különböző témákból jöhet.
- const extras=shuffle([
-  ...EXAM_TASKS.filter(q=>['examBasics','examSpeechOrgans','examConsonants'].includes(q.id)),
-  ...EXAM_TASKS.filter(q=>q.id==='stemAlternation'||q.id==='spelling')
- ]);
- for(const task of extras){
-  if(chosen.length>=6)break;
-  if(chosen.some(x=>x.id===task.id))continue;
-  const category=groups.find(g=>g.tasks.some(t=>t.id===task.id))?.category;
-  const sameCategoryCount=chosen.filter(x=>x.testCategory===category).length;
-  if(sameCategoryCount>=2)continue;
-  if(chosen.some(x=>x.topic===task.topic&&category!=='hiányos szavak'))continue;
-  chosen.push({...task,testCategory:category,items:shuffleItems(task.items,8)});
- }
- const sessionTasks=shuffle(chosen).slice(0,3+Math.floor(Math.random()*4));
- if(sessionTasks.length<3){alert('Jelenleg nincs elegendő különböző nagyfeladat a teszt összeállításához.');return;}
- session=sessionTasks;
+  {category:'Hangrendi csoportosítás',taskId:'harmony'},
+  {category:'Szótagolás',taskId:'syllable'},
+  {category:'Helyesírási átalakítás',taskId:'spelling'},
+  {category:'Tőváltakozás alkalmazása',taskId:'stemAlternation'},
+  {category:'Kiejtés és hangtörvény',taskId:'pronunciation'},
+  {category:'Mássalhangzótörvények felismerése',taskId:'consonantRules'},
+  {category:'Helyesírási hibák felismerése',taskId:'spellingDiagnosis'}
+ ].map(group=>({...group,task:EXAM_TASKS.find(q=>q.id===group.taskId)})).filter(group=>group.task);
+ const taskCount=Math.min(groups.length,3+Math.floor(Math.random()*4));
+ const selectedGroups=shuffle(groups).slice(0,taskCount);
+ session=selectedGroups.map(group=>({
+  ...group.task,
+  testCategory:group.category,
+  items:shuffleItems(group.task.items,8,'test:'+group.task.id)
+ }));
+ if(session.length<3){alert('Jelenleg nincs elegendő különböző gyakorlati nagyfeladat a teszt összeállításához.');return;}
  examPossible=session.reduce((sum,t)=>sum+t.items.length*(t.id==='pronunciation'?2:t.id==='spellingDiagnosis'?3:1),0);
  index=0;score=0;mistakes=[];answered=false;answeredCount=0;
  $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');
@@ -658,9 +646,9 @@ function startSession(){
  if($('format-select').value==='test'){startTest();return;}
  testMode=false;examMode=false;$('question-view').dataset.exam='false';
  const topic=$('topic-select').value,format=$('format-select').value;
- const isTheory=q=>q.theory===true;
- const pool=BANK.filter(q=>q.format!=='examGroup'&&(topic==='all'||q.topic===topic)&&(format==='all'||(format==='practical'&&!isTheory(q)&&q.format!=='definition')));
- if(!pool.length){alert('Ehhez a témakörhöz még nincs feladat. Válassz másik témakört.');return;}
+ const practicalFormats=new Set(['transform','syllable','grouping','gap']);
+ const pool=PRACTICE_QUESTION_POOL.filter(q=>(topic==='all'||q.topic===topic)&&(format==='all'||practicalFormats.has(q.format)));
+ if(!pool.length){alert('Ehhez a témakörhöz még nincs elég alkalmazási feladat. Válassz másik témakört vagy a Minden feladattípus módot.');return;}
  const wanted=Math.min(10,pool.length);session=selectVaried(pool,wanted,q=>q.id,'practice:'+topic+':'+format,80);
  index=0;score=0;mistakes=[];answered=false;answeredCount=0;
  $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();
