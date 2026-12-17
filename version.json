@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.12",
-  "title": "A Teszt mód felépítésének és értékelésének frissítése",
-  "message": "A Teszt mostantól a vizsgaszimulációhoz hasonló, több részfeladatból álló nagyfeladatokat használ. A végén jegyet kapsz: 1 pont jár a megjelenésért, a tudásodért legfeljebb 9 pont szerezhető; az 5-ös vagy jobb jegy átmenő."
+  "version": "2026.12.17.13",
+  "title": "A feladatbank elméleti részének átalakítása",
+  "message": "Kevesebb az általános fogalomkérdés. Az elméleti feladatok mostantól főként a helyesírás alapelveire és a mássalhangzó-hasonulás, összeolvadás, rövidülés és hangkiesés szabályaira koncentrálnak."
 }
