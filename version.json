@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.15",
-  "title": "Új tananyagkereső és feladatgenerátor",
-  "message": "Elérhető az új Kereső fül: kulcsszavak alapján megkeresi a kapcsolódó tananyagrészeket, magyarázatot mutat, és kiegészítős gyakorlófeladatot készít."
+  "version": "2026.12.17.16",
+  "title": "A kereső összesített jegyzetet és több feladatot készít",
+  "message": "A kereső mostantól egyetlen összesített jegyzetbe rendezi a kapcsolódó meghatározásokat, és több kiegészítős gyakorlófeladatot készít belőlük."
 }
