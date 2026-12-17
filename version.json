@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.18.2",
-  "title": "Okosabb tananyagkereső és összesített jegyzetek",
-  "message": "A kereső mostantól ékezetfüggetlenül és több szóalakot felismerve keres. A találatokat fogalmak, magyarázatok, példák, szabályok és kivételek szerint rendezi, majd kapcsolódó gyakorlófeladatokat ajánl."
+  "version": "2026.12.18.3",
+  "title": "A Magyar fonetika tananyag szakmai javítása",
+  "message": "Pontosítottuk a mássalhangzók képzési csoportjait, a részleges és teljes hasonulást, az összeolvadást, a rövidülést és a hangkiesést. Javult a diftongus és hiátus magyarázata, a szótagolás és elválasztás különbsége, valamint a helyesírási szabályok és gyakorlókérdések."
 }
