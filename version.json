@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.4",
-  "title": "Új, teljes képernyős tanulófelület",
-  "message": "A Magyar fonetika témakörei mostantól animációval, teljes képernyőn nyílnak meg. A Vissza gombbal visszatérhetsz a témakörökhöz."
+  "version": "2026.12.17.5",
+  "title": "Javított szótagolás-ellenőrzés",
+  "message": "Javítottuk a szótagolási feladatok válaszellenőrzését. A kötőjellel és szóközzel megadott szótaghatárokat mostantól helyesen kezeli a rendszer."
 }
