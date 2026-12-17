@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.8",
-  "title": "Egységesített fonetikai feladatbank",
-  "message": "A gyakorlófeladatok és a vizsgaszimuláció feladatai közös, témakörök szerint rendezett feladatbankba kerültek. Mind a 7 témakörből választhat a vizsgaszimuláció."
+  "version": "2026.12.17.9",
+  "title": "Hangrendi besorolás javítása",
+  "message": "A papír és virág szavak helyes besorolása mostantól vegyes hangrendű a feladatbankban."
 }
