@@ -208,7 +208,7 @@ main{max-width:1120px;margin:-31px auto 55px;padding:0 20px;position:relative;z-
     <div class="panel practice-panel">
       <div class="kicker">Gyakorló mód</div>
       <h2>Válaszd ki, mit szeretnél gyakorolni</h2>
-      <p class="sub">A feladatok a feltöltött előadások és feladatlapok témáit követik. Minden válasz után javítást és rövid magyarázatot kapsz.</p>
+      <p class="sub">Alapértelmezésben gyakorlati alkalmazási feladatokat kapsz: szótagolás, csoportosítás, hangtörvények felismerése és helyesírási javítás. Az elméleti kérdéseket külön is kiválaszthatod. Minden válasz után javítást és rövid magyarázatot kapsz.</p>
       <div class="controls">
         <div class="field"><label for="topic-select">TÉMAKÖR</label><select id="topic-select"><option value="all">Minden témakör</option><option value="alapok">Fonetika és alapfogalmak</option><option value="beszedszervek">Beszédszervek</option><option value="maganhangzok">Magánhangzók</option><option value="massalhangzok">Mássalhangzók</option><option value="hangtorvenyek">Mássalhangzótörvények</option><option value="szotag">Szótag és elválasztás</option><option value="helyesiras">Helyesírás</option></select></div>
         <div class="field"><label for="format-select">FELADATKÖR</label><select id="format-select"><option value="practical" selected>Gyakorlati feladatok (ajánlott)</option><option value="all">Minden feladattípus</option><option value="theory">Elmélet és fogalmak</option><option value="mcq">Feleletválasztás</option><option value="definition">Fogalmak, meghatározások</option><option value="gap">Hiányos szavak, kiegészítés</option><option value="transform">Átalakítás, felismerés</option><option value="syllable">Szótagolás</option><option value="grouping">Csoportosítás és besorolás</option></select></div>
@@ -512,7 +512,7 @@ function showTab(which){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 $('materials-tab').addEventListener('click',()=>showTab('materials'));$('practice-tab').addEventListener('click',()=>showTab('practice'));
-$('start-btn').addEventListener('click',()=>startSession());$('shuffle-btn').addEventListener('click',()=>startSession());$('welcome-start').addEventListener('click',()=>{ $('topic-select').value='all';$('format-select').value='all';$('count-select').value='10';startSession(true);});
+$('start-btn').addEventListener('click',()=>startSession());$('shuffle-btn').addEventListener('click',()=>startSession());$('welcome-start').addEventListener('click',()=>{ $('topic-select').value='all';$('format-select').value='practical';$('count-select').value='10';startSession(true);});
 $('check-btn').addEventListener('click',checkAnswer);$('next-btn').addEventListener('click',nextQuestion);$('skip-btn').addEventListener('click',skipQuestion);$('hint-btn').addEventListener('click',showHint);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('question-view').classList.contains('hidden')&&e.target.tagName!=='TEXTAREA'){if(!answered){e.preventDefault();checkAnswer();}else{e.preventDefault();nextQuestion();}}});
 renderStats();
