@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a34">
+<title>Magyar fonetika – Morphology Lab</title>
+<style>
+:root{--bg:#f3f5fb;--panel:#fff;--ink:#17213a;--muted:#6c7690;--line:#e5e9f2;--navy:#101a34;--blue:#536dfe;--blue-soft:#eef0ff;--green:#16865d;--green-soft:#e9f8f1;--red:#c44755;--red-soft:#fff0f1;--amber:#a76a13;--amber-soft:#fff6e6;--shadow:0 18px 55px rgba(27,40,78,.09);--radius:22px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 0%,#e8ebff 0,transparent 26rem),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{background:linear-gradient(120deg,#101a34,#202f59 75%,#344b88);color:white;padding:25px max(22px,calc((100vw - 1120px)/2)) 56px;position:relative;overflow:hidden}.top-inner{max-width:1120px;margin:auto;position:relative;z-index:1}.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#cbd4ff}.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.13);font-size:17px}.back-link{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#e2e7fb;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:750;text-decoration:none}.topbar h1{font-size:clamp(29px,5vw,43px);line-height:1.08;letter-spacing:-.04em;margin:23px 0 10px}.hero-copy{margin:0;color:#c7d0e9;max-width:690px;line-height:1.65;font-size:14px}.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}.hero-tag{border:1px solid rgba(255,255,255,.18);color:#e2e7fb;padding:6px 10px;border-radius:999px;font-size:11px;background:rgba(255,255,255,.06)}
+main{max-width:1120px;margin:-31px auto 55px;padding:0 20px;position:relative;z-index:2}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid #e0e5f0;background:#fff;color:#425071;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:800}.tab.active{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 8px 18px rgba(83,109,254,.18)}.panel{background:var(--panel);border:1px solid rgba(226,231,242,.9);border-radius:var(--radius);box-shadow:var(--shadow)}.intro-panel{padding:21px 23px;margin-bottom:14px}.kicker{color:var(--blue);text-transform:uppercase;font-weight:850;font-size:10px;letter-spacing:.13em;margin-bottom:7px}h2{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}.sub{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.material-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.material{background:#fff;border:1px solid #e4e9f2;border-radius:17px;overflow:hidden}.material summary{list-style:none;padding:17px 18px;display:flex;align-items:flex-start;gap:12px;cursor:pointer}.material summary::-webkit-details-marker{display:none}.material summary:after{content:"＋";margin-left:auto;color:#687592;font-weight:800;font-size:16px}.material[open] summary:after{content:"−"}.material-icon{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--blue-soft);color:#485ce0;font-weight:900}.material strong{display:block;font-size:13px;line-height:1.4}.material small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.material-body{border-top:1px solid var(--line);padding:16px 18px 19px;font-size:12px;line-height:1.7;color:#36415b}.material-body h3{font-size:13px;margin:17px 0 6px;color:#1c2948}.material-body h3:first-child{margin-top:0}.material-body ul{margin:6px 0 12px;padding-left:19px}.material-body li{margin:3px 0}.material-body p{margin:6px 0}.example{background:#f6f7fc;border-left:3px solid #aeb8ff;padding:9px 11px;border-radius:0 9px 9px 0;margin:9px 0}.material-source{font-size:10px;color:#858ea3;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.practice-panel{padding:22px}.controls{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:10px;margin-top:18px}.field label{display:block;color:#59647e;font-size:10px;font-weight:800;margin:0 0 7px 2px}.field select{width:100%;border:1px solid #dfe4ef;border-radius:11px;padding:11px 12px;background:#fbfcff;color:var(--ink);outline:none}.primary,.secondary,.quiet{border:0;border-radius:12px;padding:11px 16px;font-weight:780;transition:transform .15s,background .15s}.primary{color:white;background:var(--blue);box-shadow:0 8px 18px rgba(83,109,254,.2)}.primary:hover{background:#4059e9;transform:translateY(-1px)}.secondary{color:#33416e;background:#edf0fb}.quiet{background:transparent;color:#66718c}.setup-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:15px}.practice{margin-top:15px;min-height:390px;padding:23px}.welcome{text-align:center;padding:35px 18px}.welcome-icon{width:58px;height:58px;margin:0 auto 15px;display:grid;place-items:center;border-radius:18px;background:var(--blue-soft);font-size:25px}.welcome p{color:var(--muted);font-size:13px;line-height:1.65;max-width:510px;margin:8px auto 18px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}.pills{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.pill{font-size:10px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:#f0f2f8;color:#596581}.pill.topic{background:var(--blue-soft);color:#485ce0}.counter{color:var(--muted);font-size:11px;font-weight:750}.track{height:6px;border-radius:20px;background:#edf0f6;overflow:hidden;margin-bottom:25px}.fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#536dfe,#8b8bff);transition:width .25s}.qtitle{font-size:clamp(19px,3vw,24px);line-height:1.4;letter-spacing:-.025em;margin:0 0 8px}.qnote{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 20px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:820px}.choice{text-align:left;background:#fbfcff;border:1px solid #e2e7f0;border-radius:12px;padding:12px 14px;color:#28334f;font-size:12px;line-height:1.5;display:flex;align-items:flex-start;gap:9px}.choice:hover{border-color:#aab4ff;background:#f8f9ff}.choice.selected{border-color:#7889ff;background:#f0f2ff;box-shadow:0 0 0 2px rgba(83,109,254,.1)}.choice-letter{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:7px;background:#eef0f6;color:#69738c;font-size:10px;font-weight:900}.choice.selected .choice-letter{background:var(--blue);color:white}.answer-input{max-width:700px}.answer-input textarea{width:100%;border:1px solid #dfe4ef;border-radius:11px;padding:12px;background:#fbfcff;color:var(--ink);min-height:82px;resize:vertical;line-height:1.5}.hint{color:#838ca1;font-size:10px;margin-top:7px}.feedback{display:none;margin-top:18px;border-radius:14px;padding:13px 15px;line-height:1.6;font-size:12px}.feedback.show{display:block}.feedback.correct{background:var(--green-soft);border:1px solid #cceede;color:#166c4e}.feedback.incorrect{background:var(--red-soft);border:1px solid #f5d4d8;color:#963b46}.feedback strong{display:block;margin-bottom:4px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px;margin-top:22px}.spacer{flex:1}.hidden{display:none!important}.summary{text-align:center;padding:25px 10px}.score{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;background:conic-gradient(var(--blue) var(--angle),#edf0f8 0);position:relative}.score:before{content:"";position:absolute;inset:9px;border-radius:50%;background:white}.score strong{position:relative;font-size:26px}.summary p{color:var(--muted);font-size:13px}.review{max-width:760px;text-align:left;margin:22px auto 0}.review-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:11px}.review-item strong{display:block;margin-bottom:4px}.review-item span{color:var(--muted)}.review-answer{color:var(--green);font-weight:750;margin-top:5px}.stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.stat{background:#f7f8fc;border-radius:12px;padding:10px 13px;min-width:110px}.stat strong{display:block;font-size:19px}.stat span{color:var(--muted);font-size:9px;font-weight:800}.footer{max-width:1120px;padding:0 20px 26px;margin:auto;color:#8992a7;font-size:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:760px){.material-list{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:span 2}}@media(max-width:540px){main{padding:0 12px}.topbar{padding:22px 18px 50px}.practice-panel,.practice{padding:17px}.choices{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.controls .field:first-child{grid-column:auto}.actions button{flex:1}.spacer{flex-basis:100%}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-inner">
+  <div class="topline"><div class="brand"><span class="brand-mark">Ma</span> Morphology Lab · English II.</div><a class="back-link" href="index.html">← Vissza a tantárgyakhoz</a></div>
+  <h1>Magyar fonetika</h1>
+  <p class="hero-copy">A feltöltött előadások és feladatlapok rendezett tananyaga, valamint a jegyzetek témáira épülő gyakorlófeladatok.</p>
+  <div class="hero-tags"><span class="hero-tag">9 feltöltött tananyag</span><span class="hero-tag">Az előadások témakörei szerint</span><span class="hero-tag">Azonnali visszajelzés</span></div>
+</div></header>
+<main>
+  <nav class="tabs" aria-label="Oldalrészek">
+    <button class="tab active" id="materials-tab">Tananyagok</button>
+    <button class="tab" id="practice-tab">Gyakorlás</button>
+  </nav>
+
+  <section id="materials-view">
+    <div class="panel intro-panel">
+      <div class="kicker">Tananyagkönyvtár</div>
+      <h2>Az összes feltöltött anyag</h2>
+      <p class="sub">Nyisd le az előadásokat a jegyzetek, példák és fontos szabályok megtekintéséhez. A sorrend követi a feltöltött fájlok dátumait.</p>
+      <div class="stats">
+        <div class="stat"><strong>8</strong><span>ELŐADÁS-BEMUTATÓ</span></div>
+        <div class="stat"><strong>1</strong><span>PDF-FELADATLAP</span></div>
+        <div class="stat"><strong>7</strong><span>FŐ TÉMAKÖR</span></div>
+      </div>
+    </div>
+
+    <div class="material-list">
+      <details class="material">
+        <summary><span class="material-icon">01</span><span><strong>A fonetika tárgya, a beszédhang felfedezése és a hangtan története</strong><small>2026. 09. 21. · 27 dia · c_12803.ppsx</small></span></summary>
+        <div class="material-body">
+          <h3>A fonetika tárgya</h3>
+          <p>A fonetika elnevezése a görög <em>phōnē</em> („hang”) szóból ered; magyar megfelelője a hangtan. Szűkebb értelemben a beszédhang vizsgálata, tágabb értelemben a nyelv hangzó oldalával, a beszéddel, a beszédhanggal és a belőle felépülő egységekkel (szóelem, szó, mondat) foglalkozik.</p>
+          <p>Az általános fonetika általános érvényű törvényszerűségeket keres; az egyes nyelvek fonetikája egy adott nyelv hangrendszerét vizsgálja.</p>
+          <h3>A fonetika ágai és segédtudományai</h3>
+          <ul><li><b>Artikulációs fonetika:</b> a beszéd létrehozása.</li><li><b>Akusztikai fonetika:</b> a beszéd fizikai jelenségként való vizsgálata.</li><li><b>Percepciós fonetika:</b> észlelés és feldolgozás.</li><li><b>Neurofonetika:</b> az agyi folyamatok.</li><li><b>Fonológia:</b> a beszédhangok és beszédjelenségek nyelvi rendszerben betöltött funkciója.</li></ul>
+          <p>Segédtudományai: anatómia, fiziológia, fizikai akusztika, pszichoakusztika és információelmélet.</p>
+          <h3>A beszédhang felfedezése és az írás fejlődése</h3>
+          <p>A beszédhang nem magától értetődő, öröktől adott kategória: a folyamatos hangfolyamatból az egyes szegmentumok elkülönítéséhez absztrakció szükséges.</p>
+          <ul><li><b>Képírás (piktográfia):</b> konkrét tárgyat, eseményt vagy körülményt képi formában ábrázol; nyelvtől függetlenül érthető lehet, de többféleképpen olvasható.</li><li><b>Fogalomírás (ideográfia):</b> a közlés részeit külön képek jelölik; a jel és a nyelvi szöveg kapcsolata lazább, elvont fogalmakat asszociációval is jelölhet.</li><li><b>Hangalakjelölő írás:</b> szótagírásra és hangírásra tagolható.</li><li><b>Szótagírás:</b> az írásjel szótagértékű; egy szót több jel együttese jelölhet.</li><li><b>Hangírás:</b> a nyelv szavainak jól elkülöníthető hangelemeit jelöli; a görögöknél a magánhangzók jelölése is kialakult.</li></ul>
+          <h3>Tudománytörténeti áttekintés</h3>
+          <ul><li>Az ókorban a szónokképzés, a jól artikulált, hangsúlyozott és intonált beszéd volt fontos.</li><li>A középkorban a vallási retorika, a reneszánszban az ember és a beszédképző szervek iránti érdeklődés erősödött.</li><li>A 16–17. században a nemzeti nyelvek, az oktatás, az énektanítás és a mesterséges világnyelv gondolata ösztönözte a hangtani kutatásokat.</li><li>A 18. században Kempelen Farkas a beszéd fiziológiai feltételeit és a beszélőgép működését vizsgálta.</li><li>A 19. században a beszédhangok leírása, az eszközfonetika és az elméleti fonetika fejlődött; a kimográf és az akusztikai kutatás új lehetőségeket adott.</li><li>A 20. században egyre több kutatás foglalkozott a hangképző szervek együttes működésével, az észleléssel és a gépi beszédfelismeréssel.</li></ul>
+          <p>A fonetika alkalmazási területei között szerepel az oktatás, az idegennyelv-oktatás, a gyógypedagógia és az énekpedagógia.</p>
+          <div class="material-source">Forrás: c_12803.ppsx · Mai magyar nyelv 1. · 2026. 09. 21.</div>
+        </div>
+      </details>
+
+      <details class="material">
+        <summary><span class="material-icon">02</span><span><strong>A magyar hangrendszer, a helyesírás és a fonetikai átírás</strong><small>2026. 09. 28. · 19 dia · c_12804.ppsx</small></span></summary>
+        <div class="material-body">
+          <h3>A magyar írás hangjelölő és betűíró jellege</h3>
+          <p>Egy-egy beszédhangnak egy vagy több írásjegy felel meg; az egy hangot jelölő írásjegyet vagy írásjegycsoportot betűnek nevezzük. A magyar írás latin betűs. A mai rendszer hosszú történeti folyamat eredménye, ezért az írás és a beszélt nyelv között lehet eltérés.</p>
+          <p>A magyar helyesírás a tananyag szerint a köztes típusba tartozik: nem teljesen felszíni, de nem is mély helyesírásrendszer. A betűállomány alapvetően a fonémákat jelöli a lexémákban és a morfémákban.</p>
+          <h3>A magyar helyesírás négy alapelve</h3>
+          <ul><li><b>Kiejtés szerinti írásmód:</b> a szóelemek írásformája a standard köznyelvi kiejtést követi.</li><li><b>Szóelemző írásmód:</b> a szótő és a toldalék, illetve az összetett szó tagjai felismerhetők maradnak.</li><li><b>Hagyományos írásmód:</b> történeti írásformák és a mai köznyelvben már nem élő hangértékű <em>ly</em> megőrzése.</li><li><b>Egyszerűsítő írásmód:</b> bizonyos hosszú mássalhangzó-kapcsolatok egyszerűsített írása.</li></ul>
+          <p>A magyar helyesírást 1832-ben szabályozták először; a fontosabb szabályzatdátumok: 1832, 1954, 1984 és 2015.</p>
+          <h3>Fonetikai átírás</h3>
+          <p>A fonetikai átírás a beszédhangok kiejtésének írásbeli rögzítése; a jelek a hangok konkrét megvalósulását jelölik. A tananyag példája: <em>adja</em> [aggya]. A fonetikai átírás a nyelvtanulást és a tudományos kutatást szolgálja.</p>
+          <ul><li>Az átírás a nyelvileg fontos hangelemeket jelölje.</li><li>Egy jel egy hangot képviseljen.</li><li>A hangnak mindig ugyanaz legyen a szimbóluma.</li><li>Az átírás latin betűs legyen.</li></ul>
+          <p>A durvább átírás a nyelvileg fontos hangkülönbségeket, a finomabb változat minden hangkülönbséget feltüntet. A legelterjedtebb rendszer az IPA; a tananyag megemlíti a Setala-féle átírást, a Magyar Egyezményes Hangjelölést és a Nádasdy Ádám–Siptár Péter-féle rendszert is.</p>
+          <p>Egyetlen átírás sem tökéletes: nincs minden különbségre elegendő jel, nem mindig van megfelelő viszonyítási alap, és az észlelés szubjektív.</p>
+          <div class="material-source">Forrás: c_12804.ppsx · Mai magyar nyelv 1. · 2026. 09. 28.</div>
+        </div>
+      </details>
+
+      <details class="material">
+        <summary><span class="material-icon">03</span><span><strong>A beszédszervek és a különleges beszédmódok</strong><small>2026. 10. 05. · 17 dia · c_12805.ppsx</small></span></summary>
+        <div class="material-body">
+          <h3>A beszédképzés szervei</h3>
+          <p>A beszédképzésben szerepet játszik a tüdő, a légcső és a gégefő, valamint a gége feletti üregrendszer, a toldalékcső.</p>
+          <ul><li><b>Tüdő:</b> a beszédhangképzéshez szükséges levegőmennyiséget és légnyomást biztosítja. A nyelvek többsége a kilégzési szakaszt használja.</li><li><b>Gége és hangszalagok:</b> a légcső a gégefőhöz vezet. A hangszalagok rugalmas izomkötegek; mozgásukkal és a kiáramló levegővel együttműködve hangot keltenek. A két hangszalag között található a hangrés (glottis).</li><li><b>Toldalékcső:</b> garatüregből, szájüregből és orrüregből áll.</li></ul>
+          <h3>A toldalékcső részei</h3>
+          <ul><li><b>Garatüreg:</b> a gégefőhöz közel helyezkedik el; alakja és mérete változtatható.</li><li><b>Szájüreg:</b> az ajkaktól a garatig tart. Részei többek között a fogmedrek, a kemény és lágy szájpadlás, az ínycsap és a nyelv. A nyelv a legmozgékonyabb és egyik legfontosabb artikuláló szerv.</li><li><b>Orrüreg:</b> az orrsövény két félüregre osztja. Nem mozgékony aktív artikuláló szerv, de jelentősen árnyalja a hangokat.</li></ul>
+          <h3>Artikulációs bázis</h3>
+          <p>A hangképző szervek jellemző mozgásainak és helyzeteinek összessége. A magyar artikulációs bázis fontos sajátosságai: a nyelv elöl-hátul irányú mozgása, az ajakkerekítés jelentésmegkülönböztető szerepe, a magánhangzók és mássalhangzók időtartamának fonológiai jelentősége, a mássalhangzók változatos képzési helye és módja, valamint az első szótagra eső főhangsúly.</p>
+          <h3>Különleges beszédmódok</h3>
+          <ul><li><b>Nyelőcsőbeszéd:</b> gégeirtáson átesett személyeknél; a nyelőcső peremének redői hozzák létre a hangot.</li><li><b>Hasbeszélés:</b> nem szó szerint a hasból való beszéd; az üregek beállításának módosításával és takarékos levegőgazdálkodással jön létre.</li><li><b>Füttynyelv:</b> távolsági kommunikációra alkalmas; a nyelv és a felső fogmedrek között kialakított szűk csatornán áramlik a levegő.</li></ul>
+          <div class="material-source">Forrás: c_12805.ppsx · Mai magyar nyelv 1. · 2026. 10. 05.</div>
+        </div>
+      </details>
+
+      <details class="material">
+        <summary><span class="material-icon">04</span><span><strong>A magyar beszédhangok állománya: a magánhangzók</strong><small>2026. 10. 19. · 26 dia · c_12806.ppsx</small></span></summary>
+        <div class="material-body">
+          <h3>Magánhangzók és mássalhangzók</h3>
+          <p>A képezhető beszédhangokat két nagy csoportra osztjuk. A magánhangzók képzésekor a levegő akadály nélkül távozik a szájüregből; szótagalkotó erejük van, és tiszta zöngehangok. A mássalhangzók képzésekor akadály keletkezik; nincs önálló szótagalkotó erejük, és zörej vagy zörej és zönge együttese jellemzi őket.</p>
+          <h3>A magánhangzók osztályozása</h3>
+          <ul><li><b>Időtartam szerint:</b> rövidek: a, e, i, o, ö, u, ü; hosszúak: á, é, í, ó, ő, ú, ű.</li><li><b>A nyelv vízszintes mozgása szerint:</b> elöl képzettek (magas): e, é, i, í, ö, ő, ü, ű; hátul képzettek (mély): a, á, o, ó, u, ú.</li><li><b>Az ajak működése szerint:</b> ajakkerekítéses: a, o, ó, ö, ő, u, ú, ü, ű; ajakréses: á, e, é, i, í.</li><li><b>A nyelv függőleges mozgása szerint:</b> legalsó: á; alsó: a, e; középső: é, o, ó, ö, ő; felső: i, í, u, ú, ü, ű.</li><li><b>Ajaknyílás szerint:</b> igen tág: á; tág: a, e; félig tág: é, o, ó, ö, ő; szűk: i, í, u, ú, ü, ű.</li><li><b>Állkapocsnyitás szerint:</b> igen nyílt: á; nyílt: a, e; félig zárt: é, o, ó, ö, ő; zárt: i, í, u, ú, ü, ű.</li></ul>
+          <p>A tananyag külön említi a nyílt <em>e</em> és a középzárt <em>ë</em> különbségét.</p>
+          <h3>Hangrend és illeszkedés</h3>
+          <p>A hangrend magas, mély vagy vegyes lehet. Az illeszkedés a hangrend törvényének kiterjesztése a toldalékokra: a szótő hangrendje határozza meg a toldalék hangrendjét.</p>
+          <ul><li>Kétalakú toldalék: <em>-val/-vel</em> (kutyával, tevével).</li><li>Háromalakú toldalék: <em>-hoz/-hez/-höz</em>, illetve <em>-on/-en/-ön</em>; ilyenkor az utolsó szótag hangrendje és ajakműködése is számít.</li><li>Nincs magas és mély változata például a <em>-kor</em>, <em>-ig</em> és <em>-ít</em> toldaléknak.</li><li>Vegyes hangrendű szavaknál ingadozás lehetséges; a toldalékot gyakran az utolsó szótag befolyásolja. Összetett szavaknál az utótag dönt.</li><li>Nem szabályos illeszkedésű példák: <em>nyilat, íjat</em>.</li></ul>
+          <h3>Diftongus és hiátus</h3>
+          <p>A diftongus két magánhangzó egyszótagos kapcsolata. Hiátus akkor keletkezik, ha két magánhangzó találkozik; a hiátustöltő hang lehet <em>j</em>, <em>v</em> vagy <em>h</em>. A tananyag hangsúlyozza, hogy ezek a hiátustöltő hangok nem teljes értékű hangok. Példák: <em>dió ~ dijó</em>, <em>Bea ~ Beja</em>.</p>
+          <h3>Az e hang megterheltsége</h3>
+          <p>Az előadás külön feladatot ad az <em>e</em> hang gyakoriságának és a sok e hangot tartalmazó szövegnek a megfigyelésére, illetve az eszperente szövegalkotásra.</p>
+          <div class="material-source">Forrás: c_12806.ppsx · Mai magyar nyelv 1. · 2026. 10. 19.</div>
+        </div>
+      </details>
+
+      <details class="material">
+        <summary><span class="material-icon">05</span><span><strong>A mássalhangzók osztályozása</strong><small>2026. 10. 26. · 15 dia · c_12807.ppsx</small></span></summary>
+        <div class="material-body">
+          <h3>A mássalhangzók osztályozási szempontjai</h3>
+          <ol><li>A hangszalagok működése szerint.</li><li>A képzés helye szerint.</li><li>A képzés módja szerint.</li><li>A szájpad és a nyelvcsap működése szerint.</li><li>Az időtartam szerint.</li></ol>
+          <h3>Zöngés és zöngétlen mássalhangzók</h3>
+          <p>Zöngés hang képzésekor rezegnek a hangszalagok; zöngétlen hang képzésekor nem rezegnek, a hanghoz a képzési akadályon keletkező zörej járul.</p>
+          <h3>Képzés helye szerint</h3>
+          <ul><li><b>Bilabiális (kétajkú):</b> b, p, m.</li><li><b>Labiodentális (ajak-fog):</b> v, f.</li><li><b>Dentális/alveoláris (fog/fogmeder):</b> d, t, n, z, sz, dz, c, l, r.</li><li><b>Posztalveoláris (hátulsó fogmeder):</b> zs, s, dzs, cs.</li><li><b>Palatális (elülső szájpadláshang):</b> gy, ty, ny, j.</li><li><b>Veláris (hátulsó szájpadláshang):</b> g, k.</li><li><b>Laringális (gégehang):</b> h.</li></ul>
+          <h3>Képzés módja szerint</h3>
+          <ul><li><b>Plozívák/zárhangok:</b> explozívák: b, p, d, t, g, k; okkluzívák: m, n, ny.</li><li><b>Spiránsok/frikatívák (réshangok):</b> v, f, z, sz, zs, s, h.</li><li><b>Affrikáták (zár-rés hangok):</b> dz, c, dzs, cs, gy, ty; az utóbbi kettő megítélése a tananyag szerint vitatott.</li><li><b>Tremuláns (pergőhang):</b> r.</li><li><b>Approximáns (közelítőhang):</b> l, j.</li></ul>
+          <p>A szájpad és a nyelvcsap működése szerint orális (szájhangok) és nazális (orrhangok: m, n, ny) hangokat különböztetünk meg. Időtartam szerint rövid és hosszú mássalhangzók vannak.</p>
+          <h3>Egyéb variánsok</h3>
+          <p>A jegyzet több, meghatározott hangkörnyezetben megjelenő variánst sorol fel: a <em>j</em> zöngétlen változatát f, p és k után (<em>döfj, kapj, rakj</em>); az <em>m</em> és <em>n</em> képzési helyének változását f, v, illetve g, k előtt (<em>hamvas, honvéd, ing, munka</em>); valamint a <em>h</em> különböző változatait (<em>ihlet, technika, pech; Allah, potroh, jacht</em>).</p>
+          <div class="material-source">Forrás: c_12807.ppsx · Mai magyar nyelv 1. · 2026. 10. 26.</div>
+        </div>
+      </details>
+
+      <details class="material">
+        <summary><span class="material-icon">06</span><span><strong>A mássalhangzótörvények és más hangjelenségek</strong><small>2026. 11. 02. · 27 dia · c_12808.ppsx</small></span></summary>
+        <div class="material-body">
+          <h3>Hasonulás</h3>
+          <p>Két szomszédos hang közül az egyik megváltoztatja a másikat.</p>
+          <ul><li><b>Részleges hasonulás:</b> a hang egy képzésmozzanatban változik meg. Lehet a képzés helye szerinti, zöngésség szerinti, illetve zöngétlenség szerinti.</li><li><b>Teljes hasonulás:</b> az egyik hang teljesen olyanná válik, mint a mellette álló. Lehet írásban jelölt vagy jelöletlen.</li></ul>
+          <div class="example">Részleges hasonulás példák a diákból: <em>vasgolyó</em> [vazsgolyó], <em>kénpor, lengyel, angyal, kínpad, gyöngyözik, kengyel, ponty</em>.</div>
+          <div class="example">Teljes hasonulás példák: <em>hagyja</em> [haggya], <em>emberrel, barátommal</em>; jelöletlen példák: <em>anyja, bátyja, hagyja</em>.</div>
+          <h3>Összeolvadás</h3>
+          <p>Két szomszédos hang úgy hat egymásra, hogy mindkettő megváltozik; az eredmény egy harmadik hang. Példák: <em>tudja</em> [tuggya], <em>barátság</em> [baráccság], <em>kertje</em> [kertye].</p>
+          <h3>Rövidülés</h3>
+          <p>A tananyag szűkebb értelmezése szerint akkor beszélünk róla, ha egy hosszú mássalhangzó egy másik mássalhangzó mellé kerül, és kiejtéskor megrövidül. Példák: <em>hallgat</em> [halgat], <em>arccal</em> [arcal]. A rövidülést a helyesírás nem jelöli.</p>
+          <h3>Hangkivetés / hangkiesés / elízió</h3>
+          <p>A szűkebb értelmezés szerint három vagy több egymás mellé kerülő mássalhangzó esetén rendszerint a középső hang kiesik. Példák: <em>mindnyájan</em> [minnyájan], <em>kösd be</em> [kösbe]. A hangkivetést a helyesírás nem jelöli.</p>
+          <h3>Tágabb értelemben említett hangjelenségek</h3>
+          <ul><li><b>Rövidülés és nyúlás:</b> a beszédhang időtartama csökken vagy növekszik; példák: <em>lehellet</em> [lehetet], <em>bakancs</em> [bakkancs], <em>posta</em> [pósta].</li><li><b>Magánhangzók kiesése:</b> például <em>miért</em> [mér], <em>európa</em> [Erópa].</li><li><b>Hangbetoldás/epentézis:</b> plusz hang jelenik meg; például <em>fiú</em> [fijú], <em>kié</em> [kijé], illetve <em>hangfelvétel</em> [hangöfelvétel].</li><li><b>Távhasonulás/mássalhangzó-harmónia:</b> távolabbi hangok hatnak egymásra.</li><li><b>Metatézis/hangcsere:</b> hangok helyet cserélnek; például <em>létra → rétla</em>, <em>játék → jákét</em>, <em>trafik → tafrik</em>.</li></ul>
+          <p>A jegyzet különbséget tesz a standard köznyelv és a területhez kötődő nyelvjárás között; egyes példák nyelvjárási vagy szóbeli kommunikációs jelenségként szerepelnek.</p>
+          <div class="material-source">Forrás: c_12808.ppsx · Mai magyar nyelv 1. · 2026. 11. 02.</div>
+        </div>
+      </details>
+
+      <details class="material">
+        <summary><span class="material-icon">07</span><span><strong>Hangtörvények – összefoglaló feladatok</strong><small>2026. 11. 23. · 24 dia · c_12809.ppsx</small></span></summary>
+        <div class="material-body">
+          <h3>Az előadás feladattípusai</h3>
+          <ul><li>Szöveg szavainak csoportosítása magas, mély és vegyes hangrend szerint.</li><li>Csak zöngés vagy csak zöngétlen mássalhangzókat tartalmazó szavak kigyűjtése.</li><li>A részleges hasonulás típusának felismerése: képzés helye szerinti, zöngéssé válás, zöngétlenné válás.</li><li>A teljes hasonulás jelöltségének megállapítása.</li><li>Kiejtett alakok helyes írásbeli alakjának visszaállítása.</li><li>Mássalhangzó-rövidülés és mássalhangzó-kiesés felismerése mondatokban és szavakban.</li><li>Részleges hasonulás, teljes hasonulás és összeolvadás megkülönböztetése.</li><li>Hiányzó magánhangzók pótlása az u/ü és o/ö választásával; helytelenül írt szavak felismerése.</li></ul>
+          <h3>A diákban szereplő szóanyag példái</h3>
+          <p><b>Részleges hasonulás:</b> rajztábla, kénpor, könyvtár, lengyel, lábtartó, angyal, ósdi, kínpad, gyöngyözik, biztat, ácsból, kengyel, lágyszívű, ponty, vágták, kontyos, egység, rongyos, gyöngyök, városból.</p>
+          <p><b>Teljes hasonulás jelöltségének vizsgálata:</b> abból, arccal, találják, nagyjából, akkor, egészséges, fűzzék, anyját, rogyjanak, olvassátok, főzzük, húzzák, gomboljad, kússzon, átkároljuk, afféle, Kossuthtal, eddzétek, gőzzé, hányjátok, kastéllyal.</p>
+          <p><b>Kiejtett alakból helyes írás:</b> acc → adsz; maracc → maradsz; kölcség → költség; boloncság → bolondság; eccer → egyszer; másoccor → másodszor; jáccik → játszik; baráccság → barátság; taníttyák → tanítják; láccik → látszik; kertyük → kertjük; aggyuk → adjuk.</p>
+          <p><b>Magánhangzó-pótlás:</b> domború, keselyű, düledezik, például, eskü, kapu, gyürkőzik, Samu, úszók, hegedül, becsül, virul, hegedű, belül, összegyűlik, szédül; hajó, lepedő, padról, védő, súlyzó, óvoda, valamiből, helytartó, vályútól, szőnyegről, uszoda, autó, szülő, görgő, lottó.</p>
+          <div class="material-source">Forrás: c_12809.ppsx · Mai magyar nyelv 1. · 2026. 11. 23.</div>
+        </div>
+      </details>
+
+      <details class="material">
+        <summary><span class="material-icon">08</span><span><strong>A szótag és a szótagolás, elválasztás</strong><small>2026. 12. 07. · 24 dia · c_12810.ppsx</small></span></summary>
+        <div class="material-body">
+          <h3>A szótag meghatározása</h3>
+          <p>A szótag a beszédnek a beszédhangnál magasabb, a szónál alacsonyabb szintű szerveződési egysége. A legáltalánosabb megfogalmazás szerint a folytonosság megtörése nyomán keletkezik.</p>
+          <h3>A szótag meghatározásának megközelítései</h3>
+          <ul><li><b>Nyomatéki elmélet:</b> a nyomaték folyamatosságának megszakadása új szótag észleléséhez vezet.</li><li><b>Hangzóssági elmélet:</b> a szótagot a hangzósság, a hallhatóság alapján írja le; lehet emelkedő, eső vagy emelkedő-eső szerkezet.</li><li><b>Fonológiai megközelítés:</b> kötelező központi fonémát és nem kötelező szegélyfonémákat különít el. A központi elem jellemzően magánhangzó, de egyes nyelvekben szótagalkotó mássalhangzó is lehet.</li></ul>
+          <p>A gyakori szerkezeti jelölések: CV (nyílt szótag), VC és CVC (zárt szótagok).</p>
+          <h3>A szótag szerepe</h3>
+          <p>A szótag a beszélő számára természetes nyelvi egység: a gyermekek már kisgyermekkorban képesek szótagolni, és a beszédtervezésben, beszédészlelésben is jelentős szerepe van. Nyelvbotláskor is gyakran egész szótag vagy szó ismétlődik.</p>
+          <h3>Szótagolás és elválasztás</h3>
+          <ul><li>Minden szó annyi szótagú, ahány magánhangzó van benne.</li><li>A magánhangzó önmagában is alkothat szótagot.</li><li>A szótag magánhangzóval vagy egyetlen rövid mássalhangzóval kezdődhet.</li><li>Az egyetlen magánhangzót tartalmazó szavakat nem választjuk el.</li><li>Hosszú kétjegyű mássalhangzónál elválasztáskor a teljes rövid mássalhangzót mindkét szótagban kiírjuk.</li><li>A <em>dz</em> és <em>dzs</em>, valamint a <em>ch</em> és <em>x</em> betűkapcsolat külön szabályok szerint viselkedik.</li><li>Az összetett szavakat az alkotó tagok szerint választjuk el akkor is, ha a taghatár nem esik egybe a természetes szótaghatárral.</li></ul>
+          <div class="example">Példák: ka-to-na; meny-nyi; di-ó; Ist-ván; fi-a-i-é; pogy-gyász; ko-or-di-nál; in-di-vi-du-um; meg-e-rő-sít; kis-asz-szony.</div>
+          <p>Az előadás feladatai között szerepel a szótagolás, a mozaikszók elválasztása, az összetett szavak kétféle elválasztása és a szabályok megfogalmazása példák alapján.</p>
+          <div class="material-source">Forrás: c_12810.ppsx · Mai magyar nyelv 1. · 2026. 12. 07.</div>
+        </div>
+      </details>
+
+      <details class="material">
+        <summary><span class="material-icon">09</span><span><strong>Helyesírásunk alapelvei – PDF-feladatlap</strong><small>3 oldal · c_12813.pdf</small></span></summary>
+        <div class="material-body">
+          <h3>A kiejtés szerinti írásmód</h3>
+          <p>A szóelemek írásformáját a standard köznyelvi kiejtés szerint rögzítjük. A feladatlap tárgyalja az i, u, ü és hosszú párjaik írását, a szóvégi alakokat, a melléknevek hosszú ú/ű végződését, az alakváltozatokat és a tőváltozatokat.</p>
+          <p>A tőváltozatok között szerepelnek a megrövidülő hosszú magánhangzót tartalmazó alakok (például zsír – zsírt – zsíros, de zsiradék; húsz – húszat – húszan, de huszadik, huszon-), valamint a híd, ín, nyíl, víz, kút, lúd, nyúl, rúd, úr, út, fűz, szűz és tűz típusú szavak.</p>
+          <h3>A toldalékok írása</h3>
+          <ul><li>Mindig hosszú: -ít/-dít/-sít; -ú/-ű, -jú/-jű; -tyú/-tyű; -ból/-ből, -tól/-től; alól, elől, felől, mellől.</li><li>Mindig rövid: -ul/-ül/-dul/-dül; -ul/-ül/-stul/-stül; alul, hátul; -szor/-szer/-ször; -kor; -ig; toldalékos alak végén az -i.</li><li>A tárgy ragját egy t-vel írjuk: lányt, hajót.</li><li>A -képp/-képpen ragot két p-vel írjuk: ekképp, másképp.</li><li>Több toldalék mássalhangzója magánhangzó után megkettőződhet, mássalhangzó után nem: tanított/tanult; elvégzett/bérelt; Kolozsvárott/Kolozsvárt.</li></ul>
+          <h3>Szóelemző, hagyományos és egyszerűsítő írásmód</h3>
+          <p>A szóelemző írásmód segít felismerni a szótövet, a toldalékot és az összetett szavak tagjait. A hagyományos írásmód megőrzi a régies családnévírásmódot és az <em>ly</em> betűt. Az egyszerűsítő írásmód bizonyos esetekben rövidíti az azonos vagy hasonló mássalhangzók írását; más esetekben nem alkalmazzuk az egyszerűsítést.</p>
+          <h3>A feladatlap feladattípusai</h3>
+          <ul><li>Alakváltozatok és tőváltozatok táblázatának kitöltése.</li><li>Fonetikus alakból a helyes íráskép visszaállítása.</li><li>Gyakori hibák okának megmagyarázása.</li><li>J vagy ly kiválasztása.</li><li>Helyesírási alapelv felismerése és a szabály alkalmazása.</li></ul>
+          <div class="material-source">Forrás: c_12813.pdf · Helyesírásunk alapelvei · 3 oldal.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice-view" class="hidden">
+    <div class="panel practice-panel">
+      <div class="kicker">Gyakorló mód</div>
+      <h2>Válaszd ki, mit szeretnél gyakorolni</h2>
+      <p class="sub">A feladatok a feltöltött előadások és feladatlapok témáit követik. Minden válasz után javítást és rövid magyarázatot kapsz.</p>
+      <div class="controls">
+        <div class="field"><label for="topic-select">TÉMAKÖR</label><select id="topic-select"><option value="all">Minden témakör</option><option value="alapok">Fonetika és alapfogalmak</option><option value="beszedszervek">Beszédszervek</option><option value="maganhangzok">Magánhangzók</option><option value="massalhangzok">Mássalhangzók</option><option value="hangtorvenyek">Mássalhangzótörvények</option><option value="szotag">Szótag és elválasztás</option><option value="helyesiras">Helyesírás</option></select></div>
+        <div class="field"><label for="format-select">FELADATTÍPUS</label><select id="format-select"><option value="all">Minden típus</option><option value="mcq">Feleletválasztás</option><option value="definition">Fogalmak, meghatározások</option><option value="gap">Hiányos szavak, kiegészítés</option><option value="transform">Átalakítás, felismerés</option></select></div>
+        <div class="field"><label for="count-select">FELADATSZÁM</label><select id="count-select"><option value="10">10 feladat</option><option value="20">20 feladat</option><option value="all">Összes elérhető</option></select></div>
+      </div>
+      <div class="setup-actions"><button class="primary" id="start-btn">Gyakorlás indítása →</button><button class="quiet" id="shuffle-btn">↻ Új véletlen feladatsor</button></div>
+      <div class="stats">
+        <div class="stat"><strong id="stat-sessions">0</strong><span>GYAKORLÁS</span></div>
+        <div class="stat"><strong id="stat-answered">0</strong><span>MEGVÁLASZOLT</span></div>
+        <div class="stat"><strong id="stat-accuracy">—</strong><span>PONTOSSÁG</span></div>
+        <div class="stat"><strong id="best-badge">—</strong><span>LEGJOBB EREDMÉNY</span></div>
+      </div>
+    </div>
+
+    <section class="panel practice" aria-live="polite">
+      <div id="welcome-view" class="welcome"><div class="welcome-icon">✍️</div><h2>Készen állsz?</h2><p>Válassz témakört, feladattípust és feladatszámot, majd indítsd el a gyakorlást.</p><button class="primary" id="welcome-start">10 vegyes feladat →</button></div>
+      <div id="question-view" class="hidden">
+        <div class="head"><div class="pills"><span class="pill topic" id="topic-pill"></span><span class="pill" id="format-pill"></span></div><span class="counter" id="counter"></span></div>
+        <div class="track"><div class="fill" id="progress-fill"></div></div>
+        <h2 class="qtitle" id="question-title"></h2><p class="qnote" id="question-note"></p>
+        <div id="answer-area"></div><div class="feedback" id="feedback" role="status"></div>
+        <div class="actions"><button class="secondary" id="hint-btn">Súgó</button><button class="quiet" id="skip-btn">Kihagyás</button><span class="spacer"></span><button class="primary" id="check-btn">Válasz ellenőrzése</button><button class="primary hidden" id="next-btn">Következő →</button></div>
+      </div>
+      <div id="summary-view" class="summary hidden"></div>
+    </section>
+  </section>
+</main>
+<footer class="footer"><span>Magyar fonetika · A feltöltött kurzusanyagok alapján összeállítva</span><span>A gyakorlási eredmények ebben a böngészőben tárolódnak.</span></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const TOPICS = {alapok:'Fonetika és alapfogalmak',beszedszervek:'Beszédszervek',maganhangzok:'Magánhangzók',massalhangzok:'Mássalhangzók',hangtorvenyek:'Mássalhangzótörvények',szotag:'Szótag és elválasztás',helyesiras:'Helyesírás'};
+const FORMATS = {mcq:'Feleletválasztás',definition:'Fogalom',gap:'Kiegészítés',transform:'Átalakítás / felismerés'};
+const BANK = [
+{id:'a1',topic:'alapok',format:'definition',prompt:'Mi a fonetika magyar megfelelője, és mi a szűkebb értelemben vett tárgya?',answer:['hangtan; a beszédhang vizsgálata','hangtan, a beszédhang vizsgálata'],hint:'A meghatározásban a „hangtan” szó és a legkisebb vizsgálható beszédegység szerepel.',explanation:'A fonetika magyar megfelelője a hangtan; szűkebb értelemben a beszédhangot vizsgálja.'},
+{id:'a2',topic:'alapok',format:'mcq',prompt:'Melyik fonetikai ág vizsgálja a beszéd létrehozását?',choices:['Artikulációs fonetika','Akusztikai fonetika','Percepciós fonetika','Neurofonetika'],answer:'Artikulációs fonetika',hint:'A szó a beszédszervek működésére, a hangképzésre utal.',explanation:'Az artikulációs fonetika a beszéd létrehozásával foglalkozik.'},
+{id:'a3',topic:'alapok',format:'mcq',prompt:'Melyik terület vizsgálja a beszédet fizikai jelenségként?',choices:['Akusztikai fonetika','Neurofonetika','Fonológia','Anatómia'],answer:'Akusztikai fonetika',hint:'Az akusztika a hang fizikai tulajdonságaihoz kapcsolódik.',explanation:'Az akusztikai fonetika a beszéd fizikai szerkezetét vizsgálja.'},
+{id:'a4',topic:'alapok',format:'mcq',prompt:'Melyik terület áll a beszéd észlelésének és feldolgozásának vizsgálatához a legközelebb?',choices:['Percepciós fonetika','Artikulációs fonetika','Fizikai akusztika','Anatómia'],answer:'Percepciós fonetika',hint:'A latin eredetű szó jelentése: észlelés.',explanation:'A percepciós fonetika a beszéd észlelésével és feldolgozásával foglalkozik.'},
+{id:'a5',topic:'alapok',format:'mcq',prompt:'Melyik írástípusban ábrázolják a konkrét tárgyakat és eseményeket képi formában?',choices:['Képírás (piktográfia)','Fogalomírás (ideográfia)','Szótagírás','Hangírás'],answer:'Képírás (piktográfia)',hint:'A „piktogram” szó is képi jelre utal.',explanation:'A piktográfia konkrét tárgyat, eseményt vagy körülményt képi formában ábrázol.'},
+{id:'a6',topic:'alapok',format:'mcq',prompt:'Melyik állítás jellemző a hangírásra?',choices:['A nyelv jól elkülöníthető hangelemeit jelöli.','Minden szóhoz egy teljes képet rendel.','Csak fogalmakat jelenít meg.','Nem utal nyelvi tartalomra.'],answer:'A nyelv jól elkülöníthető hangelemeit jelöli.',hint:'A beszédhangok elkülönítése teszi lehetővé ezt az írástípust.',explanation:'A hangírás a szótagírás után fejlődött ki, és a hangelemek jelölésére épül.'},
+{id:'a7',topic:'alapok',format:'gap',prompt:'A fonetika kifejezés a görög phōnē, azaz „_____” szóból ered.',answer:['hang'],hint:'A szó magyar megfelelője a hangtan.',explanation:'A phōnē jelentése: hang.'},
+{id:'a8',topic:'alapok',format:'definition',prompt:'Mit nevezünk fonológiának a kurzusanyag meghatározása szerint?',answer:['a beszédhangok nyelvi rendszerben betöltött funkciójának vizsgálata','a beszédhangok nyelvi rendszerben betöltött funkciója'],hint:'Nem pusztán a hang létrehozását vagy fizikai tulajdonságát vizsgálja, hanem a nyelvi szerepét.',explanation:'A fonológia funkcionális hangtan: a beszédhangok és jelenségek nyelvi rendszerben betöltött szerepét vizsgálja.'},
+{id:'a9',topic:'alapok',format:'mcq',prompt:'Melyik a fonetika egyik segédtudománya, amely a beszédképző és hallószervek működéséről ad ismereteket?',choices:['Fiziológia','Pszichoakusztika','Információelmélet','Történelem'],answer:'Fiziológia',hint:'Az anatómia a szervek felépítésével, ez a tudomány a működésükkel foglalkozik.',explanation:'A fiziológia a beszédképző apparátus és a hallószerv működését vizsgálja.'},
+
+{id:'b1',topic:'beszedszervek',format:'mcq',prompt:'Melyik sorrend írja le helyesen a beszédképzésben szereplő fő szerveket a tüdőtől a hang útjáig?',choices:['Tüdő – légcső és gégefő – toldalékcső','Toldalékcső – tüdő – légcső','Garat – tüdő – orrüreg','Szájüreg – hangszalag – tüdő'],answer:'Tüdő – légcső és gégefő – toldalékcső',hint:'A levegő a tüdőből indul, majd a légcsövön keresztül jut a gégefőhöz.',explanation:'A beszédképzésben a tüdő, a légcső és gégefő, majd a garat-, száj- és orrüregből álló toldalékcső vesz részt.'},
+{id:'b2',topic:'beszedszervek',format:'definition',prompt:'Melyik három üreg alkotja a toldalékcsövet?',answer:['garatüreg, szájüreg, orrüreg','garat száj orrüreg'],hint:'Egy a gégefőhöz közeli üreg, egy a hangok fő artikulációs tere és egy az orrüreg.',explanation:'A toldalékcső a garat-, a száj- és az orrüregből áll.'},
+{id:'b3',topic:'beszedszervek',format:'mcq',prompt:'Melyik levegőáramlási szakaszt használja a legtöbb nyelv elsődlegesen beszédképzésre?',choices:['Kilégzési szakasz','Belégzési szakasz','Mindig mindkettőt azonos arányban','Egyiket sem'],answer:'Kilégzési szakasz',hint:'A hangképzéshez a tüdőből kiáramló levegő szolgáltatja a légáramot.',explanation:'A tananyag szerint szinte minden nyelv elsődlegesen a kilégzési szakaszt használja.'},
+{id:'b4',topic:'beszedszervek',format:'gap',prompt:'A két hangszalag között található hangrést _____-nak nevezzük.',answer:['glottis'],hint:'A szó g betűvel kezdődik.',explanation:'A hangrés latin-görög eredetű elnevezése: glottis.'},
+{id:'b5',topic:'beszedszervek',format:'definition',prompt:'Mi az artikulációs bázis?',answer:['a hangképző szervek jellemző mozgásainak és helyzeteinek összessége','a hangképző szervek mozgásainak és helyzeteinek összessége'],hint:'A meghatározás a hangképző szervek mozgásaira és beállítódására utal.',explanation:'Az artikulációs bázis a hangképző szervek jellemző mozgásainak és helyzeteinek összessége.'},
+{id:'b6',topic:'beszedszervek',format:'mcq',prompt:'Melyik NEM a toldalékcső része?',choices:['Tüdő','Garatüreg','Szájüreg','Orrüreg'],answer:'Tüdő',hint:'A toldalékcső a gégefő feletti üregrendszer.',explanation:'A toldalékcső a garat-, száj- és orrüregből áll; a tüdő a légáramot biztosítja.'},
+{id:'b7',topic:'beszedszervek',format:'mcq',prompt:'Melyik különleges beszédmód alkalmas különösen távolsági kommunikációra?',choices:['Füttynyelv','Nyelőcsőbeszéd','Hasbeszélés','Suttogás'],answer:'Füttynyelv',hint:'A név a hangadás módjára utal.',explanation:'A füttynyelv nagyon jó távolsági kommunikációra.'},
+
+{id:'m1',topic:'maganhangzok',format:'mcq',prompt:'Melyik állítás jellemző a magánhangzók képzésére?',choices:['A levegő akadály nélkül távozik a szájüregből.','A levegő mindig teljes zárba ütközik.','Nincs zönge a képzésükben.','Nincs szótagalkotó erejük.'],answer:'A levegő akadály nélkül távozik a szájüregből.',hint:'A magánhangzók nyíláshangok.',explanation:'A magánhangzók képzésekor a levegő akadály nélkül távozik; szótagalkotó erejük van.'},
+{id:'m2',topic:'maganhangzok',format:'gap',prompt:'Sorold fel a rövid magyar magánhangzókat vesszővel elválasztva!',answer:['a, e, i, o, ö, u, ü','a e i o ö u ü'],hint:'Hét rövid magánhangzó van.',explanation:'A tananyagban felsorolt rövid magánhangzók: a, e, i, o, ö, u, ü.'},
+{id:'m3',topic:'maganhangzok',format:'gap',prompt:'Sorold fel a hosszú magyar magánhangzókat vesszővel elválasztva!',answer:['á, é, í, ó, ő, ú, ű','á é í ó ő ú ű'],hint:'A rövid párjaik ékezetes hosszú alakjai.',explanation:'A tananyagban felsorolt hosszú magánhangzók: á, é, í, ó, ő, ú, ű.'},
+{id:'m4',topic:'maganhangzok',format:'mcq',prompt:'Melyik csoport tartalmaz kizárólag magas (elöl képzett) magánhangzókat?',choices:['e, é, i, í, ö, ő, ü, ű','a, á, o, ó, u, ú','a, e, o, u','á, a, ó, ú'],answer:'e, é, i, í, ö, ő, ü, ű',hint:'A magas magánhangzók között az e/é és az i/í is szerepel.',explanation:'A magas magánhangzók: e, é, i, í, ö, ő, ü, ű.'},
+{id:'m5',topic:'maganhangzok',format:'mcq',prompt:'Melyik csoport tartalmaz kizárólag mély (hátul képzett) magánhangzókat?',choices:['a, á, o, ó, u, ú','e, é, i, í, ö, ő, ü, ű','á, é, í, ó','e, ö, ü'],answer:'a, á, o, ó, u, ú',hint:'A mély magánhangzók a nyelv hátsó részével képződnek.',explanation:'A mély magánhangzók: a, á, o, ó, u, ú.'},
+{id:'m6',topic:'maganhangzok',format:'mcq',prompt:'Melyik magánhangzó ajakréses a tananyag felsorolása szerint?',choices:['é','ö','ó','ü'],answer:'é',hint:'Az ajakréses csoport: á, e, é, i, í.',explanation:'Az ajakréses magánhangzók: á, e, é, i, í.'},
+{id:'m7',topic:'maganhangzok',format:'mcq',prompt:'Melyik toldalék illeszkedik három alakban a hangrendhez és az ajakműködéshez?',choices:['-hoz/-hez/-höz','-kor','-ig','-ít'],answer:'-hoz/-hez/-höz',hint:'A három alakban a szó utolsó szótagja dönt.',explanation:'A -hoz/-hez/-höz háromalakú toldalék; hasonlóan három alakja van az -on/-en/-ön toldaléknak.'},
+{id:'m8',topic:'maganhangzok',format:'mcq',prompt:'Melyik toldalék NEM rendelkezik magas és mély hangrendű változattal a jegyzet példái szerint?',choices:['-kor','-val/-vel','-hoz/-hez/-höz','-on/-en/-ön'],answer:'-kor',hint:'A jegyzet példái: -kor, -ig, -ít.',explanation:'A -kor, -ig és -ít toldalékoknak nincs magas és mély változatuk.'},
+{id:'m9',topic:'maganhangzok',format:'gap',prompt:'A hiátus megszüntetésére a jegyzet a j, v és _____ hangot sorolja fel.',answer:['h'],hint:'A három hiátustöltő hang: j, v, ...',explanation:'A tananyag szerint a hiátustöltő hang lehet j, v vagy h.'},
+{id:'m10',topic:'maganhangzok',format:'definition',prompt:'Mi a diftongus?',answer:['két magánhangzó egyszótagos kapcsolata','két magánhangzó egy szótagban'],hint:'A magyar megnevezése kettőshangzó.',explanation:'A diftongus két magánhangzó egyszótagos kapcsolata.'},
+{id:'m11',topic:'maganhangzok',format:'mcq',prompt:'Melyik szó szerepel a jegyzetben nem szabályos illeszkedésű példaként?',choices:['nyilat','kutyával','tevével','tükörhöz'],answer:'nyilat',hint:'A jegyzetben két példa van: nyilat és íjat.',explanation:'A nyilat és az íjat a tananyag nem szabályos illeszkedésű szavakként említi.'},
+{id:'m12',topic:'maganhangzok',format:'transform',prompt:'Egészítsd ki a megfelelő u/ü betűvel: dombor__, kesely__, példá__. Írd le a három helyes szót vesszővel elválasztva.',answer:['domború, keselyű, például','domború keselyű például'],hint:'Figyelj arra, hogy egyes szavak végén hosszú ú vagy ű áll.',explanation:'A helyes alakok: domború, keselyű, például.'},
+{id:'m13',topic:'maganhangzok',format:'mcq',prompt:'Melyik példa mutatja a hiátustöltő j megjelenését?',choices:['dió → dijó','tükör → tükörhöz','kutyával → kutyával','húsz → huszadik'],answer:'dió → dijó',hint:'A két magánhangzó közé egy j kerül.',explanation:'A jegyzet példája: dió ~ dijó.'},
+
+{id:'c1',topic:'massalhangzok',format:'mcq',prompt:'Mitől zöngés egy mássalhangzó?',choices:['A hangszalagok rezegnek a képzésekor.','A levegő akadály nélkül távozik.','A hang csak az orrüregben képződik.','A hang mindig hosszú.'],answer:'A hangszalagok rezegnek a képzésekor.',hint:'A zönge a hangszalagok rezgésével függ össze.',explanation:'Zöngés mássalhangzó képzésekor a hangszalagok rezegnek.'},
+{id:'c2',topic:'massalhangzok',format:'mcq',prompt:'Melyik csoport tartalmazza a nazális (orrhang) mássalhangzókat a tananyag szerint?',choices:['m, n, ny','b, p, m','v, f','g, k, h'],answer:'m, n, ny',hint:'Három hang tartozik ebbe a csoportba.',explanation:'A nazális hangok: m, n, ny.'},
+{id:'c3',topic:'massalhangzok',format:'mcq',prompt:'Melyik csoportban vannak bilabiális (két ajakkal képzett) mássalhangzók?',choices:['b, p, m','v, f','g, k','zs, s, cs'],answer:'b, p, m',hint:'A bilabiális szó két ajakra utal.',explanation:'A két ajakkal képzett hangok: b, p, m.'},
+{id:'c4',topic:'massalhangzok',format:'mcq',prompt:'Melyik mássalhangzó-pár tartozik a labiodentális (ajak-fog) csoportba?',choices:['v, f','b, p','g, k','gy, ty'],answer:'v, f',hint:'A képzés helyét az alsó ajak és a fogak adják.',explanation:'A labiodentális hangok: v és f.'},
+{id:'c5',topic:'massalhangzok',format:'mcq',prompt:'Melyik hangok velárisak (hátulsó szájpadláshangok) a jegyzet szerint?',choices:['g, k','b, p','zs, s','gy, ty'],answer:'g, k',hint:'A nyelv hátsó része vesz részt a képzésükben.',explanation:'A veláris hangok: g és k.'},
+{id:'c6',topic:'massalhangzok',format:'mcq',prompt:'Melyik sor tartalmaz csak frikatívákat (réshangokat) a jegyzet felsorolása szerint?',choices:['v, f, z, sz, zs, s, h','b, p, d, t, g, k','dz, c, dzs, cs','r, l, j'],answer:'v, f, z, sz, zs, s, h',hint:'A réshangoknál a levegő szűk résen áramlik át.',explanation:'A jegyzet frikatívái: v, f, z, sz, zs, s, h.'},
+{id:'c7',topic:'massalhangzok',format:'mcq',prompt:'Melyik sorban szerepelnek a palatális hangok?',choices:['gy, ty, ny, j','g, k','v, f','d, t, n, z'],answer:'gy, ty, ny, j',hint:'Elülső szájpadláshangokról van szó.',explanation:'A palatális hangok: gy, ty, ny, j.'},
+{id:'c8',topic:'massalhangzok',format:'definition',prompt:'Mi a nazális hangok másik megnevezése?',answer:['orrhangok','orrhang'],hint:'A hangok képzésében az orrüreg is szerepet kap.',explanation:'A nazális hangok orrhangok; a kurzusanyag m, n, ny hangokat sorol ide.'},
+
+{id:'h1',topic:'hangtorvenyek',format:'definition',prompt:'Mi történik részleges hasonuláskor?',answer:['az egyik hang egy képzésmozzanatban megváltoztatja a mellette álló hangot','az egyik hang egy képzésmozzanatban változik meg'],hint:'A változás nem terjed ki a hang minden tulajdonságára.',explanation:'Részleges hasonuláskor az egyik hang egy képzésmozzanatban változik meg.'},
+{id:'h2',topic:'hangtorvenyek',format:'mcq',prompt:'Melyik szó példázza a zöngésség szerinti részleges hasonulást a jegyzet feladatsorából?',choices:['ósdi','kénpor','gyöngyök','ponty'],answer:'ósdi',hint:'A jegyzet megoldó diáján az ósdi, ácsból és városból ebbe a csoportba kerül.',explanation:'A tananyag példái a zöngéssé válásra: ósdi, ácsból, városból.'},
+{id:'h3',topic:'hangtorvenyek',format:'mcq',prompt:'Melyik csoportban szerepel a képzés helye szerinti részleges hasonulás példája?',choices:['kénpor, lengyel, angyal','ósdi, ácsból, városból','rajztábla, könyvtár, lábtartó','hallgat, arccal'],answer:'kénpor, lengyel, angyal',hint:'A képzés helye szerint a hang képzési pontja változik.',explanation:'A jegyzet a kénpor, lengyel, angyal, kínpad és több más példát sorol ide.'},
+{id:'h4',topic:'hangtorvenyek',format:'mcq',prompt:'Melyik állítás írja le a teljes hasonulást?',choices:['Az egyik hang a szomszédos hanghoz teljesen hasonlóvá válik.','Két hangból egy harmadik hang keletkezik.','Egy hosszú mássalhangzó rövidül.','Egy hang kiesik a hangsorból.'],answer:'Az egyik hang a szomszédos hanghoz teljesen hasonlóvá válik.',hint:'A hang minden releváns képzési tulajdonsága azonosul.',explanation:'Teljes hasonuláskor az egyik hang olyan hanggá válik, amilyen a mellette álló.'},
+{id:'h5',topic:'hangtorvenyek',format:'mcq',prompt:'Melyik példa mutatja a teljes hasonulás írásban jelölt változatát?',choices:['emberrel','anyja','hagyja','találják'],answer:'emberrel',hint:'A toldalék mássalhangzója az írásban is megkettőződik.',explanation:'Az ember + -vel alakban a v teljes hasonulással l-lé válik, és az írás ezt jelöli: emberrel.'},
+{id:'h6',topic:'hangtorvenyek',format:'mcq',prompt:'Mi jellemzi az összeolvadást?',choices:['Két szomszédos hang megváltozik, és az eredmény egy harmadik hang.','Az egyik hang csak zöngésségében változik.','A hosszú hang rövidebb lesz.','Egy magánhangzó kiesik.'],answer:'Két szomszédos hang megváltozik, és az eredmény egy harmadik hang.',hint:'A jegyzet példája: barátság [baráccság].',explanation:'Összeolvadáskor mindkét szomszédos hang megváltozik, az eredmény egy harmadik hang.'},
+{id:'h7',topic:'hangtorvenyek',format:'mcq',prompt:'Melyik kiejtési alak példázza az összeolvadást?',choices:['barátság [baráccság]','hallgat [halgat]','mindnyájan [minnyájan]','fiú [fijú]'],answer:'barátság [baráccság]',hint:'A kiejtésben két hangból egy harmadik hosszú hang lesz.',explanation:'A barátság [baráccság] a tananyag összeolvadás-példája.'},
+{id:'h8',topic:'hangtorvenyek',format:'definition',prompt:'Mit nevezünk rövidülésnek a jegyzet szűkebb értelmezése szerint?',answer:['egy hosszú mássalhangzó egy másik mássalhangzó mellett a kiejtésben megrövidül','hosszú mássalhangzó megrövidül egy másik mássalhangzó mellett'],hint:'Példák: hallgat [halgat], arccal [arcal].',explanation:'A meghatározás a hosszú mássalhangzó mássalhangzó melletti kiejtésbeli megrövidülésére vonatkozik.'},
+{id:'h9',topic:'hangtorvenyek',format:'mcq',prompt:'Melyik alakban látható hangkiesés a jegyzet példája szerint?',choices:['mindnyájan [minnyájan]','emberrel','barátság [baráccság]','dió [dijó]'],answer:'mindnyájan [minnyájan]',hint:'Három mássalhangzó kerül egymás mellé, és a középső kiesik.',explanation:'A mindnyájan [minnyájan] a hangkivetés példája.'},
+{id:'h10',topic:'hangtorvenyek',format:'mcq',prompt:'Mi az epentézis (hangbetoldás)?',choices:['Egy plusz hang jelenik meg a hangsorban.','Egy hang teljesen hasonul.','Két hangból harmadik hang lesz.','Egy hosszú hang megrövidül.'],answer:'Egy plusz hang jelenik meg a hangsorban.',hint:'A jegyzet példája: fiú [fijú].',explanation:'Epentézis esetén a hangsorban egy plusz, szervetlen hang jelenik meg.'},
+{id:'h11',topic:'hangtorvenyek',format:'mcq',prompt:'Mi a metatézis?',choices:['A hangok helycseréje.','A hangok teljes hasonulása.','A hang időtartamának növekedése.','A szótaghatár eltolódása.'],answer:'A hangok helycseréje.',hint:'A jegyzet példái: létra → rétla; játék → jákét.',explanation:'Metatézisnek vagy hangcserének nevezzük a hangok helycseréjét.'},
+{id:'h12',topic:'hangtorvenyek',format:'transform',prompt:'Írd le a helyes írásbeli alakot a kiejtett szó alapján: „baráccság”.',answer:['barátság'],hint:'A kiejtési alakban összeolvadás figyelhető meg, az íráskép megőrzi a szóelemeket.',explanation:'A helyes írásbeli alak: barátság.'},
+{id:'h13',topic:'hangtorvenyek',format:'transform',prompt:'Írd le a helyes írásbeli alakot: „kölcség”.',answer:['költség'],hint:'A szóelemző írásmód segít felismerni a szó tövét.',explanation:'A helyes alak: költség.'},
+{id:'h14',topic:'hangtorvenyek',format:'transform',prompt:'Írd le a helyes írásbeli alakot: „taníttyák”.',answer:['tanítják'],hint:'A kiejtésben az összeolvadás/hasulási jelenség miatt másként hangzik.',explanation:'A helyes írásbeli alak: tanítják.'},
+{id:'h15',topic:'hangtorvenyek',format:'mcq',prompt:'Melyik szóban található a jegyzetben említett mássalhangzó-nyúlás?',choices:['bakancs [bakkancs]','mindnyájan [minnyájan]','kösd be [kösbe]','dió [dijó]'],answer:'bakancs [bakkancs]',hint:'A nyúláskor a beszédhang időtartama nő.',explanation:'A bakancs [bakkancs] a mássalhangzó-nyúlás egyik példája.'},
+{id:'h16',topic:'hangtorvenyek',format:'mcq',prompt:'Melyik csoportban szerepel kizárólag a zöngétlenné válás példája a feladatlap megoldása szerint?',choices:['rajztábla, könyvtár, lábtartó','ósdi, ácsból, városból','kénpor, lengyel, angyal','barátság, kertje, tudja'],answer:'rajztábla, könyvtár, lábtartó',hint:'A megoldó dián a zöngétlenné válás példái között ezek szerepelnek.',explanation:'A tananyag zöngétlenné válás példái: rajztábla, könyvtár, lábtartó, biztat, lágyszívű, vágták, egység.'},
+
+{id:'s1',topic:'szotag',format:'definition',prompt:'Hol helyezkedik el a szótag a beszédhang és a szó között?',answer:['a beszédhangnál magasabb, a szónál alacsonyabb szintű egység','beszédhangnál magasabb, szónál alacsonyabb'],hint:'Két egymás melletti nyelvi egységhez viszonyítjuk.',explanation:'A szótag a beszédhangnál magasabb, a szónál alacsonyabb szerveződési egység.'},
+{id:'s2',topic:'szotag',format:'mcq',prompt:'Melyik szótagelmélet alapja a hangzósság, vagyis a hallhatóság?',choices:['Hangzóssági elmélet','Nyomatéki elmélet','Fonológiai megközelítés','Helyesírási elmélet'],answer:'Hangzóssági elmélet',hint:'A megnevezés a hangzósságra utal.',explanation:'A hangzóssági elmélet az észlelés felől közelít, és a hangzósságot teszi a szótag alapjává.'},
+{id:'s3',topic:'szotag',format:'mcq',prompt:'Mit jelöl a CV szótagszerkezet?',choices:['Nyílt szótag','Zárt szótag','Két magánhangzó kapcsolata','Két mássalhangzó kapcsolata'],answer:'Nyílt szótag',hint:'C = consonant/mássalhangzó, V = vowel/magánhangzó.',explanation:'A CV szerkezet mássalhangzó + magánhangzó, és nyílt szótagot jelöl.'},
+{id:'s4',topic:'szotag',format:'mcq',prompt:'A tananyag szerint hány szótagú egy szó, ha öt magánhangzót tartalmaz?',choices:['Öt','Négy','Három','A mássalhangzók számától függ'],answer:'Öt',hint:'A szótagolás alapszabálya a magánhangzók számához köti a szótagok számát.',explanation:'A tananyag fő szabálya: minden szó annyi szótagú, ahány magánhangzó van benne.'},
+{id:'s5',topic:'szotag',format:'transform',prompt:'Válaszd el szótagolással a „katona” szót.',answer:['ka-to-na'],hint:'Három magánhangzó található benne.',explanation:'A szótagolás: ka-to-na.'},
+{id:'s6',topic:'szotag',format:'transform',prompt:'Válaszd el szótagolással a „menynyi” helyett helyesen írt „mennyi” szót.',answer:['meny-nyi'],hint:'A tananyag megoldásában a kétjegyű ny betű hangértéke fontos.',explanation:'A dián szereplő elválasztás: meny-nyi.'},
+{id:'s7',topic:'szotag',format:'transform',prompt:'A tananyag szerint hogyan választjuk el a „kisasszony” szót?',answer:['kis-asz-szony'],hint:'A hosszú mássalhangzót az elválasztásban két szótag között jelöljük.',explanation:'A tananyag példája: kis-asz-szony.'},
+{id:'s8',topic:'szotag',format:'mcq',prompt:'Hogyan választjuk el az összetett szavakat, ha a taghatár nem esik egybe a természetes szótaghatárral?',choices:['Az alkotó tagok szerint.','Mindig csak a magánhangzók között.','A szót nem lehet elválasztani.','A szó utolsó betűje alapján.'],answer:'Az alkotó tagok szerint.',hint:'A szó összetett szerkezete fontosabb lehet a természetes szótaghatárnál.',explanation:'Az összetett szavakat az alkotó tagok szerint választjuk el.'},
+
+{id:'j1',topic:'helyesiras',format:'mcq',prompt:'Melyik a négy helyesírási alapelv teljes felsorolása?',choices:['Kiejtés, szóelemzés, hagyomány, egyszerűsítés','Kiejtés, hangrend, időtartam, szótagolás','Képzés helye, képzés módja, zönge, időtartam','Hagyomány, hangrend, asszimiláció, elválasztás'],answer:'Kiejtés, szóelemzés, hagyomány, egyszerűsítés',hint:'Négy alapelvet sorol fel a feladatlap.',explanation:'A négy alapelv: kiejtés szerinti, szóelemző, hagyományos és egyszerűsítő írásmód.'},
+{id:'j2',topic:'helyesiras',format:'mcq',prompt:'Melyik szóelemben írunk mindig hosszú magánhangzót a PDF alapján?',choices:['-ít képző','-kor rag','-ig rag','-ul/-ül képző'],answer:'-ít képző',hint:'A -dít és -sít változat is ide tartozik.',explanation:'Az -ít, -dít és -sít képzők magánhangzója mindig hosszú.'},
+{id:'j3',topic:'helyesiras',format:'mcq',prompt:'Melyik rag magánhangzóját írjuk mindig röviden?',choices:['-kor','-ból/-ből','-tól/-től','-ól/-ől'],answer:'-kor',hint:'A PDF példái: háromkor, háromszor, háromig.',explanation:'A -kor rag magánhangzója mindig rövid.'},
+{id:'j4',topic:'helyesiras',format:'mcq',prompt:'Hogyan írjuk a tárgy ragját a feladatlap szerint?',choices:['Mindig egy t-vel.','Mindig két t-vel.','A szó hosszától függően.','Mindig tt-vel, ha magánhangzó után áll.'],answer:'Mindig egy t-vel.',hint:'Példák: lányt, hajót.',explanation:'A tárgy ragját mindig egy t-vel írjuk.'},
+{id:'j5',topic:'helyesiras',format:'mcq',prompt:'Hogyan írjuk a -képp/-képpen határozóragot?',choices:['Két p-vel','Egy p-vel','Két k-val','Egy p-vel és egy b-vel'],answer:'Két p-vel',hint:'Példák: ekképp, másképp.',explanation:'A -képp/-képpen ragot két p-vel írjuk.'},
+{id:'j6',topic:'helyesiras',format:'mcq',prompt:'Melyik alapelv érvényesül a „Kiss” és „Tóth” családnevek írásában?',choices:['Hagyomány elve','Kiejtés elve','Szóelemzés elve','Egyszerűsítés elve'],answer:'Hagyomány elve',hint:'A családnév történeti írásmódja marad meg.',explanation:'A hagyományos írásmód megőrzi a régies családnévírást.'},
+{id:'j7',topic:'helyesiras',format:'transform',prompt:'Írd le helyesen a fonetikusan megadott „eccer” alakot.',answer:['egyszer'],hint:'A kiejtett alak és a szóelemző íráskép eltérhet.',explanation:'A helyes írásbeli alak: egyszer.'},
+{id:'j8',topic:'helyesiras',format:'transform',prompt:'Írd le helyesen: „szímpad”.',answer:['színpad'],hint:'A szóelemző írásmód segít felismerni a szóelemeket.',explanation:'A helyes írásbeli alak: színpad.'},
+{id:'j9',topic:'helyesiras',format:'mcq',prompt:'Melyik magánhangzó szerepel hosszúan a „hosszú” melléknév végén?',choices:['ú','u','ű','ü'],answer:'ú',hint:'A melléknevek végén hosszú ú/ű-t írunk.',explanation:'A „hosszú” szó végén hosszú ú szerepel.'},
+{id:'j10',topic:'helyesiras',format:'mcq',prompt:'Melyik alak helyes a PDF-ben szereplő szabály alapján?',choices:['szobából','szobábol','szobá-ból','szobábóll'],answer:'szobából',hint:'A -ból/-ből rag magánhangzója mindig hosszú.',explanation:'A -ból/-ből rag hosszú ó/ő hangot tartalmaz: szobából.'},
+{id:'j11',topic:'helyesiras',format:'mcq',prompt:'Melyik írásmódhoz kapcsolódik a mai köznyelvi hangrendszerből hiányzó ly hangjelölésének megőrzése?',choices:['Hagyományos írásmód','Kiejtés szerinti írásmód','Szóelemző írásmód','Egyszerűsítő írásmód'],answer:'Hagyományos írásmód',hint:'A történeti hagyomány őrzi az ly betűt.',explanation:'Az ly mai hangrendszerben már nem különül el a j-től, de a hagyományos írásmód megőrzi.'}
+];
+
+let session=[],index=0,score=0,mistakes=[],answered=false,selectedChoice=null,answeredCount=0;
+function normalise(v){return String(v??'').toLowerCase().trim().replace(/[.!?;:,]+$/g,'').replace(/\s+/g,' ');}
+function accepted(v,ans){const x=normalise(v);return (Array.isArray(ans)?ans:[ans]).some(a=>normalise(a)===x);}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function getStats(){try{return JSON.parse(localStorage.getItem('magyarFonetikaStats')||'{}')}catch(e){return {};}}
+function renderStats(){const s=getStats();$('stat-sessions').textContent=s.sessions||0;$('stat-answered').textContent=s.answered||0;$('stat-accuracy').textContent=s.answered?Math.round((s.correct||0)/s.answered*100)+'%':'—';$('best-badge').textContent=s.best!=null?s.best+'%':'—';}
+function saveStats(correct,total){const s=getStats();s.sessions=(s.sessions||0)+1;s.answered=(s.answered||0)+total;s.correct=(s.correct||0)+correct;const p=total?Math.round(correct/total*100):0;s.best=Math.max(s.best||0,p);localStorage.setItem('magyarFonetikaStats',JSON.stringify(s));renderStats();}
+function startSession(forceTen=false){
+ const topic=$('topic-select').value,format=$('format-select').value,count=forceTen?'10':$('count-select').value;
+ let pool=BANK.filter(q=>(topic==='all'||q.topic===topic)&&(format==='all'||q.format===format));
+ if(!pool.length){alert('Ehhez a témakörhöz és feladattípushoz még nincs feladat. Válassz másik szűrőt.');return;}
+ session=shuffle(pool);if(count!=='all')session=session.slice(0,Math.min(Number(count),session.length));
+ index=0;score=0;mistakes=[];answered=false;answeredCount=0;
+ $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();
+}
+function renderQuestion(){
+ const q=session[index];answered=false;selectedChoice=null;
+ $('feedback').className='feedback';$('feedback').innerHTML='';$('next-btn').classList.add('hidden');$('check-btn').classList.remove('hidden');$('check-btn').disabled=false;$('hint-btn').disabled=false;
+ $('topic-pill').textContent=TOPICS[q.topic];$('format-pill').textContent=FORMATS[q.format];$('counter').textContent='Feladat '+(index+1)+' / '+session.length;
+ $('progress-fill').style.width=(index/session.length*100)+'%';$('question-title').textContent=q.prompt;$('question-note').textContent=q.format==='definition'?'Fogalmazd meg pontosan a választ!':q.format==='transform'?'Írd le a megoldást a megadott formában.':q.format==='gap'?'Egészítsd ki a hiányzó részt vagy írd le a kért alakot.':'Válaszd ki az egyetlen helyes választ.';
+ const area=$('answer-area');area.innerHTML='';
+ if(q.format==='mcq'){
+  const choices=shuffle(q.choices);area.innerHTML='<div class="choices">'+choices.map((c,i)=>'<button type="button" class="choice" data-choice="'+esc(c)+'"><span class="choice-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(c)+'</span></button>').join('')+'</div>';
+  area.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{if(answered)return;selectedChoice=b.dataset.choice;area.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));}));
+ }else{
+  const placeholder=q.format==='definition'?'Írd be a meghatározást…':q.format==='gap'?'Írd be a hiányzó betűt vagy szóalakot…':'Írd be a helyes alakot vagy megoldást…';
+  area.innerHTML='<div class="answer-input"><textarea id="written-input" rows="2" placeholder="'+placeholder+'"></textarea><div class="hint">A kis- és nagybetű nem számít; a magyar ékezetekre figyelj!</div></div>';
+ }
+}
+function userAnswer(q){return q.format==='mcq'?selectedChoice:$('written-input').value;}
+function correctText(q){return Array.isArray(q.answer)?q.answer[0]:q.answer;}
+function showHint(){const q=session[index];$('feedback').className='feedback show';$('feedback').innerHTML='<strong>Súgó</strong><div>'+esc(q.hint||'Gondold át a kapcsolódó szabályt és példát a jegyzetben.')+'</div>';}
+function checkAnswer(){
+ if(answered)return;const q=session[index],u=userAnswer(q);const ok=u!==null&&accepted(u,q.answer);answered=true;answeredCount++;if(ok)score++;else mistakes.push({q,user:u||'—'});
+ const f=$('feedback');f.className='feedback show '+(ok?'correct':'incorrect');
+ f.innerHTML='<strong>'+(ok?'✓ Helyes válasz!':'✕ Nem egészen. A helyes válasz:')+'</strong>'+(ok?'':'<div><b>'+esc(correctText(q))+'</b></div>')+'<div style="margin-top:5px">'+esc(q.explanation||'')+'</div>';
+ $('answer-area').querySelectorAll('button,textarea').forEach(x=>x.disabled=true);$('check-btn').classList.add('hidden');$('next-btn').classList.remove('hidden');
+}
+function nextQuestion(){if(index<session.length-1){index++;renderQuestion();}else finishSession();}
+function skipQuestion(){if(!answered)mistakes.push({q:session[index],user:'Kihagyva'});nextQuestion();}
+function finishSession(){
+ $('question-view').classList.add('hidden');$('summary-view').classList.remove('hidden');$('progress-fill').style.width='100%';
+ saveStats(score,answeredCount);const pct=answeredCount?Math.round(score/answeredCount*100):0;const skipped=session.length-answeredCount;
+ const title=pct>=85?'Kiváló munka!':pct>=65?'Szép haladás!':'Érdemes még gyakorolni!';
+ const review=mistakes.length?'<div class="review"><h3 style="font-size:14px">Feladatok, amelyeket érdemes átismételni ('+mistakes.length+')</h3>'+mistakes.map(m=>'<div class="review-item"><strong>'+esc(m.q.prompt)+'</strong><span>Saját válasz: '+esc(typeof m.user==='string'?m.user:'—')+'</span><div class="review-answer">Megoldás: '+esc(correctText(m.q))+'</div></div>').join('')+'</div>':'';
+ $('summary-view').innerHTML='<div class="score" style="--angle:'+pct*3.6+'deg"><strong>'+pct+'%</strong></div><h2>'+title+'</h2><p>'+score+' helyes válasz a '+answeredCount+' megválaszolt feladatból.'+(skipped?' Kihagyott feladatok: '+skipped+'.':'')+'</p><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap"><button class="primary" id="retry-btn">Új gyakorlás →</button>'+(mistakes.length?'<button class="secondary" id="retry-mistakes">Hibás feladatok újra</button>':'')+'<button class="quiet" id="back-btn">Beállítások</button></div>'+review;
+ $('retry-btn').addEventListener('click',()=>startSession());if(mistakes.length)$('retry-mistakes').addEventListener('click',()=>startMistakes());$('back-btn').addEventListener('click',()=>{$('summary-view').classList.add('hidden');$('welcome-view').classList.remove('hidden');});
+}
+function startMistakes(){session=shuffle([...new Map(mistakes.map(m=>[m.q.id,m.q])).values()]);index=0;score=0;mistakes=[];answered=false;answeredCount=0;$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();}
+function showTab(which){
+ const mat=which==='materials';$('materials-view').classList.toggle('hidden',!mat);$('practice-view').classList.toggle('hidden',mat);$('materials-tab').classList.toggle('active',mat);$('practice-tab').classList.toggle('active',!mat);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$('materials-tab').addEventListener('click',()=>showTab('materials'));$('practice-tab').addEventListener('click',()=>showTab('practice'));
+$('start-btn').addEventListener('click',()=>startSession());$('shuffle-btn').addEventListener('click',()=>startSession());$('welcome-start').addEventListener('click',()=>{ $('topic-select').value='all';$('format-select').value='all';$('count-select').value='10';startSession(true);});
+$('check-btn').addEventListener('click',checkAnswer);$('next-btn').addEventListener('click',nextQuestion);$('skip-btn').addEventListener('click',skipQuestion);$('hint-btn').addEventListener('click',showHint);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('question-view').classList.contains('hidden')&&e.target.tagName!=='TEXTAREA'){if(!answered){e.preventDefault();checkAnswer();}else{e.preventDefault();nextQuestion();}}});
+renderStats();
+try{if(sessionStorage.getItem('morphologyLabMajor')!=='English II.'){document.body.innerHTML='<main style="padding:40px 20px"><div class="panel intro-panel"><h2>Ez a tantárgy az English II. szakhoz tartozik.</h2><p class="sub">A tantárgyak kiválasztásához lépj vissza a főoldalra.</p><a class="back-link" style="display:inline-block;margin-top:14px;background:#536dfe;color:white" href="index.html">Vissza</a></div></main>';}}catch(e){}
+</script>
+</body>
+</html>
