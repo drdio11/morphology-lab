@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.5",
-  "title": "Javított szótagolás-ellenőrzés",
-  "message": "Javítottuk a szótagolási feladatok válaszellenőrzését. A kötőjellel és szóközzel megadott szótaghatárokat mostantól helyesen kezeli a rendszer."
+  "version": "2026.12.17.6",
+  "title": "Új vizsgaszimuláció és külön statisztikák",
+  "message": "A gyakorlás végén külön láthatod az adott feladatsor eredményét és az összesített statisztikát. Megérkezett a véletlenszerű, több részből álló Vizsgaszimuláció részpontozással."
 }
