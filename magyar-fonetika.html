@@ -397,17 +397,17 @@ function saveStats(correct,total){const s=getStats();s.sessions=(s.sessions||0)+
 renderStats();}
 
 const EXAM_TASKS = [
- {id:'pronunciation',title:'Kiejtés és hangtörvény',instruction:'Írd le a szavak köznyelvi kiejtését, majd nevezd meg a rájuk jellemző mássalhangzó-változást. Minden szónál 2 pont jár: 1 pont a kiejtésért és 1 pont a szabályért.',items:[
-  {word:'hallgat',pron:'halgat',rule:['rövidülés','mássalhangzó-rövidülés']},
-  {word:'arccal',pron:'arcal',rule:['rövidülés','mássalhangzó-rövidülés']},
-  {word:'mindnyájan',pron:'minnyájan',rule:['hangkiesés','hangkivetés','elízió']},
-  {word:'barátság',pron:'baráccság',rule:['összeolvadás','hangok összeolvadása']},
-  {word:'tudja',pron:'tuggya',rule:['összeolvadás','hangok összeolvadása']},
-  {word:'kénpor',pron:'kémpor',rule:['képzés helye szerinti részleges hasonulás','képzés helye szerinti hasonulás','részleges hasonulás']},
-  {word:'színpad',pron:'szímpad',rule:['képzés helye szerinti részleges hasonulás','képzés helye szerinti hasonulás','részleges hasonulás']},
-  {word:'ósdi',pron:'ózdi',rule:['zöngésség szerinti részleges hasonulás','zöngésség szerinti hasonulás','részleges hasonulás']},
-  {word:'népdal',pron:'nébdal',rule:['zöngésség szerinti részleges hasonulás','zöngésség szerinti hasonulás','részleges hasonulás']},
-  {word:'különben',pron:'külömben',rule:['képzés helye szerinti részleges hasonulás','képzés helye szerinti hasonulás','részleges hasonulás']}
+ {id:'pronunciation',title:'Kiejtés és hangtörvény',instruction:'Írd le a szavak köznyelvi kiejtését, majd nevezd meg a rájuk jellemző mássalhangzó-változást. Szavanként 2 pont: 1 a kiejtésért, 1 a szabályért.',items:[
+  {word:'hallgat',pron:'halgat',rule:['rövidülés','mássalhangzó-rövidülés']},{word:'arccal',pron:'arcal',rule:['rövidülés','mássalhangzó-rövidülés']},
+  {word:'mindnyájan',pron:'minnyájan',rule:['összeolvadás','hangkiesés']},{word:'barátság',pron:'baráccság',rule:['összeolvadás']},
+  {word:'tudja',pron:'tuggya',rule:['összeolvadás']},{word:'kénpor',pron:'kémpor',rule:['képzés helye szerinti részleges hasonulás','képzés helye szerinti hasonulás']},
+  {word:'színpad',pron:'szímpad',rule:['képzés helye szerinti részleges hasonulás','képzés helye szerinti hasonulás']},{word:'ósdi',pron:'ózdi',rule:['zöngésség szerinti részleges hasonulás']},
+  {word:'népdal',pron:'nébdal',rule:['zöngésség szerinti részleges hasonulás']},{word:'különben',pron:'külömben',rule:['képzés helye szerinti részleges hasonulás','képzés helye szerinti hasonulás']},
+  {word:'tépd fel',pron:'tépt fel',rule:['zöngésség szerinti részleges hasonulás']},{word:'füstje',pron:'füstye',rule:['összeolvadás']},
+  {word:'álltam',pron:'áltam',rule:['rövidülés']},{word:'áldd',pron:'ált',rule:['rövidülés']},
+  {word:'látja',pron:'láttya',rule:['összeolvadás']},{word:'mondja',pron:'mongya',rule:['összeolvadás']},
+  {word:'ontja',pron:'onnytya',rule:['összeolvadás','képzés helye szerinti részleges hasonulás']},{word:'porondja',pron:'porongya',rule:['összeolvadás','képzés helye szerinti részleges hasonulás']},
+  {word:'hadd sírjon',pron:'hat sírjon',rule:['zöngésség szerinti részleges hasonulás']},{word:'rakd meg',pron:'ragd meg',rule:['zöngésség szerinti részleges hasonulás']}
  ]},
  {id:'syllable',title:'Szótagolás',instruction:'Szótagold el a szavakat. A szótaghatárokat kötőjellel vagy szóközzel jelöld. Minden helyes szótagolás 1 pont.',items:[
   {word:'KATONA',answer:'ka-to-na'},{word:'MENNYI',answer:'meny-nyi'},{word:'DIÓ',answer:'di-ó'},{word:'ISTVÁN',answer:'ist-ván'},
@@ -415,25 +415,60 @@ const EXAM_TASKS = [
   {word:'INDIVIDUUM',answer:'in-di-vi-du-um'},{word:'MEGERŐSÍT',answer:'meg-e-rő-sít'},{word:'KISASSZONY',answer:'kis-asz-szony'},
   {word:'KECSKEMÉTI',answer:'kecs-ke-mé-ti'},{word:'HANGFELVÉTEL',answer:'hang-fel-vé-tel'},{word:'PATTANTYÚ',answer:'pat-tan-tyú'},
   {word:'BILLENTYŰ',answer:'bil-len-tyű'},{word:'HELYTARTÓ',answer:'hely-tar-tó'},{word:'MÁSSALHANGZÓ',answer:'más-sal-hang-zó'},
-  {word:'SZŐNYEGRŐL',answer:'sző-nyeg-ről'}
+  {word:'SZŐNYEGRŐL',answer:'sző-nyeg-ről'},{word:'TANULMÁNY',answer:'ta-nul-mány'},{word:'SZABÁLYOSSÁG',answer:'sza-bá-lyos-ság'},
+  {word:'KÖNYVTÁRBAN',answer:'könyv-tár-ban'},{word:'EGYETEMISTA',answer:'e-gye-te-mis-ta'},{word:'FOLYÓIRAT',answer:'fo-lyó-i-rat'}
  ]},
  {id:'harmony',title:'Magánhangzó-harmónia',instruction:'Állapítsd meg minden szó hangrendjét: magas, mély vagy vegyes. Minden helyes besorolás 1 pont.',items:[
-  {word:'tükör',answer:'magas'},{word:'erdő',answer:'magas'},{word:'füzet',answer:'magas'},{word:'gyümölcs',answer:'magas'},
-  {word:'ablak',answer:'mély'},{word:'asztal',answer:'mély'},{word:'kapu',answer:'mély'},{word:'virág',answer:'mély'},
-  {word:'ceruza',answer:'vegyes'},{word:'sofőr',answer:'vegyes'},{word:'kávé',answer:'vegyes'},{word:'papír',answer:'mély'},
-  {word:'szekrény',answer:'magas'},{word:'autó',answer:'mély'},{word:'telefon',answer:'vegyes'}
+  ...['tükör','erdő','füzet','gyümölcs','szekrény','szőlő','felhő','üveg','kesztyű','színész'].map(word=>({word,answer:'magas'})),
+  ...['ablak','asztal','kapu','virág','papír','autó','szabály','madár','szomszéd?','ország'].map(word=>({word,answer:word==='szomszéd?'?'vegyes':'mély'})),
+  ...['ceruza','sofőr','kávé','telefon','radír','harmónia','citrom','pizsama','parfüm','opera'].map(word=>({word,answer:['ceruza','sofőr','kávé','telefon','radír','harmónia','citrom','pizsama','parfüm','opera'].includes(word)?'vegyes':'vegyes'}))
  ]},
  {id:'spelling',title:'Helyesírási alak visszaállítása',instruction:'Írd le a helyes helyesírású alakot. Minden helyes szó 1 pont.',items:[
   {word:'egésség',answer:'egészség'},{word:'nébdal',answer:'népdal'},{word:'báttya',answer:'bátyja'},{word:'bicigli',answer:'bicikli'},
   {word:'önygyújtó',answer:'öngyújtó'},{word:'faggyon',answer:'fagyjon'},{word:'halgat',answer:'hallgat'},
   {word:'minnyájan',answer:'mindnyájan'},{word:'arcal',answer:'arccal'},{word:'baráccság',answer:'barátság'},
-  {word:'kösbe',answer:'kösd be'},{word:'pósta',answer:'posta'},{word:'dijó',answer:'dió'}
+  {word:'pósta',answer:'posta'},{word:'dijó',answer:'dió'},{word:'rádijó',answer:'rádió'},{word:'teja',answer:'tea'},
+  {word:'sijel',answer:'síel'},{word:'rijogat',answer:'riogat'},{word:'diják',answer:'diák'},{word:'pijóca',answer:'pióca'},
+  {word:'kösbe',answer:'kösd be'},{word:'muszály',answer:'muszáj'},{word:'jácik',answer:'játszik'},{word:'mejik',answer:'melyik'}
+ ]},
+ {id:'spellingDiagnosis',title:'Hibás íráskép felismerése és magyarázata',instruction:'Jelöld, hogy a megadott alak helyes vagy hibás. Hibás alaknál írd le a javítást és a hiba okát. Szavanként 3 pont jár: felismerés, javítás, magyarázat.',items:[
+  {word:'dijó',status:'hibás',answer:'dió',reason:['hiátus','hiátustöltő j téves jelölése','a kiejtés megtévesztő','j betoldása']},
+  {word:'teja',status:'hibás',answer:'tea',reason:['hiátus','hiátustöltő j téves jelölése','a kiejtés megtévesztő','j betoldása']},
+  {word:'ajtó',status:'helyes',answer:'ajtó',reason:['helyes íráskép','nincs hiba','szabályos írásmód']},
+  {word:'kijes',status:'hibás',answer:'kies',reason:['j betoldása','hiátus','kiejtés szerinti tévesztés']},
+  {word:'tojás',status:'helyes',answer:'tojás',reason:['helyes íráskép','nincs hiba','szabályos írásmód']},
+  {word:'sijel',status:'hibás',answer:'síel',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']},
+  {word:'rádijó',status:'hibás',answer:'rádió',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']},
+  {word:'olaj',status:'helyes',answer:'olaj',reason:['helyes íráskép','nincs hiba','szabályos írásmód']},
+  {word:'rijogat',status:'hibás',answer:'riogat',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']},
+  {word:'hajó',status:'helyes',answer:'hajó',reason:['helyes íráskép','nincs hiba','szabályos írásmód']},
+  {word:'diják',status:'hibás',answer:'diák',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']},
+  {word:'pijóca',status:'hibás',answer:'pióca',reason:['hiátus','j betoldása','kiejtés szerinti tévesztés']}
+ ]},
+ {id:'consonantRules',title:'Mássalhangzótörvények felismerése',instruction:'Nevezd meg a szóban vagy szókapcsolatban érvényesülő mássalhangzótörvényt. Minden helyes besorolás 1 pont.',items:[
+  {word:'karddal',answer:['teljes hasonulás','írásban jelölt teljes hasonulás']},
+  {word:'tudsz',answer:['összeolvadás']},{word:'mondja',answer:['összeolvadás']},{word:'álltam',answer:['rövidülés','mássalhangzó-rövidülés']},
+  {word:'látja',answer:['összeolvadás']},{word:'ontja',answer:['összeolvadás']},{word:'tépd fel',answer:['zöngésség szerinti részleges hasonulás','részleges hasonulás']},
+  {word:'füstje',answer:['összeolvadás']},{word:'porondja',answer:['összeolvadás']},{word:'áldd',answer:['rövidülés','mássalhangzó-rövidülés']},
+  {word:'metsszi',answer:['összeolvadás']},{word:'töröld le',answer:['kiesés','hangkiesés']},{word:'botja',answer:['összeolvadás']},
+  {word:'kínja',answer:['összeolvadás']},{word:'bölccsé',answer:['összeolvadás']},{word:'unja',answer:['összeolvadás']},
+  {word:'vádjuk',answer:['összeolvadás']},{word:'vadság',answer:['zöngésség szerinti részleges hasonulás','részleges hasonulás']},
+  {word:'költség',answer:['összeolvadás']},{word:'otthon',answer:['összeolvadás']},{word:'hadd sírjon',answer:['zöngésség szerinti részleges hasonulás','részleges hasonulás']},
+  {word:'parttalan',answer:['rövidülés','mássalhangzó-rövidülés']},{word:'rakd meg',answer:['zöngésség szerinti részleges hasonulás','részleges hasonulás']}
+ ]},
+ {id:'stemAlternation',title:'Szabályos tőváltakozás',instruction:'Egészítsd ki a megadott szót a toldalékkal. Figyeld meg a tő magánhangzójának váltakozását. Minden helyes alak 1 pont.',items:[
+  {word:'víz + -ben',answer:'vízben'},{word:'víz + -re',answer:'vízre'},{word:'víz + -et',answer:'vizet'},{word:'víz + -ek',answer:'vizek'},
+  {word:'víz + -es',answer:'vizes'},{word:'út + -ban',answer:'útban'},{word:'út + -at',answer:'utat'},{word:'út + -ak',answer:'utak'},
+  {word:'tűz + -ben',answer:'tűzben'},{word:'tűz + -et',answer:'tüzet'},{word:'tűz + -ek',answer:'tüzek'},{word:'tűz + -es',answer:'tüzes'},
+  {word:'híd + -on',answer:'hídon'},{word:'híd + -at',answer:'hidat'},{word:'híd + -ak',answer:'hidak'},{word:'híd + -as',answer:'hidas'},
+  {word:'nyúl + -at',answer:'nyulat'},{word:'nyúl + -ak',answer:'nyulak'},{word:'kút + -at',answer:'kutat'},{word:'kút + -ak',answer:'kutak'}
  ]}
 ];
 function shuffleItems(items,count=10){return shuffle(items).slice(0,count);}
 function startExamSimulation(){
  examMode=true;examEarned=0;examPossible=0;examAnswered=0;examMistakes=[];
- const chosen=shuffle(EXAM_TASKS).slice(0,3);
+ const taskCount=3+Math.floor(Math.random()*4);
+ const chosen=shuffle(EXAM_TASKS).slice(0,taskCount);
  session=chosen.map(task=>({...task,items:shuffleItems(task.items,10)}));
  examPossible=session.reduce((sum,t)=>sum+t.items.length*(t.id==='pronunciation'?2:1),0);
  index=0;score=0;mistakes=[];answered=false;answeredCount=0;
