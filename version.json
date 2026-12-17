@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.18.4",
-  "title": "A gyakorlófelület egyszerűsítése",
-  "message": "A gyakorlás beállításainál mostantól csak a témakört és a gyakorlás módját kell kiválasztani: Gyakorló feladatok, Minden feladattípus, Vizsgaszimuláció vagy Teszt. A gyakorló módok 10 kérdésből állnak; a vizsgaszimuláció és a teszt a teljes tananyagot használja."
+  "version": "2026.12.18.5",
+  "title": "Az elméleti feladatok eltávolítása a feladatbankból",
+  "message": "A gyakorlás, a vizsgaszimuláció és a teszt mostantól csak alkalmazást igénylő feladatokat tartalmaz. Az elméleti és pusztán definíció-visszakérdező kérdések kikerültek a feladatsorokból; a tananyag magyarázó részei változatlanul elérhetők."
 }
