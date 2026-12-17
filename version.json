@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.6",
-  "title": "Új vizsgaszimuláció és külön statisztikák",
-  "message": "A gyakorlás végén külön láthatod az adott feladatsor eredményét és az összesített statisztikát. Megérkezett a véletlenszerű, több részből álló Vizsgaszimuláció részpontozással."
+  "version": "2026.12.17.7",
+  "title": "Bővített fonetikai feladatbank",
+  "message": "Új vizsgafeladatok érhetők el: hibás íráskép felismerése és magyarázata, mássalhangzótörvények, tőváltakozás, szótagolás és hangrend. A vizsgaszimuláció mostantól véletlenszerűen 3–6 nagyfeladatot állít össze a feladatbankból."
 }
