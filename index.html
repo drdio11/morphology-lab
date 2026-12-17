@@ -172,6 +172,29 @@
     .major-gate-hint { flex-basis:100%; }
     .topbar-head { align-items:flex-start; flex-direction:column; }
   }
+  .subject-page, .subject-coming-soon { max-width: 1000px; margin: 34px auto 60px; padding: 0 22px; }
+  .subject-panel { background: white; border: 1px solid #e3e8f2; border-radius: 22px; padding: clamp(22px, 4vw, 34px); box-shadow: var(--shadow); }
+  .subject-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:22px; }
+  .subject-card { display:block; width:100%; min-height:170px; padding:22px; text-align:left; border:1px solid #e2e7f0; border-radius:17px; background:#fbfcff; color:var(--ink); transition:border .16s,background .16s,transform .16s,box-shadow .16s; }
+  .subject-card:hover { border-color:#aab4ff; background:#f8f9ff; transform:translateY(-2px); box-shadow:0 10px 24px rgba(27,40,78,.07); }
+  .subject-card-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:13px; background:var(--blue-soft); color:#485ce0; font-size:22px; margin-bottom:18px; }
+  .subject-card strong { display:block; font-size:18px; margin-bottom:7px; }
+  .subject-card small { display:block; color:var(--muted); line-height:1.55; font-size:12px; }
+  .subject-tag { display:inline-block; margin-top:13px; padding:5px 8px; background:#edf0fb; color:#53617f; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+  .subject-empty { margin-top:22px; border:1px dashed #cbd3e3; border-radius:15px; padding:22px; color:var(--muted); font-size:13px; line-height:1.6; }
+  .subject-empty button { margin-top:12px; }
+  .subject-coming-panel { max-width:700px; margin:0 auto; text-align:center; }
+  .subject-coming-icon { width:64px; height:64px; display:grid; place-items:center; margin:0 auto 18px; border-radius:19px; background:#fff3e6; font-size:29px; }
+  .subject-coming-panel h2 { font-size:25px; margin-bottom:10px; }
+  .subject-coming-panel p { color:var(--muted); font-size:14px; line-height:1.65; }
+  .topbar-actions { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
+  .subject-switch { border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#e2e7fb; border-radius:999px; padding:8px 12px; font-size:11px; font-weight:750; }
+  .subject-switch:hover { background:rgba(255,255,255,.15); }
+  @media (max-width: 560px) {
+    .subject-grid { grid-template-columns:1fr; }
+    .subject-page, .subject-coming-soon { padding:0 13px; }
+    .subject-card { min-height:140px; }
+  }
   .hidden { display: none !important; }
   @media (max-width: 820px) {
     .dashboard { grid-template-columns: 1fr; }
@@ -216,14 +239,38 @@
   <div class="top-inner">
     <div class="topbar-head">
       <div class="brand"><span class="brand-mark">Aa</span> Morphology Lab</div>
-      <button type="button" class="major-switch" id="change-major-btn">Major: <span id="major-label">—</span> · Change</button>
+      <div class="topbar-actions">
+        <button type="button" class="subject-switch hidden" id="change-subject-btn">Subject: <span id="subject-label">—</span> · Change</button>
+        <button type="button" class="major-switch" id="change-major-btn">Major: <span id="major-label">—</span> · Change</button>
+      </div>
     </div>
     <h1>Train your grammar.<br>Own your exam.</h1>
     <p class="hero-copy">A focused practice space for irregular verbs, reported speech, modal verbs and the passive voice. Answer, check, learn, repeat.</p>
     <div class="hero-tags"><span class="hero-tag">✦ Instant feedback</span><span class="hero-tag">✦ Mixed exercise types</span><span class="hero-tag">✦ Your progress stays on this device</span></div>
   </div>
 </header>
-<main>
+<section class="subject-page hidden" id="subject-selection" aria-labelledby="subject-title">
+  <div class="subject-panel">
+    <div class="section-kicker">Your subjects</div>
+    <h2 id="subject-title">Choose a subject</h2>
+    <p class="sub" id="subject-description">Select a subject to open its practice materials.</p>
+    <div class="subject-grid" id="subject-cards"></div>
+    <div class="subject-empty hidden" id="subject-empty">
+      No subjects have been added for this major yet.
+      <br><button type="button" class="secondary" id="empty-change-major">Choose another major</button>
+    </div>
+  </div>
+</section>
+<section class="subject-coming-soon hidden" id="subject-coming-soon" aria-labelledby="coming-title">
+  <div class="subject-panel subject-coming-panel">
+    <div class="subject-coming-icon">📚</div>
+    <div class="section-kicker">English II · Subject selected</div>
+    <h2 id="coming-title">Magyar fonetika</h2>
+    <p>This subject has been added to the selection page. Its exercises and study materials will be added here later.</p>
+    <button type="button" class="primary" id="back-to-subjects">← Back to subjects</button>
+  </div>
+</section>
+<main id="practice-main" class="hidden">
   <section class="dashboard">
     <div class="panel setup">
       <div class="section-kicker">Your practice session</div>
@@ -274,7 +321,7 @@
     <div id="summary-view" class="summary hidden"></div>
   </section>
 </main>
-<footer class="footer"><span>Grammar practice • Designed for revision, not as a substitute for your course notes</span><span>Progress is stored only in this browser.</span></footer>
+<footer class="footer hidden" id="practice-footer"><span>Grammar practice • Designed for revision, not as a substitute for your course notes</span><span>Progress is stored only in this browser.</span></footer>
 
 <script>
 const BANK = [
@@ -576,6 +623,68 @@ function setMajorSelection(major) {
     ? selectedMajor + ' selected. Continue when you are ready.'
     : 'Please select one major to unlock the exercises.';
 }
+const SUBJECTS_BY_MAJOR = {
+  'English II.': [
+    { id: 'morphology-ii', title: 'Morphology II', description: 'Irregular verbs, reported speech, modal verbs and passive voice.', icon: 'Aa', status: 'Practice available' },
+    { id: 'magyar-fonetika', title: 'Magyar fonetika', description: 'Hungarian phonetics subject area. Study materials and exercises will be added here.', icon: '🔊', status: 'Coming soon' }
+  ]
+};
+let selectedSubject = null;
+
+function showSubjectSelection() {
+  selectedSubject = null;
+  $('subject-selection').classList.remove('hidden');
+  $('subject-coming-soon').classList.add('hidden');
+  $('practice-main').classList.add('hidden');
+  $('practice-footer').classList.add('hidden');
+  $('change-subject-btn').classList.add('hidden');
+  $('subject-label').textContent = '—';
+  const subjects = SUBJECTS_BY_MAJOR[selectedMajor] || [];
+  const cards = $('subject-cards');
+  const empty = $('subject-empty');
+  cards.innerHTML = '';
+  if (!subjects.length) {
+    empty.classList.remove('hidden');
+    $('subject-description').textContent = 'Your major is selected. Subject areas will appear here when they are added.';
+    $('empty-change-major').onclick = () => {
+      $('app-shell').classList.add('hidden');
+      $('major-gate').classList.remove('hidden');
+      setMajorSelection(null);
+    };
+  } else {
+    empty.classList.add('hidden');
+    $('subject-description').textContent = 'Choose a subject to open its practice materials.';
+    cards.innerHTML = subjects.map(subject => `
+      <button type="button" class="subject-card" data-subject="${subject.id}">
+        <span class="subject-card-icon">${subject.icon}</span>
+        <strong>${subject.title}</strong>
+        <small>${subject.description}</small>
+        <span class="subject-tag">${subject.status}</span>
+      </button>`).join('');
+    cards.querySelectorAll('[data-subject]').forEach(button => {
+      button.addEventListener('click', () => openSubject(button.dataset.subject));
+    });
+  }
+}
+
+function openSubject(subjectId) {
+  const subject = (SUBJECTS_BY_MAJOR[selectedMajor] || []).find(item => item.id === subjectId);
+  if (!subject) return;
+  selectedSubject = subjectId;
+  $('subject-selection').classList.add('hidden');
+  $('subject-label').textContent = subject.title;
+  $('change-subject-btn').classList.remove('hidden');
+  if (subjectId === 'morphology-ii') {
+    $('subject-coming-soon').classList.add('hidden');
+    $('practice-main').classList.remove('hidden');
+    $('practice-footer').classList.remove('hidden');
+  } else if (subjectId === 'magyar-fonetika') {
+    $('practice-main').classList.add('hidden');
+    $('practice-footer').classList.add('hidden');
+    $('subject-coming-soon').classList.remove('hidden');
+  }
+}
+
 function activateMajor(major) {
   if (!AVAILABLE_MAJORS.includes(major)) return;
   selectedMajor = major;
@@ -583,6 +692,7 @@ function activateMajor(major) {
   $('major-label').textContent = major;
   $('major-gate').classList.add('hidden');
   $('app-shell').classList.remove('hidden');
+  showSubjectSelection();
 }
 document.querySelectorAll('.major-option').forEach(button => {
   button.addEventListener('click', () => setMajorSelection(button.dataset.major));
@@ -591,11 +701,16 @@ $('major-continue').addEventListener('click', () => {
   if (selectedMajor) activateMajor(selectedMajor);
 });
 $('change-major-btn').addEventListener('click', () => {
-  try { sessionStorage.removeItem('morphologyLabMajor'); } catch (error) {}
+  try {
+    sessionStorage.removeItem('morphologyLabMajor');
+    sessionStorage.removeItem('morphologyLabSubject');
+  } catch (error) {}
   $('app-shell').classList.add('hidden');
   $('major-gate').classList.remove('hidden');
   setMajorSelection(null);
 });
+$('change-subject-btn').addEventListener('click', showSubjectSelection);
+$('back-to-subjects').addEventListener('click', showSubjectSelection);
 let savedMajor = null;
 try { savedMajor = sessionStorage.getItem('morphologyLabMajor'); } catch (error) {}
 if (AVAILABLE_MAJORS.includes(savedMajor)) {
@@ -609,5 +724,4 @@ renderStats();
 </script>
 </div>
 </body>
-</html>
 </html>
