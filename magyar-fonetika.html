@@ -416,6 +416,22 @@ let examMode=false,testMode=false,examEarned=0,examPossible=0,examAnswered=0,exa
 function normalise(v){return String(v??'').toLowerCase().trim().replace(/[.!?;:,]+$/g,'').replace(/\s+/g,' ');}
 function accepted(v,ans){const x=normalise(v);return (Array.isArray(ans)?ans:[ans]).some(a=>normalise(a)===x);}
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const VARIETY_HISTORY_PREFIX='pkeLabVariety:';
+function readVarietyHistory(key){
+ try{const value=JSON.parse(localStorage.getItem(VARIETY_HISTORY_PREFIX+key)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}
+}
+function selectVaried(items,count,keyFn,historyKey,historyLimit=60){
+ const pool=shuffle(items),recent=readVarietyHistory(historyKey),recentSet=new Set(recent);
+ const fresh=pool.filter(item=>!recentSet.has(String(keyFn(item))));
+ const chosen=fresh.slice(0,count);
+ if(chosen.length<count){
+  const used=new Set(chosen.map(item=>String(keyFn(item))));
+  chosen.push(...pool.filter(item=>!used.has(String(keyFn(item)))).slice(0,count-chosen.length));
+ }
+ const chosenKeys=chosen.map(item=>String(keyFn(item)));
+ try{localStorage.setItem(VARIETY_HISTORY_PREFIX+historyKey,JSON.stringify([...recent,...chosenKeys].slice(-historyLimit)));}catch(e){}
+ return chosen;
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function getStats(){try{return JSON.parse(localStorage.getItem('magyarFonetikaStats')||'{}')}catch(e){return {};}}
 function renderStats(){const s=getStats();$('stat-sessions').textContent=s.sessions||0;$('stat-answered').textContent=s.answered||0;$('stat-accuracy').textContent=s.answered?Math.round((s.correct||0)/s.answered*100)+'%':'—';$('best-badge').textContent=s.best!=null?s.best+'%':'—';}
@@ -529,12 +545,12 @@ BANK.push(...THEORY_RULES);
 
 BANK.push(...EXAM_GROUPS);
 const EXAM_TASKS = BANK.filter(q=>q.format==='examGroup');
-function shuffleItems(items,count=10){return shuffle(items).slice(0,count);}
+function shuffleItems(items,count=10,historyKey='exam:general'){return selectVaried(items,count,item=>item.word||item.id||JSON.stringify(item),historyKey,40);}
 function startExamSimulation(){
  testMode=false;examMode=true;examEarned=0;examPossible=0;examAnswered=0;examMistakes=[];
  const taskCount=3+Math.floor(Math.random()*4);
  const chosen=shuffle(EXAM_TASKS).slice(0,taskCount);
- session=chosen.map(task=>({...task,items:shuffleItems(task.items,10)}));
+ session=chosen.map(task=>({...task,items:shuffleItems(task.items,10,'exam:'+task.id)}));
  examPossible=session.reduce((sum,t)=>sum+t.items.length*(t.id==='pronunciation'?2:t.id==='spellingDiagnosis'?3:1),0);
  index=0;score=0;mistakes=[];answered=false;answeredCount=0;
  $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');
@@ -607,7 +623,7 @@ function startTest(){
  const shuffledGroups=shuffle(groups);
  for(const group of shuffledGroups){
   const task=shuffle(group.tasks)[0];
-  if(task)chosen.push({...task,testCategory:group.category,items:shuffleItems(task.items,8)});
+  if(task)chosen.push({...task,testCategory:group.category,items:shuffleItems(task.items,8,'test:'+task.id)});
  }
  // A teszt 3–6 nagyfeladatból áll; a hasonló feladattípusokból legfeljebb
  // egyet választunk, a hiányos szavas blokk pedig különböző témákból jöhet.
@@ -640,7 +656,7 @@ function startSession(forceTen=false){
  const isTheory=q=>q.theory===true;
  let pool=BANK.filter(q=>q.format!=='examGroup'&&(topic==='all'||q.topic===topic)&&(format==='all'||(format==='practical'&&!isTheory(q)&&q.format!=='definition')||(format==='theory'&&isTheory(q))||q.format===format));
  if(!pool.length){alert('Ehhez a témakörhöz és feladattípushoz még nincs feladat. Válassz másik szűrőt.');return;}
- session=shuffle(pool);if(count!=='all')session=session.slice(0,Math.min(Number(count),session.length));
+ const wanted=count==='all'?pool.length:Math.min(Number(count),pool.length);session=selectVaried(pool,wanted,q=>q.id,'practice:'+topic+':'+format,80);
  index=0;score=0;mistakes=[];answered=false;answeredCount=0;
  $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();
 }
@@ -797,7 +813,7 @@ function searchStudyMaterial(query){
  const noteHtml=relevant.map(item=>'<li>'+esc(item.text)+'</li>').join('');
  const topicIds=[...new Set(relevant.map(item=>item.topic))];
  const topicBank=BANK.filter(q=>topicIds.includes(q.topic)&&['transform','syllable','grouping'].includes(q.format)&&!q.theory);
- const practicalTasks=topicBank.slice().sort(()=>Math.random()-.5).slice(0,6);
+ const practicalTasks=selectVaried(topicBank,Math.min(6,topicBank.length),q=>q.id,'search:'+topicIds.slice().sort().join(','),50);
  $('study-search-results').innerHTML=
   '<div class="search-explanation"><h3>Összesített jegyzet: '+esc(query)+'</h3><p class="sub">A kereséshez kapcsolódó meghatározások és tananyagrészek egy közös jegyzetben.</p><ul class="search-note-list">'+noteHtml+'</ul></div>'+
   '<div class="generated-task"><h3>Gyakorlati feladatok</h3><p class="sub">A feladatok a kapcsolódó témakör gyakorlati feladatbankjából származnak. Ezek a fogalmak felismerését, alkalmazását és a helyes alakok megadását gyakoroltatják.</p><div id="generated-task-list"></div></div>';
