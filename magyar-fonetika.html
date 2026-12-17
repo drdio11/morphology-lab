@@ -425,17 +425,17 @@ function renderQuestion(){
  }
 }
 function foldHungarian(value){
- return String(value??'').toLocaleLowerCase('hu').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[’‘]/g,"'");
+ return String(value??'').toLocaleLowerCase('hu').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'");
 }
 function parseWordList(value){
- return foldHungarian(value).split(/[\\s,;|\\/]+/).map(x=>x.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'')).filter(Boolean);
+ return foldHungarian(value).split(/[\s,;|\/]+/).map(x=>x.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'')).filter(Boolean);
 }
 function sameSet(userValue,expected){
  const got=parseWordList(userValue),want=expected.map(x=>foldHungarian(x));
  return got.length===want.length&&new Set(got).size===want.length&&want.every(x=>got.includes(x));
 }
 function syllableParts(value){
- return foldHungarian(value).split(/[\\s\\-‐‑‒–—\\/]+/).map(x=>x.replace(/[^a-z0-9]/g,'')).filter(Boolean);
+ return foldHungarian(value).split(/[\s\-‐‑‒–—\/]+/).map(x=>x.replace(/[^a-z0-9]/g,'')).filter(Boolean);
 }
 function matchSyllabification(value,answers){
  const got=syllableParts(value);if(got.length<2)return false;
