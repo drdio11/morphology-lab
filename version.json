@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.9",
-  "title": "Hangrendi besorolás javítása",
-  "message": "A papír és virág szavak helyes besorolása mostantól vegyes hangrendű a feladatbankban."
+  "version": "2026.12.17.10",
+  "title": "Magánhangzók és mássalhangzók áttekintése",
+  "message": "A tananyagban külön összefoglaló található a magas és mély magánhangzókról, a zöngés és zöngétlen mássalhangzókról, valamint a párokról."
 }
