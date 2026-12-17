@@ -546,9 +546,7 @@ function startSession(forceTen=false){
  examMode=false;$('question-view').dataset.exam='false';
  const topic=$('topic-select').value,format=$('format-select').value,count=forceTen?'10':$('count-select').value;
  const isTheory=q=>q.theory===true||q.format==='definition';
- let pool=BANK.filter(q=>(topic==='all'||q.topic===topic)&&(
-   format==='all'||(format==='practical'&&!isTheory(q))||(format==='theory'&&isTheory(q))||q.format===format
- ));
+ let pool=BANK.filter(q=>q.format!=='examGroup'&&(topic==='all'||q.topic===topic)&&(format==='all'||(format==='practical'&&!isTheory(q))||(format==='theory'&&isTheory(q))||q.format===format));
  if(!pool.length){alert('Ehhez a témakörhöz és feladattípushoz még nincs feladat. Válassz másik szűrőt.');return;}
  session=shuffle(pool);if(count!=='all')session=session.slice(0,Math.min(Number(count),session.length));
  index=0;score=0;mistakes=[];answered=false;answeredCount=0;
