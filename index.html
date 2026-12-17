@@ -139,6 +139,39 @@
   .review-item span { color: var(--muted); }
   .review-item .answer { color: var(--green); font-weight: 750; margin-top: 5px; }
   .footer { max-width: 1120px; padding: 0 22px 28px; margin: auto; color: #8992a7; font-size: 11px; display: flex; justify-content: space-between; gap: 16px; }
+  .major-gate {
+    min-height: 100vh; display: grid; place-items: center; padding: 28px 18px;
+    background: radial-gradient(circle at 85% 10%, rgba(120,139,255,.28), transparent 25rem), linear-gradient(135deg, #101a34, #243766);
+  }
+  .major-gate-card {
+    width: min(100%, 620px); background: #fff; border: 1px solid rgba(255,255,255,.25);
+    border-radius: 25px; padding: clamp(24px, 5vw, 42px); box-shadow: 0 24px 70px rgba(0,0,0,.24);
+  }
+  .major-gate-kicker { color: var(--blue); font-size: 10px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 10px; }
+  .major-gate-card h1 { color: var(--ink); font-size: clamp(27px, 5vw, 38px); line-height: 1.12; margin: 0 0 10px; letter-spacing: -.04em; }
+  .major-gate-copy { color: var(--muted); line-height: 1.6; font-size: 14px; margin: 0; }
+  .major-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 26px 0 18px; }
+  .major-option {
+    min-height: 94px; padding: 15px 10px; border: 1px solid #dfe4ef; border-radius: 15px;
+    background: #fbfcff; color: #293653; font-weight: 800; font-size: 14px; text-align: center;
+    transition: border .15s, background .15s, box-shadow .15s, transform .15s;
+  }
+  .major-option:hover { border-color: #aab4ff; transform: translateY(-1px); }
+  .major-option[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 3px rgba(83,109,254,.12); color: #4055d8; }
+  .major-option span { display: block; font-size: 22px; margin-bottom: 9px; }
+  .major-gate-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+  .major-gate-hint { color: #8992a7; font-size: 11px; margin-right: auto; }
+  .topbar-head { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .major-switch { border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#e2e7fb; border-radius:999px; padding:8px 12px; font-size:11px; font-weight:750; }
+  .major-switch:hover { background:rgba(255,255,255,.15); }
+  @media (max-width: 560px) {
+    .major-options { grid-template-columns: 1fr; }
+    .major-option { min-height: 66px; display:flex; align-items:center; justify-content:center; gap:12px; }
+    .major-option span { margin:0; }
+    .major-gate-actions { flex-wrap:wrap; }
+    .major-gate-hint { flex-basis:100%; }
+    .topbar-head { align-items:flex-start; flex-direction:column; }
+  }
   .hidden { display: none !important; }
   @media (max-width: 820px) {
     .dashboard { grid-template-columns: 1fr; }
@@ -162,9 +195,29 @@
 </style>
 </head>
 <body>
+<section class="major-gate" id="major-gate" aria-labelledby="major-gate-title">
+  <div class="major-gate-card">
+    <div class="major-gate-kicker">Morphology Lab · Welcome</div>
+    <h1 id="major-gate-title">Select your major to continue</h1>
+    <p class="major-gate-copy">Choose your English programme before entering the exam practice area.</p>
+    <div class="major-options" role="group" aria-label="Select your major">
+      <button type="button" class="major-option" data-major="English I." aria-pressed="false"><span>Ⅰ</span>English I.</button>
+      <button type="button" class="major-option" data-major="English II." aria-pressed="false"><span>Ⅱ</span>English II.</button>
+      <button type="button" class="major-option" data-major="English III." aria-pressed="false"><span>Ⅲ</span>English III.</button>
+    </div>
+    <div class="major-gate-actions">
+      <span class="major-gate-hint" id="major-gate-hint">Please select one major to unlock the exercises.</span>
+      <button type="button" class="primary" id="major-continue" disabled>Continue to practice →</button>
+    </div>
+  </div>
+</section>
+<div id="app-shell" class="hidden">
 <header class="topbar">
   <div class="top-inner">
-    <div class="brand"><span class="brand-mark">Aa</span> Morphology Lab</div>
+    <div class="topbar-head">
+      <div class="brand"><span class="brand-mark">Aa</span> Morphology Lab</div>
+      <button type="button" class="major-switch" id="change-major-btn">Major: <span id="major-label">—</span> · Change</button>
+    </div>
     <h1>Train your grammar.<br>Own your exam.</h1>
     <p class="hero-copy">A focused practice space for irregular verbs, reported speech, modal verbs and the passive voice. Answer, check, learn, repeat.</p>
     <div class="hero-tags"><span class="hero-tag">✦ Instant feedback</span><span class="hero-tag">✦ Mixed exercise types</span><span class="hero-tag">✦ Your progress stays on this device</span></div>
@@ -510,7 +563,51 @@ document.addEventListener('keydown', (event) => {
     else if (answered && event.target.tagName !== 'TEXTAREA') { event.preventDefault(); goNext(); }
   }
 });
+
+const AVAILABLE_MAJORS = ['English I.', 'English II.', 'English III.'];
+let selectedMajor = null;
+function setMajorSelection(major) {
+  selectedMajor = AVAILABLE_MAJORS.includes(major) ? major : null;
+  document.querySelectorAll('.major-option').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.major === selectedMajor));
+  });
+  $('major-continue').disabled = !selectedMajor;
+  $('major-gate-hint').textContent = selectedMajor
+    ? selectedMajor + ' selected. Continue when you are ready.'
+    : 'Please select one major to unlock the exercises.';
+}
+function activateMajor(major) {
+  if (!AVAILABLE_MAJORS.includes(major)) return;
+  selectedMajor = major;
+  try { sessionStorage.setItem('morphologyLabMajor', major); } catch (error) {}
+  $('major-label').textContent = major;
+  $('major-gate').classList.add('hidden');
+  $('app-shell').classList.remove('hidden');
+}
+document.querySelectorAll('.major-option').forEach(button => {
+  button.addEventListener('click', () => setMajorSelection(button.dataset.major));
+});
+$('major-continue').addEventListener('click', () => {
+  if (selectedMajor) activateMajor(selectedMajor);
+});
+$('change-major-btn').addEventListener('click', () => {
+  try { sessionStorage.removeItem('morphologyLabMajor'); } catch (error) {}
+  $('app-shell').classList.add('hidden');
+  $('major-gate').classList.remove('hidden');
+  setMajorSelection(null);
+});
+let savedMajor = null;
+try { savedMajor = sessionStorage.getItem('morphologyLabMajor'); } catch (error) {}
+if (AVAILABLE_MAJORS.includes(savedMajor)) {
+  activateMajor(savedMajor);
+} else {
+  $('major-gate').classList.remove('hidden');
+  $('app-shell').classList.add('hidden');
+  setMajorSelection(null);
+}
 renderStats();
 </script>
+</div>
 </body>
+</html>
 </html>
