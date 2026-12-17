@@ -172,7 +172,7 @@ main{max-width:1120px;margin:-31px auto 55px;padding:0 20px;position:relative;z-
       <p class="sub">Alapértelmezésben gyakorlati alkalmazási feladatokat kapsz: szótagolás, csoportosítás, hangtörvények felismerése és helyesírási javítás. Az elméleti kérdéseket külön is kiválaszthatod. Minden válasz után javítást és rövid magyarázatot kapsz.</p>
       <div class="controls">
         <div class="field"><label for="topic-select">TÉMAKÖR</label><select id="topic-select"><option value="all">Minden témakör</option><option value="alapok">Fonetika és alapfogalmak</option><option value="beszedszervek">Beszédszervek</option><option value="maganhangzok">Magánhangzók</option><option value="massalhangzok">Mássalhangzók</option><option value="hangtorvenyek">Mássalhangzótörvények</option><option value="szotag">Szótag és elválasztás</option><option value="helyesiras">Helyesírás</option></select></div>
-        <div class="field"><label for="format-select">FELADATKÖR</label><select id="format-select"><option value="practical" selected>Gyakorlati feladatok (ajánlott)</option><option value="all">Minden feladattípus</option><option value="theory">Elmélet és fogalmak</option><option value="mcq">Feleletválasztás</option><option value="definition">Fogalmak, meghatározások</option><option value="gap">Hiányos szavak, kiegészítés</option><option value="transform">Átalakítás, felismerés</option><option value="syllable">Szótagolás</option><option value="grouping">Csoportosítás és besorolás</option><option value="exam">Vizsgaszimuláció</option></select></div>
+        <div class="field"><label for="format-select">FELADATKÖR</label><select id="format-select"><option value="practical" selected>Gyakorlati feladatok (ajánlott)</option><option value="all">Minden feladattípus</option><option value="theory">Elmélet és fogalmak</option><option value="mcq">Feleletválasztás</option><option value="definition">Fogalmak, meghatározások</option><option value="gap">Hiányos szavak, kiegészítés</option><option value="transform">Átalakítás, felismerés</option><option value="syllable">Szótagolás</option><option value="grouping">Csoportosítás és besorolás</option><option value="exam">Vizsgaszimuláció</option><option value="test">Teszt (3–6 nagyfeladat)</option></select></div>
         <div class="field" id="count-field"><label for="count-select">FELADATSZÁM</label><select id="count-select"><option value="10">10 feladat</option><option value="20">20 feladat</option><option value="all">Összes elérhető</option></select></div>
       </div>
       <div class="setup-actions"><button class="primary" id="start-btn">Gyakorlás indítása →</button><button class="quiet" id="shuffle-btn">↻ Új véletlen feladatsor</button></div>
@@ -548,8 +548,31 @@ function examTextMatch(value,acceptedValues){
  return !!v&&acceptedValues.some(a=>clean(a)===v);
 }
 
+function startTest(){
+ examMode=false;$('question-view').dataset.exam='false';
+ const allowed=new Set(['grouping','syllable','transform','gap']);
+ const pool=shuffle(BANK.filter(q=>q.format!=='examGroup'&&allowed.has(q.format)));
+ const chosen=[],usedTopics=new Set();
+ const words=q=>(q.prompt+' '+(q.passage||'')).toLocaleLowerCase('hu').match(/[a-záéíóöőúüű]{4,}/g)||[];
+ for(const q of pool){
+  if(chosen.length>=6)break;
+  if(usedTopics.has(q.topic))continue;
+  const tokens=new Set(words(q));
+  const tooSimilar=chosen.some(existing=>{
+   const other=new Set(words(existing));
+   const common=[...tokens].filter(w=>other.has(w)).length;
+   return common>=2&&common/Math.max(1,Math.min(tokens.size,other.size))>=.35;
+  });
+  if(tooSimilar)continue;
+  chosen.push(q);usedTopics.add(q.topic);
+ }
+ if(chosen.length<3){alert('Jelenleg nincs elegendő, egymástól kellően eltérő feladat a teszt összeállításához.');return;}
+ session=chosen;index=0;score=0;mistakes=[];answered=false;answeredCount=0;
+ $('welcome-view').classList.add('hidden');$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();
+}
 function startSession(forceTen=false){
  if($('format-select').value==='exam'){startExamSimulation();return;}
+ if($('format-select').value==='test'){startTest();return;}
  examMode=false;$('question-view').dataset.exam='false';
  const topic=$('topic-select').value,format=$('format-select').value,count=forceTen?'10':$('count-select').value;
  const isTheory=q=>q.theory===true||q.format==='definition';
@@ -562,7 +585,7 @@ function startSession(forceTen=false){
 function renderQuestion(){
  const q=session[index];if(examMode){answered=false;selectedChoice=null;renderExamTask(q);$('feedback').className='feedback';$('feedback').innerHTML='';$('next-btn').classList.add('hidden');$('check-btn').classList.remove('hidden');$('check-btn').disabled=false;$('hint-btn').disabled=true;return;}answered=false;selectedChoice=null;
  $('feedback').className='feedback';$('feedback').innerHTML='';$('next-btn').classList.add('hidden');$('check-btn').classList.remove('hidden');$('check-btn').disabled=false;$('hint-btn').disabled=false;
- $('topic-pill').textContent=TOPICS[q.topic];$('format-pill').textContent=FORMATS[q.format];$('counter').textContent='Feladat '+(index+1)+' / '+session.length;
+ $('topic-pill').textContent=TOPICS[q.topic];$('format-pill').textContent=FORMATS[q.format];$('counter').textContent=(document.getElementById('format-select').value==='test'?'Nagyfeladat ':'Feladat ')+(index+1)+' / '+session.length;
  $('progress-fill').style.width=(index/session.length*100)+'%';$('question-title').textContent=q.prompt;$('question-note').textContent=q.format==='definition'?'Fogalmazd meg a saját szavaiddal! A tartalom számít, nem a pontos szöveg vagy a szórend.':q.format==='transform'?'Írd le a megoldást a megadott formában.':q.format==='gap'?'Egészítsd ki a hiányzó részt vagy írd le a kért alakot.':q.format==='syllable'?'A szótaghatárokat jelöld kötőjellel vagy szóközzel.':q.format==='grouping'?'A szavakat mindhárom csoportba rendezd; a csoportokon belüli sorrend tetszőleges.':'Válaszd ki az egyetlen helyes választ.';
  const area=$('answer-area');area.innerHTML='';
  if(q.format==='mcq'){
