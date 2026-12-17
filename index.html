@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#101a34" />
+<title>Morphology Exam Practice</title>
+<style>
+  :root {
+    --bg: #f3f5fb;
+    --panel: #ffffff;
+    --ink: #17213a;
+    --muted: #6c7690;
+    --line: #e5e9f2;
+    --navy: #101a34;
+    --blue: #536dfe;
+    --blue-soft: #eef0ff;
+    --green: #16865d;
+    --green-soft: #e9f8f1;
+    --red: #c44755;
+    --red-soft: #fff0f1;
+    --amber: #a76a13;
+    --amber-soft: #fff6e6;
+    --shadow: 0 18px 55px rgba(27, 40, 78, .09);
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 8% 0%, #e8ebff 0, transparent 26rem), var(--bg);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+  .topbar {
+    background: linear-gradient(120deg, #101a34, #202f59 75%, #344b88);
+    color: white;
+    padding: 28px max(24px, calc((100vw - 1120px) / 2)) 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .topbar::after {
+    content: ""; position: absolute; width: 360px; height: 360px; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%; right: 7%; top: -245px; box-shadow: 0 0 0 36px rgba(255,255,255,.025), 0 0 0 72px rgba(255,255,255,.02);
+  }
+  .top-inner { max-width: 1120px; margin: auto; position: relative; z-index: 1; }
+  .brand { display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; color: #cbd4ff; }
+  .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,.13); font-size: 17px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.04em; margin: 25px 0 12px; max-width: 690px; }
+  .hero-copy { margin: 0; color: #c7d0e9; max-width: 600px; line-height: 1.65; font-size: 15px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+  .hero-tag { border: 1px solid rgba(255,255,255,.18); color: #e2e7fb; padding: 7px 11px; border-radius: 999px; font-size: 12px; background: rgba(255,255,255,.06); }
+  main { max-width: 1120px; margin: -38px auto 60px; padding: 0 22px; position: relative; z-index: 2; }
+  .dashboard { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-bottom: 18px; }
+  .panel { background: var(--panel); border: 1px solid rgba(226,231,242,.9); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .setup { padding: 22px; }
+  .section-kicker { color: var(--blue); text-transform: uppercase; font-weight: 800; font-size: 10px; letter-spacing: .13em; margin-bottom: 7px; }
+  h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.02em; }
+  .sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .controls { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 11px; margin-top: 20px; }
+  .field label { display: block; color: #59647e; font-size: 11px; font-weight: 750; margin: 0 0 7px 2px; }
+  select, input[type="text"], textarea {
+    width: 100%; border: 1px solid #dfe4ef; border-radius: 11px; padding: 11px 12px; background: #fbfcff; color: var(--ink); outline: none; transition: border .16s, box-shadow .16s;
+  }
+  select:focus, input:focus, textarea:focus { border-color: #8795ff; box-shadow: 0 0 0 3px rgba(83,109,254,.12); }
+  .primary, .secondary, .quiet {
+    border: 0; border-radius: 12px; padding: 12px 17px; font-weight: 760; transition: transform .15s, background .15s, opacity .15s;
+  }
+  .primary { color: white; background: var(--blue); box-shadow: 0 8px 18px rgba(83,109,254,.22); }
+  .primary:hover { background: #4059e9; transform: translateY(-1px); }
+  .secondary { color: #33416e; background: #edf0fb; }
+  .secondary:hover { background: #e3e7f7; }
+  .quiet { background: transparent; color: #66718c; padding-left: 9px; padding-right: 9px; }
+  .quiet:hover { background: #f2f4fa; }
+  .setup-actions { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  .stats { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .stats-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .best-score { background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; padding: 7px 10px; border-radius: 999px; white-space: nowrap; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 24px; }
+  .stat { border-radius: 13px; background: #f7f8fc; padding: 12px 10px; }
+  .stat strong { display: block; font-size: 23px; letter-spacing: -.04em; }
+  .stat span { color: var(--muted); font-size: 10px; font-weight: 700; }
+  .topic-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .topic-card { display: flex; gap: 12px; align-items: center; padding: 15px; border-radius: 17px; background: rgba(255,255,255,.78); border: 1px solid #e7eaf3; }
+  .topic-icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--blue-soft); border-radius: 12px; font-size: 18px; }
+  .topic-card:nth-child(2) .topic-icon { background: #fff3e6; }
+  .topic-card:nth-child(3) .topic-icon { background: #eaf7f2; }
+  .topic-card:nth-child(4) .topic-icon { background: #f5edff; }
+  .topic-card strong { display: block; font-size: 12px; }
+  .topic-card small { display: block; color: var(--muted); font-size: 10px; margin-top: 3px; }
+  .practice { padding: 24px; min-height: 420px; }
+  .practice-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 17px; }
+  .question-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill { font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: #f0f2f8; color: #596581; }
+  .pill.topic { background: var(--blue-soft); color: #485ce0; }
+  .counter { color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .progress-track { height: 6px; border-radius: 20px; background: #edf0f6; overflow: hidden; margin-bottom: 29px; }
+  .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #536dfe, #8b8bff); transition: width .25s ease; }
+  .question-title { font-size: clamp(20px, 3vw, 25px); line-height: 1.35; letter-spacing: -.025em; max-width: 820px; margin: 0 0 9px; }
+  .question-note { color: var(--muted); font-size: 13px; line-height: 1.55; margin: 0 0 21px; }
+  .answer-area { min-height: 115px; }
+  .verb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; max-width: 600px; }
+  .answer-label { font-size: 11px; color: #59647e; font-weight: 750; margin: 0 0 7px 2px; display: block; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 780px; }
+  .choice {
+    text-align: left; background: #fbfcff; border: 1px solid #e2e7f0; border-radius: 12px; padding: 13px 15px; color: #28334f; font-size: 13px; line-height: 1.4; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .choice:hover { border-color: #aab4ff; background: #f8f9ff; }
+  .choice.selected { border-color: #7889ff; background: #f0f2ff; box-shadow: 0 0 0 2px rgba(83,109,254,.1); }
+  .choice-letter { display: grid; place-items: center; flex: 0 0 23px; width: 23px; height: 23px; border-radius: 7px; background: #eef0f6; color: #69738c; font-size: 10px; font-weight: 850; }
+  .choice.selected .choice-letter { background: var(--blue); color: white; }
+  .answer-input { max-width: 650px; }
+  .answer-input textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+  .format-hint { color: #838ca1; font-size: 11px; margin-top: 8px; }
+  .feedback { display: none; margin-top: 19px; border-radius: 14px; padding: 14px 16px; line-height: 1.55; font-size: 13px; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--green-soft); border: 1px solid #cceede; color: #166c4e; }
+  .feedback.incorrect { background: var(--red-soft); border: 1px solid #f5d4d8; color: #963b46; }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  .feedback .explanation { margin-top: 5px; }
+  .practice-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 23px; }
+  .practice-actions .spacer { flex: 1; }
+  button:disabled { opacity: .42; cursor: not-allowed; transform: none !important; }
+  .welcome { padding: 45px 20px; text-align: center; }
+  .welcome-icon { width: 58px; height: 58px; margin: 0 auto 15px; display: grid; place-items: center; border-radius: 18px; background: var(--blue-soft); font-size: 26px; }
+  .welcome h2 { font-size: 22px; }
+  .welcome p { color: var(--muted); font-size: 13px; line-height: 1.65; max-width: 490px; margin: 8px auto 18px; }
+  .summary { text-align: center; padding: 28px 10px 12px; }
+  .score-circle { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 17px; background: conic-gradient(var(--blue) var(--score-angle), #edf0f8 0); position: relative; }
+  .score-circle::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: white; }
+  .score-circle strong { position: relative; font-size: 27px; letter-spacing: -.05em; }
+  .summary h2 { font-size: 23px; }
+  .summary-copy { color: var(--muted); margin: 7px auto 20px; font-size: 13px; }
+  .review-list { text-align: left; max-width: 720px; margin: 22px auto 0; }
+  .review-item { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; font-size: 12px; }
+  .review-item strong { display: block; margin-bottom: 4px; }
+  .review-item span { color: var(--muted); }
+  .review-item .answer { color: var(--green); font-weight: 750; margin-top: 5px; }
+  .footer { max-width: 1120px; padding: 0 22px 28px; margin: auto; color: #8992a7; font-size: 11px; display: flex; justify-content: space-between; gap: 16px; }
+  .hidden { display: none !important; }
+  @media (max-width: 820px) {
+    .dashboard { grid-template-columns: 1fr; }
+    .topic-strip { grid-template-columns: repeat(2, 1fr); }
+    .stats { min-height: 175px; }
+  }
+  @media (max-width: 560px) {
+    .topbar { padding: 22px 20px 60px; }
+    main { padding: 0 13px; }
+    .controls { grid-template-columns: 1fr; }
+    .topic-strip { gap: 8px; }
+    .topic-card { padding: 11px; gap: 8px; }
+    .topic-icon { width: 33px; height: 33px; flex-basis: 33px; }
+    .practice, .setup, .stats { padding: 18px; }
+    .choices, .verb-grid { grid-template-columns: 1fr; }
+    .practice-head { align-items: flex-start; flex-direction: column; gap: 9px; }
+    .practice-actions .spacer { flex-basis: 100%; }
+    .practice-actions button { flex: 1; }
+    .footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand"><span class="brand-mark">Aa</span> Morphology Lab</div>
+    <h1>Train your grammar.<br>Own your exam.</h1>
+    <p class="hero-copy">A focused practice space for irregular verbs, reported speech, modal verbs and the passive voice. Answer, check, learn, repeat.</p>
+    <div class="hero-tags"><span class="hero-tag">✦ Instant feedback</span><span class="hero-tag">✦ Mixed exercise types</span><span class="hero-tag">✦ Your progress stays on this device</span></div>
+  </div>
+</header>
+<main>
+  <section class="dashboard">
+    <div class="panel setup">
+      <div class="section-kicker">Your practice session</div>
+      <h2>Choose what to work on</h2>
+      <p class="sub">Build a short drill or work through the full question bank.</p>
+      <div class="controls">
+        <div class="field"><label for="topic-select">TOPIC</label><select id="topic-select"><option value="all">All topics</option><option value="irregular">Irregular verbs</option><option value="reported">Reported speech</option><option value="modals">Modal verbs</option><option value="passive">Passive voice</option></select></div>
+        <div class="field"><label for="format-select">EXERCISE TYPE</label><select id="format-select"><option value="all">All types</option><option value="verb">Write verb forms</option><option value="mcq">Choose an answer</option><option value="gap">Fill in the gaps</option><option value="definition">Definitions</option><option value="transform">Rewrite / transform</option></select></div>
+        <div class="field"><label for="count-select">QUESTION COUNT</label><select id="count-select"><option value="10">10 questions</option><option value="20">20 questions</option><option value="all">All available</option></select></div>
+      </div>
+      <div class="setup-actions"><button class="primary" id="start-btn">Start practising <span aria-hidden="true">→</span></button><button class="quiet" id="shuffle-btn" title="Start a new random set">↻ New random set</button></div>
+    </div>
+    <aside class="panel stats">
+      <div class="stats-top"><div><div class="section-kicker">Your progress</div><h2>Keep getting better</h2><p class="sub">Your best result is saved locally in this browser.</p></div><span class="best-score" id="best-badge">BEST —</span></div>
+      <div class="stat-grid"><div class="stat"><strong id="stat-done">0</strong><span>SESSIONS</span></div><div class="stat"><strong id="stat-answered">0</strong><span>ANSWERED</span></div><div class="stat"><strong id="stat-accuracy">—</strong><span>ACCURACY</span></div></div>
+    </aside>
+  </section>
+
+  <section class="topic-strip" aria-label="Topics included">
+    <div class="topic-card"><span class="topic-icon">🔤</span><div><strong>Irregular verbs</strong><small>Past simple + past participle</small></div></div>
+    <div class="topic-card"><span class="topic-icon">💬</span><div><strong>Reported speech</strong><small>Statements + questions</small></div></div>
+    <div class="topic-card"><span class="topic-icon">🧭</span><div><strong>Modal verbs</strong><small>Meaning + use</small></div></div>
+    <div class="topic-card"><span class="topic-icon">🔁</span><div><strong>Passive voice</strong><small>Forms + transformations</small></div></div>
+  </section>
+
+  <section class="panel practice" aria-live="polite">
+    <div id="welcome-view" class="welcome">
+      <div class="welcome-icon">✍️</div>
+      <h2>Ready when you are</h2>
+      <p>Choose your topic and exercise type above, then start a session. You will get feedback and a short explanation after every answer.</p>
+      <button class="primary" id="welcome-start">Start a 10-question practice →</button>
+    </div>
+    <div id="question-view" class="hidden">
+      <div class="practice-head"><div class="question-meta"><span class="pill topic" id="topic-pill">IRREGULAR VERBS</span><span class="pill" id="format-pill">WRITE VERB FORMS</span></div><span class="counter" id="counter">Question 1 of 10</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <h2 class="question-title" id="question-title"></h2>
+      <p class="question-note" id="question-note"></p>
+      <div class="answer-area" id="answer-area"></div>
+      <div class="feedback" id="feedback" role="status"></div>
+      <div class="practice-actions">
+        <button class="secondary" id="hint-btn">Show a hint</button>
+        <button class="quiet" id="skip-btn">Skip question</button>
+        <span class="spacer"></span>
+        <button class="primary" id="check-btn">Check answer</button>
+        <button class="primary hidden" id="next-btn">Next question →</button>
+      </div>
+    </div>
+    <div id="summary-view" class="summary hidden"></div>
+  </section>
+</main>
+<footer class="footer"><span>Grammar practice • Designed for revision, not as a substitute for your course notes</span><span>Progress is stored only in this browser.</span></footer>
+
+<script>
+const BANK = [
+  // IRREGULAR VERBS — type the 2nd and 3rd forms
+  {id:'v1',topic:'irregular',format:'verb',verb:'be',past:['was','were'],participle:['been'],hint:'This verb has two past-simple forms depending on the subject.',explanation:'Be has the past-simple forms was and were, and the past participle been.'},
+  {id:'v2',topic:'irregular',format:'verb',verb:'begin',past:['began'],participle:['begun'],hint:'The vowel changes in all three forms: i → a → u.',explanation:'Begin – began – begun.'},
+  {id:'v3',topic:'irregular',format:'verb',verb:'break',past:['broke'],participle:['broken'],hint:'Think of the phrase “a ... promise”.',explanation:'Break – broke – broken.'},
+  {id:'v4',topic:'irregular',format:'verb',verb:'bring',past:['brought'],participle:['brought'],hint:'The two past forms are identical.',explanation:'Bring – brought – brought.'},
+  {id:'v5',topic:'irregular',format:'verb',verb:'choose',past:['chose'],participle:['chosen'],hint:'The past participle ends in -en.',explanation:'Choose – chose – chosen.'},
+  {id:'v6',topic:'irregular',format:'verb',verb:'come',past:['came'],participle:['come'],hint:'The past participle is the same as the base form.',explanation:'Come – came – come.'},
+  {id:'v7',topic:'irregular',format:'verb',verb:'do',past:['did'],participle:['done'],hint:'The past participle is also used in “have ...”.',explanation:'Do – did – done.'},
+  {id:'v8',topic:'irregular',format:'verb',verb:'drink',past:['drank'],participle:['drunk'],hint:'The vowel pattern is i → a → u.',explanation:'Drink – drank – drunk.'},
+  {id:'v9',topic:'irregular',format:'verb',verb:'drive',past:['drove'],participle:['driven'],hint:'The past participle ends in -en.',explanation:'Drive – drove – driven.'},
+  {id:'v10',topic:'irregular',format:'verb',verb:'eat',past:['ate'],participle:['eaten'],hint:'The past participle begins with the same sound as the base form.',explanation:'Eat – ate – eaten.'},
+  {id:'v11',topic:'irregular',format:'verb',verb:'fall',past:['fell'],participle:['fallen'],hint:'The past participle ends in -en.',explanation:'Fall – fell – fallen.'},
+  {id:'v12',topic:'irregular',format:'verb',verb:'feel',past:['felt'],participle:['felt'],hint:'The two past forms are identical.',explanation:'Feel – felt – felt.'},
+  {id:'v13',topic:'irregular',format:'verb',verb:'find',past:['found'],participle:['found'],hint:'Both past forms rhyme with “round”.',explanation:'Find – found – found.'},
+  {id:'v14',topic:'irregular',format:'verb',verb:'fly',past:['flew'],participle:['flown'],hint:'The past participle ends in -own.',explanation:'Fly – flew – flown.'},
+  {id:'v15',topic:'irregular',format:'verb',verb:'forget',past:['forgot'],participle:['forgotten'],hint:'The past participle has a double t.',explanation:'Forget – forgot – forgotten.'},
+  {id:'v16',topic:'irregular',format:'verb',verb:'get',past:['got'],participle:['got','gotten'],hint:'In British English, the past participle is usually the same as the past simple.',explanation:'Get – got – got is standard in British English; gotten is also used in American English.'},
+  {id:'v17',topic:'irregular',format:'verb',verb:'give',past:['gave'],participle:['given'],hint:'The past participle ends in -en.',explanation:'Give – gave – given.'},
+  {id:'v18',topic:'irregular',format:'verb',verb:'go',past:['went'],participle:['gone'],hint:'The past simple is completely different from the base form.',explanation:'Go – went – gone.'},
+  {id:'v19',topic:'irregular',format:'verb',verb:'know',past:['knew'],participle:['known'],hint:'The past participle ends in -own.',explanation:'Know – knew – known.'},
+  {id:'v20',topic:'irregular',format:'verb',verb:'make',past:['made'],participle:['made'],hint:'The two past forms are identical.',explanation:'Make – made – made.'},
+  {id:'v21',topic:'irregular',format:'verb',verb:'read',past:['read'],participle:['read'],hint:'The spelling stays the same, but the pronunciation changes in the past.',explanation:'Read – read – read. The past forms are pronounced /red/.'},
+  {id:'v22',topic:'irregular',format:'verb',verb:'ride',past:['rode'],participle:['ridden'],hint:'The past participle has a double d.',explanation:'Ride – rode – ridden.'},
+  {id:'v23',topic:'irregular',format:'verb',verb:'see',past:['saw'],participle:['seen'],hint:'The past participle ends in -en.',explanation:'See – saw – seen.'},
+  {id:'v24',topic:'irregular',format:'verb',verb:'speak',past:['spoke'],participle:['spoken'],hint:'The past participle ends in -en.',explanation:'Speak – spoke – spoken.'},
+  {id:'v25',topic:'irregular',format:'verb',verb:'take',past:['took'],participle:['taken'],hint:'The past participle ends in -en.',explanation:'Take – took – taken.'},
+  {id:'v26',topic:'irregular',format:'verb',verb:'teach',past:['taught'],participle:['taught'],hint:'The two past forms are identical and end in -t.',explanation:'Teach – taught – taught.'},
+  {id:'v27',topic:'irregular',format:'verb',verb:'think',past:['thought'],participle:['thought'],hint:'The two past forms are identical.',explanation:'Think – thought – thought.'},
+  {id:'v28',topic:'irregular',format:'verb',verb:'write',past:['wrote'],participle:['written'],hint:'The past participle ends in -en.',explanation:'Write – wrote – written.'},
+  {id:'v29',topic:'irregular',format:'verb',verb:'buy',past:['bought'],participle:['bought'],hint:'The two past forms are identical.',explanation:'Buy – bought – bought.'},
+  {id:'v30',topic:'irregular',format:'verb',verb:'leave',past:['left'],participle:['left'],hint:'The two past forms are identical.',explanation:'Leave – left – left.'},
+  {id:'i31',topic:'irregular',format:'definition',prompt:'What is the past participle (the “3rd form”) mainly used with?',choices:['Perfect tenses and the passive voice','Only the past simple','Only future forms','Comparative adjectives'],answer:'Perfect tenses and the passive voice',hint:'Think of “have written” and “was written”.',explanation:'The past participle is used in perfect constructions (have + past participle) and in passive constructions (be + past participle).'},
+  {id:'i32',topic:'irregular',format:'mcq',prompt:'Which row contains three correct forms?',choices:['write – wrote – written','write – written – wrote','write – writed – written','write – wrote – wrote'],answer:'write – wrote – written',hint:'The 3rd form ends in -en.',explanation:'Write – wrote – written is the correct sequence: base form, past simple, past participle.'},
+
+  // REPORTED SPEECH
+  {id:'r1',topic:'reported',format:'transform',prompt:'Rewrite in reported speech: “I am tired,” he said.',answer:['he said that he was tired','he said he was tired'],hint:'Change the pronoun and backshift am to was.',explanation:'Present simple “am” usually backshifts to past simple “was” when the reporting verb is in the past.'},
+  {id:'r2',topic:'reported',format:'transform',prompt:'Rewrite in reported speech: “We have finished,” they said.',answer:['they said that they had finished','they said they had finished'],hint:'Present perfect usually backshifts to past perfect.',explanation:'Have finished becomes had finished; we changes to they.'},
+  {id:'r3',topic:'reported',format:'transform',prompt:'Rewrite in reported speech: “I will call you tomorrow,” Anna said to me.',answer:['anna told me that she would call me the next day','anna told me she would call me the next day','anna said to me that she would call me the next day','anna said to me she would call me the next day'],hint:'Will → would; you → me; tomorrow → the next day.',explanation:'The pronouns and time expression change to match the reporting situation. “Will” normally backshifts to “would”.'},
+  {id:'r4',topic:'reported',format:'transform',prompt:'Rewrite in reported speech: “I saw him yesterday,” she said.',answer:['she said that she had seen him the day before','she said she had seen him the day before'],hint:'Past simple usually backshifts to past perfect; yesterday changes.',explanation:'Saw becomes had seen, and yesterday normally changes to the day before.'},
+  {id:'r5',topic:'reported',format:'transform',prompt:'Report the instruction: “Don’t touch the wet paint,” the teacher said to us.',answer:['the teacher told us not to touch the wet paint','the teacher asked us not to touch the wet paint'],hint:'Use told + object + not to + infinitive.',explanation:'Negative commands are commonly reported with told/asked + object + not to + infinitive.'},
+  {id:'r6',topic:'reported',format:'transform',prompt:'Report the question: “Where do you live?” she asked me.',answer:['she asked me where i lived'],hint:'Use statement word order after the question word. Do not use do.',explanation:'Reported wh-questions use the question word followed by subject + verb. The present simple usually backshifts to past simple.'},
+  {id:'r7',topic:'reported',format:'transform',prompt:'Report the yes/no question: “Are you coming?” he asked me.',answer:['he asked me if i was coming','he asked me whether i was coming'],hint:'Use if or whether, then statement word order.',explanation:'Yes/no questions are reported with if or whether. The auxiliary comes after the subject.'},
+  {id:'r8',topic:'reported',format:'gap',prompt:'Complete the reported sentence: “I can swim,” Mark said. Mark said that he ___ swim.',answer:['could'],hint:'Can usually backshifts to ...',explanation:'Can normally changes to could in reported speech when the reporting verb is in the past.'},
+  {id:'r9',topic:'reported',format:'gap',prompt:'Complete the sentence: “I will help,” she said. She said she ___ help.',answer:['would'],hint:'Think of the past form of will.',explanation:'Will normally backshifts to would.'},
+  {id:'r10',topic:'reported',format:'gap',prompt:'Complete the sentence: “I saw him yesterday,” he said. He said he had seen him ___.',answer:['the day before','the previous day'],hint:'What is the usual reported equivalent of “yesterday”?',explanation:'Yesterday normally changes to the day before or the previous day.'},
+  {id:'r11',topic:'reported',format:'mcq',prompt:'Which sentence correctly reports “I have lost my keys,” she said?',choices:['She said that she had lost her keys.','She said that she has lost her keys.','She said that I had lost my keys.','She said that she lost yesterday her keys.'],answer:'She said that she had lost her keys.',hint:'Present perfect usually moves one step back.',explanation:'Have lost changes to had lost, and I changes to she.'},
+  {id:'r12',topic:'reported',format:'mcq',prompt:'Which is the correct word order in a reported question?',choices:['He asked where did I work.','He asked where I worked.','He asked where worked I.','He asked where do I work.'],answer:'He asked where I worked.',hint:'Reported questions use the same word order as statements.',explanation:'Use subject + verb after the question word: where I worked, not where did I work.'},
+  {id:'r13',topic:'reported',format:'definition',prompt:'What is “backshift” in reported speech?',choices:['Changing a tense to a corresponding past form','Changing every sentence into a question','Removing all pronouns','Adding -ed to every verb'],answer:'Changing a tense to a corresponding past form',hint:'It often happens after a past reporting verb such as said.',explanation:'Backshift is the usual movement of a tense one step into the past, for example present simple → past simple.'},
+  {id:'r14',topic:'reported',format:'definition',prompt:'Which reporting structure is commonly used for a negative command?',choices:['told + object + not to + infinitive','said + object + don’t','asked + that + not','told + to not + object'],answer:'told + object + not to + infinitive',hint:'Example: “Don’t run” → The teacher told us ...',explanation:'Negative commands are commonly reported with told/asked + object + not to + infinitive.'},
+  {id:'r15',topic:'reported',format:'gap',prompt:'Complete: “This is my bag,” she said. She said that ___ was her bag.',answer:['that'],hint:'“This” often changes to ...',explanation:'This commonly changes to that in reported speech when the original situation is no longer present.'},
+
+  // MODAL VERBS
+  {id:'m1',topic:'modals',format:'gap',prompt:'You ___ wear a seat belt. It is the law.',answer:['must','have to'],hint:'Choose a modal expressing obligation.',explanation:'Must and have to can both express obligation. Have to often highlights an external rule.'},
+  {id:'m2',topic:'modals',format:'gap',prompt:'You ___ smoke here. It is prohibited.',answer:['must not','mustn’t'],hint:'Use the modal for prohibition.',explanation:'Must not / mustn’t expresses prohibition: it is not allowed.'},
+  {id:'m3',topic:'modals',format:'gap',prompt:'You ___ bring any food. There will be plenty there, so it is not necessary.',answer:['do not have to','don’t have to','need not','needn’t'],hint:'This means there is no obligation, not that something is forbidden.',explanation:'Don’t have to and needn’t express lack of necessity. They do not mean prohibition.'},
+  {id:'m4',topic:'modals',format:'gap',prompt:'The lights are on. They ___ be at home.',answer:['must'],hint:'Make a strong logical deduction from evidence.',explanation:'Must can express a strong positive deduction: the speaker is almost certain.'},
+  {id:'m5',topic:'modals',format:'gap',prompt:'That ___ be right. Two plus two is four, not five.',answer:['cannot','can’t'],hint:'Use the negative modal of deduction.',explanation:'Cannot / can’t expresses a strong belief that something is impossible or not true.'},
+  {id:'m6',topic:'modals',format:'gap',prompt:'___ I borrow your pen, please?',answer:['could','can','may'],hint:'Choose a modal used to make a polite request.',explanation:'Could, can and may can all be used to ask for permission; could and may are more polite/formal.'},
+  {id:'m7',topic:'modals',format:'gap',prompt:'You ___ see a dentist about that toothache.',answer:['should','ought to'],hint:'Give advice rather than an order.',explanation:'Should and ought to are commonly used to give advice or make recommendations.'},
+  {id:'m8',topic:'modals',format:'gap',prompt:'When I was six, I ___ ride a bike.',answer:['could'],hint:'Use the past form expressing general ability.',explanation:'Could expresses general ability in the past.'},
+  {id:'m9',topic:'modals',format:'gap',prompt:'Take an umbrella. It ___ rain later.',answer:['might','may','could'],hint:'Use a modal expressing possibility.',explanation:'Might, may and could can express possibility.'},
+  {id:'m10',topic:'modals',format:'gap',prompt:'You ___ have told me earlier. Now it is too late.',answer:['should'],hint:'Use should + have + past participle to criticise a past action or express regret.',explanation:'Should have + past participle expresses that a different action was advisable in the past.'},
+  {id:'m11',topic:'modals',format:'mcq',prompt:'Which sentence expresses lack of necessity?',choices:['You mustn’t wear a uniform.','You don’t have to wear a uniform.','You can’t wear a uniform.','You should wear a uniform.'],answer:'You don’t have to wear a uniform.',hint:'Lack of necessity means something is optional.',explanation:'Don’t have to means it is not necessary. Mustn’t means it is prohibited.'},
+  {id:'m12',topic:'modals',format:'mcq',prompt:'Choose the best modal: “You ___ see a doctor if the pain continues.”',choices:['should','mustn’t','can’t','might have'],answer:'should',hint:'The speaker is giving advice.',explanation:'Should is the usual modal for advice.'},
+  {id:'m13',topic:'modals',format:'definition',prompt:'What does “mustn’t” express?',choices:['Prohibition','Lack of necessity','Past ability','Possibility'],answer:'Prohibition',hint:'It means that an action is not allowed.',explanation:'Mustn’t means “it is not allowed”. Compare it with don’t have to, which means “it is not necessary”.'},
+  {id:'m14',topic:'modals',format:'definition',prompt:'Which modal is commonly used for a weak possibility?',choices:['might','must','have to','should'],answer:'might',hint:'It suggests something is possible, but the speaker is not certain.',explanation:'Might expresses possibility with a degree of uncertainty.'},
+  {id:'m15',topic:'modals',format:'definition',prompt:'What is the structure for a modal verb followed by a main verb?',choices:['modal + base form','modal + to + -ing form','modal + past participle in every case','modal + -s form'],answer:'modal + base form',hint:'For example: can swim, must study, should go.',explanation:'Most central modal verbs are followed by the bare infinitive (the base form without “to”).'},
+  {id:'m16',topic:'modals',format:'mcq',prompt:'Which sentence expresses a strong deduction about the past?',choices:['She must have missed the bus.','She should miss the bus.','She can miss the bus yesterday.','She must to miss the bus.'],answer:'She must have missed the bus.',hint:'Use must + have + past participle.',explanation:'Must have + past participle expresses a confident deduction about a past event.'},
+
+  // PASSIVE VOICE
+  {id:'p1',topic:'passive',format:'transform',prompt:'Change into the passive: “The chef cooks meals every day.”',answer:['meals are cooked every day (by the chef)','meals are cooked every day'],hint:'Present simple passive = am / is / are + past participle.',explanation:'The object becomes the subject. Present simple passive uses are + cooked.'},
+  {id:'p2',topic:'passive',format:'transform',prompt:'Change into the passive: “They built the bridge in 1990.”',answer:['the bridge was built in 1990 (by them)','the bridge was built in 1990'],hint:'The active sentence is past simple.',explanation:'Past simple passive = was / were + past participle. Build becomes built.'},
+  {id:'p3',topic:'passive',format:'transform',prompt:'Change into the passive: “Someone has stolen my bag.”',answer:['my bag has been stolen'],hint:'Present perfect passive = has / have + been + past participle.',explanation:'The object my bag becomes the subject. The present perfect passive is has been stolen.'},
+  {id:'p4',topic:'passive',format:'transform',prompt:'Change into the passive: “They will announce the results tomorrow.”',answer:['the results will be announced tomorrow'],hint:'After will, use be + past participle.',explanation:'Future simple passive = will be + past participle.'},
+  {id:'p5',topic:'passive',format:'transform',prompt:'Change into the passive: “People speak English worldwide.”',answer:['english is spoken worldwide'],hint:'English is singular; use is + past participle.',explanation:'Present simple passive: English is spoken. The agent (people) is unnecessary here.'},
+  {id:'p6',topic:'passive',format:'transform',prompt:'Change into the passive: “They are repairing the road.”',answer:['the road is being repaired'],hint:'Present continuous passive = am / is / are + being + past participle.',explanation:'The present continuous passive uses is being repaired.'},
+  {id:'p7',topic:'passive',format:'transform',prompt:'Change into the passive: “They had cleaned the room before we arrived.”',answer:['the room had been cleaned before we arrived'],hint:'Past perfect passive = had been + past participle.',explanation:'The past perfect passive is had been cleaned.'},
+  {id:'p8',topic:'passive',format:'transform',prompt:'Change into the passive: “You must finish the report.”',answer:['the report must be finished'],hint:'Keep the modal; add be + past participle after it.',explanation:'After a modal, the passive structure is modal + be + past participle.'},
+  {id:'p9',topic:'passive',format:'gap',prompt:'Complete the passive sentence: “The letter ___ (send) yesterday.”',answer:['was sent'],hint:'Past simple passive: was / were + past participle.',explanation:'The letter is singular, so use was + sent.'},
+  {id:'p10',topic:'passive',format:'gap',prompt:'Complete the passive sentence: “The windows ___ (clean) at the moment.”',answer:['are being cleaned'],hint:'At the moment signals the present continuous.',explanation:'Present continuous passive: are being cleaned.'},
+  {id:'p11',topic:'passive',format:'gap',prompt:'Complete the passive sentence: “The work ___ (complete) by Friday.”',answer:['will be completed'],hint:'Use the future passive form.',explanation:'Future simple passive: will be + past participle.'},
+  {id:'p12',topic:'passive',format:'mcq',prompt:'Choose the correct passive form: “The emails ___ every morning.”',choices:['are checked','is checked','checked','are checking'],answer:'are checked',hint:'Emails is plural, and the sentence describes a routine.',explanation:'Present simple passive uses am/is/are + past participle. Emails is plural, so use are checked.'},
+  {id:'p13',topic:'passive',format:'definition',prompt:'What is the main focus of a passive sentence?',choices:['The action or the person/thing affected by it','The person who performs the action in every case','The time of the action only','The speaker’s opinion'],answer:'The action or the person/thing affected by it',hint:'Compare “The storm damaged the roof” with “The roof was damaged”.',explanation:'The passive brings the receiver of the action or the action itself into focus.'},
+  {id:'p14',topic:'passive',format:'definition',prompt:'Which structure forms the present simple passive?',choices:['am / is / are + past participle','have / has + past participle','was / were + -ing form','will + base form'],answer:'am / is / are + past participle',hint:'Example: The room is cleaned every day.',explanation:'The present simple passive is formed with am/is/are + past participle.'},
+  {id:'p15',topic:'passive',format:'definition',prompt:'In “The novel was written by Orwell”, what does “by Orwell” identify?',choices:['The agent (the doer of the action)','The recipient of the action','The tense marker','The direct object'],answer:'The agent (the doer of the action)',hint:'It tells us who performed the action.',explanation:'The agent is the person or thing that performs the action; it is often introduced by “by”.'},
+  {id:'p16',topic:'passive',format:'mcq',prompt:'Which sentence is in the present perfect passive?',choices:['The room has been painted.','The room is painted every year.','The room was being painted.','The room will be painted.'],answer:'The room has been painted.',hint:'Look for has/have + been + past participle.',explanation:'Present perfect passive = has/have + been + past participle.'}
+];
+
+const TOPICS = {irregular:'Irregular verbs', reported:'Reported speech', modals:'Modal verbs', passive:'Passive voice'};
+const FORMATS = {verb:'Write verb forms', mcq:'Choose an answer', gap:'Fill in the gaps', definition:'Definition', transform:'Rewrite / transform'};
+const $ = (id) => document.getElementById(id);
+let session = [];
+let index = 0;
+let score = 0;
+let mistakes = [];
+let answered = false;
+let selectedChoice = null;
+let answeredCount = 0;
+let latestResult = null;
+let sessionTopicLabel = 'All topics';
+
+function normalise(value) {
+  return String(value ?? '').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[.!?]+$/g,'').replace(/\s+/g,' ');
+}
+function isAccepted(value, accepted) {
+  const v = normalise(value);
+  return (Array.isArray(accepted) ? accepted : [accepted]).some(item => normalise(item) === v);
+}
+function shuffle(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function getStats() {
+  try { return JSON.parse(localStorage.getItem('morphologyLabStats') || '{}'); } catch { return {}; }
+}
+function saveStats(correct, total) {
+  const stats = getStats();
+  stats.sessions = (stats.sessions || 0) + 1;
+  stats.answered = (stats.answered || 0) + total;
+  stats.correct = (stats.correct || 0) + correct;
+  const pct = total ? Math.round(correct / total * 100) : 0;
+  stats.best = Math.max(stats.best || 0, pct);
+  localStorage.setItem('morphologyLabStats', JSON.stringify(stats));
+  renderStats();
+}
+function renderStats() {
+  const s = getStats();
+  $('stat-done').textContent = s.sessions || 0;
+  $('stat-answered').textContent = s.answered || 0;
+  $('stat-accuracy').textContent = s.answered ? Math.round((s.correct || 0) / s.answered * 100) + '%' : '—';
+  $('best-badge').textContent = 'BEST ' + (s.best != null ? s.best + '%' : '—');
+}
+function startSession(forceTen = false) {
+  const topic = $('topic-select').value;
+  const format = $('format-select').value;
+  const count = forceTen ? 10 : $('count-select').value;
+  let pool = BANK.filter(q => (topic === 'all' || q.topic === topic) && (format === 'all' || q.format === format));
+  if (!pool.length) {
+    alert('There are no questions for that topic and exercise type combination yet. Choose “All types” or another topic.');
+    return;
+  }
+  session = shuffle(pool);
+  if (count !== 'all') session = session.slice(0, Math.min(Number(count), session.length));
+  index = 0; score = 0; mistakes = []; answered = false; answeredCount = 0; latestResult = null;
+  sessionTopicLabel = topic === 'all' ? 'All topics' : TOPICS[topic];
+  $('welcome-view').classList.add('hidden');
+  $('summary-view').classList.add('hidden');
+  $('question-view').classList.remove('hidden');
+  renderQuestion();
+}
+function renderQuestion() {
+  const q = session[index];
+  answered = false; selectedChoice = null; latestResult = null;
+  $('feedback').className = 'feedback';
+  $('feedback').innerHTML = '';
+  $('next-btn').classList.add('hidden');
+  $('check-btn').classList.remove('hidden');
+  $('check-btn').disabled = false;
+  $('hint-btn').disabled = false;
+  $('topic-pill').textContent = TOPICS[q.topic].toUpperCase();
+  $('format-pill').textContent = FORMATS[q.format].toUpperCase();
+  $('counter').textContent = `Question ${index + 1} of ${session.length}`;
+  $('progress-fill').style.width = (index / session.length * 100) + '%';
+  $('question-title').textContent = q.format === 'verb' ? `Give the 2nd and 3rd forms of “${q.verb}”.` : q.prompt;
+  $('question-note').textContent = q.format === 'verb' ? 'Type both forms. For “be”, give both past-simple forms.' : (q.format === 'transform' ? 'Write the complete sentence. Keep the original meaning.' : q.format === 'definition' ? 'Choose the definition that best matches the grammar term.' : 'Enter or select the best answer.');
+  const area = $('answer-area');
+  area.innerHTML = '';
+  if (q.format === 'verb') {
+    area.innerHTML = `<div class="verb-grid"><div><label class="answer-label" for="past-input">2ND FORM · PAST SIMPLE</label><input id="past-input" type="text" autocomplete="off" placeholder="Past simple"></div><div><label class="answer-label" for="participle-input">3RD FORM · PAST PARTICIPLE</label><input id="participle-input" type="text" autocomplete="off" placeholder="Past participle"></div></div><div class="format-hint">Separate alternatives with “ / ” only if the verb has more than one accepted form.</div>`;
+  } else if (q.format === 'mcq' || q.format === 'definition') {
+    const choices = shuffle(q.choices);
+    area.innerHTML = `<div class="choices">${choices.map((choice, i) => `<button type="button" class="choice" data-choice="${escapeHtml(choice)}"><span class="choice-letter">${String.fromCharCode(65+i)}</span><span>${escapeHtml(choice)}</span></button>`).join('')}</div>`;
+    area.querySelectorAll('.choice').forEach(button => button.addEventListener('click', () => {
+      if (answered) return;
+      selectedChoice = button.dataset.choice;
+      area.querySelectorAll('.choice').forEach(b => b.classList.toggle('selected', b === button));
+    }));
+  } else {
+    const placeholder = q.format === 'gap' ? 'Type the missing word or phrase…' : 'Write the complete sentence…';
+    area.innerHTML = `<div class="answer-input"><textarea id="written-input" rows="2" placeholder="${placeholder}" autocomplete="off"></textarea><div class="format-hint">Capitalisation and final punctuation are not important.</div></div>`;
+  }
+  $('check-btn').focus({preventScroll:true});
+}
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function revealHint() {
+  const q = session[index];
+  const fb = $('feedback');
+  fb.className = 'feedback show';
+  fb.innerHTML = `<strong>Hint</strong><div>${escapeHtml(q.hint || 'Think about the grammar rule used in this sentence.')}</div>`;
+}
+function getUserAnswer(q) {
+  if (q.format === 'verb') return {past: $('past-input').value, participle: $('participle-input').value};
+  if (q.format === 'mcq' || q.format === 'definition') return selectedChoice;
+  return $('written-input').value;
+}
+function getCorrectDisplay(q) {
+  if (q.format === 'verb') return `${q.verb} – ${q.past.join(' / ')} – ${q.participle.join(' / ')}`;
+  return Array.isArray(q.answer) ? q.answer[0].replace(/\(that\)/g,'that') : q.answer;
+}
+function checkAnswer() {
+  if (answered) return;
+  const q = session[index];
+  const user = getUserAnswer(q);
+  let correct = false;
+  let detail = '';
+  if (q.format === 'verb') {
+    const pastOK = isAccepted(user.past, q.past);
+    const partOK = isAccepted(user.participle, q.participle);
+    correct = pastOK && partOK;
+    detail = `<div>Past simple: <b>${pastOK ? '✓ correct' : '✗ ' + escapeHtml(q.past.join(' / '))}</b></div><div>Past participle: <b>${partOK ? '✓ correct' : '✗ ' + escapeHtml(q.participle.join(' / '))}</b></div>`;
+  } else if (q.format === 'mcq' || q.format === 'definition') {
+    correct = user !== null && normalise(user) === normalise(q.answer);
+  } else {
+    correct = isAccepted(user, q.answer);
+  }
+  answered = true; answeredCount++;
+  if (correct) score++;
+  else mistakes.push({question:q, user, correctAnswer:getCorrectDisplay(q)});
+  latestResult = {correct, user};
+  const fb = $('feedback');
+  fb.className = `feedback show ${correct ? 'correct' : 'incorrect'}`;
+  const heading = correct ? '✓ Correct — nice work!' : '✕ Not quite. Review the correct answer:';
+  const expected = correct ? '' : `<div><b>Correct answer:</b> ${escapeHtml(getCorrectDisplay(q))}</div>`;
+  const answerDetail = q.format === 'verb' ? detail : '';
+  fb.innerHTML = `<strong>${heading}</strong>${answerDetail}${expected}<div class="explanation">${escapeHtml(q.explanation || '')}</div>`;
+  $('check-btn').classList.add('hidden');
+  $('next-btn').classList.remove('hidden');
+  $('hint-btn').disabled = true;
+  $('answer-area').querySelectorAll('input, textarea, button.choice').forEach(el => el.disabled = true);
+  $('next-btn').focus({preventScroll:true});
+}
+function skipQuestion() {
+  if (!answered) {
+    const q = session[index];
+    mistakes.push({question:q, user:'Skipped', correctAnswer:getCorrectDisplay(q)});
+  }
+  goNext();
+}
+function goNext() {
+  if (index < session.length - 1) { index++; renderQuestion(); }
+  else finishSession();
+}
+function finishSession() {
+  $('question-view').classList.add('hidden');
+  $('summary-view').classList.remove('hidden');
+  $('progress-fill').style.width = '100%';
+  saveStats(score, answeredCount);
+  const pct = answeredCount ? Math.round(score / answeredCount * 100) : 0;
+  const skipped = session.length - answeredCount;
+  const title = pct >= 85 ? 'Excellent work!' : pct >= 65 ? 'Good progress!' : 'Keep practising!';
+  const message = `You got ${score} out of ${answeredCount} answered questions correct.${skipped ? ` You skipped ${skipped}.` : ''} ${mistakes.length ? 'Review the questions below and try again.' : 'You got every question right in this session.'}`;
+  const review = mistakes.length ? `<div class="review-list"><h3 style="font-size:14px;margin:0 0 11px">Questions to review (${mistakes.length})</h3>${mistakes.map(item => `<div class="review-item"><strong>${escapeHtml(item.question.format === 'verb' ? `Give the 2nd and 3rd forms of “${item.question.verb}”.` : item.question.prompt)}</strong><span>Your answer: ${escapeHtml(item.user && typeof item.user === 'object' ? `${item.user.past || '—'} / ${item.user.participle || '—'}` : (item.user || '—'))}</span><div class="answer">Answer: ${escapeHtml(item.correctAnswer)}</div></div>`).join('')}</div>` : '';
+  $('summary-view').innerHTML = `<div class="score-circle" style="--score-angle:${pct * 3.6}deg"><strong>${pct}%</strong></div><h2>${title}</h2><p class="summary-copy">${escapeHtml(message)}</p><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap"><button class="primary" id="retry-btn">Practise again →</button>${mistakes.length ? '<button class="secondary" id="mistakes-btn">Retry mistakes</button>' : ''}<button class="quiet" id="back-btn">Change settings</button></div>${review}`;
+  $('retry-btn').addEventListener('click', () => startSession());
+  if (mistakes.length) $('mistakes-btn').addEventListener('click', () => startMistakes());
+  $('back-btn').addEventListener('click', () => {
+    $('summary-view').classList.add('hidden'); $('welcome-view').classList.remove('hidden');
+  });
+}
+function startMistakes() {
+  const unique = [...new Map(mistakes.map(m => [m.question.id, m.question])).values()];
+  session = shuffle(unique); index = 0; score = 0; mistakes = []; answered = false; answeredCount = 0;
+  $('summary-view').classList.add('hidden'); $('question-view').classList.remove('hidden');
+  renderQuestion();
+}
+
+$('start-btn').addEventListener('click', () => startSession());
+$('shuffle-btn').addEventListener('click', () => startSession());
+$('welcome-start').addEventListener('click', () => { $('count-select').value = '10'; $('topic-select').value = 'all'; $('format-select').value = 'all'; startSession(true); });
+$('check-btn').addEventListener('click', checkAnswer);
+$('next-btn').addEventListener('click', goNext);
+$('skip-btn').addEventListener('click', skipQuestion);
+$('hint-btn').addEventListener('click', revealHint);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !$('question-view').classList.contains('hidden')) {
+    if (!answered && event.target.tagName !== 'TEXTAREA') { event.preventDefault(); checkAnswer(); }
+    else if (answered && event.target.tagName !== 'TEXTAREA') { event.preventDefault(); goNext(); }
+  }
+});
+renderStats();
+</script>
+</body>
+</html>
