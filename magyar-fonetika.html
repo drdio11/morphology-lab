@@ -588,7 +588,7 @@ function startTest(){
 function startSession(forceTen=false){
  if($('format-select').value==='exam'){startExamSimulation();return;}
  if($('format-select').value==='test'){startTest();return;}
- examMode=false;$('question-view').dataset.exam='false';
+ testMode=false;examMode=false;$('question-view').dataset.exam='false';
  const topic=$('topic-select').value,format=$('format-select').value,count=forceTen?'10':$('count-select').value;
  const isTheory=q=>q.theory===true||q.format==='definition';
  let pool=BANK.filter(q=>q.format!=='examGroup'&&(topic==='all'||q.topic===topic)&&(format==='all'||(format==='practical'&&!isTheory(q))||(format==='theory'&&isTheory(q))||q.format===format));
@@ -713,7 +713,7 @@ function finishTest(){
  $('retry-btn').addEventListener('click',startTest);$('back-btn').addEventListener('click',()=>{$('summary-view').classList.add('hidden');$('welcome-view').classList.remove('hidden');});
 }
 
-function startMistakes(){examMode=false;session=shuffle([...new Map(mistakes.map(m=>[m.q.id,m.q])).values()]);index=0;score=0;mistakes=[];answered=false;answeredCount=0;$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();}
+function startMistakes(){testMode=false;examMode=false;session=shuffle([...new Map(mistakes.map(m=>[m.q.id,m.q])).values()]);index=0;score=0;mistakes=[];answered=false;answeredCount=0;$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();}
 function showTab(which){
  const mat=which==='materials';$('materials-view').classList.toggle('hidden',!mat);$('practice-view').classList.toggle('hidden',mat);$('materials-tab').classList.toggle('active',mat);$('practice-tab').classList.toggle('active',!mat);
  window.scrollTo({top:0,behavior:'smooth'});
