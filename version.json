@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.14",
-  "title": "Új szavak a szabályos tőváltakozás feladataiban",
-  "message": "A tőváltakozási feladatbank új szavakkal bővült, így a gyakorlás és a teszt során változatosabb példák jelenhetnek meg."
+  "version": "2026.12.17.15",
+  "title": "Új tananyagkereső és feladatgenerátor",
+  "message": "Elérhető az új Kereső fül: kulcsszavak alapján megkeresi a kapcsolódó tananyagrészeket, magyarázatot mutat, és kiegészítős gyakorlófeladatot készít."
 }
