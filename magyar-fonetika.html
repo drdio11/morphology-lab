@@ -385,7 +385,8 @@ const FLEX_CONCEPTS = {
  m10:[['ket maganhangzo','kettos maganhangzo'],['egy szotag','egyetlen szotag'],['kapcsolat','kapcsolodik','egyutt']]
 };
 for (const q of BANK) if (FLEX_CONCEPTS[q.id]) q.concepts=FLEX_CONCEPTS[q.id];
-let session=[],index=0,score=0,mistakes=[],answered=false,selectedChoice=null,answeredCount=0;\nlet examMode=false,examEarned=0,examPossible=0,examAnswered=0,examMistakes=[];
+let session=[],index=0,score=0,mistakes=[],answered=false,selectedChoice=null,answeredCount=0;
+let examMode=false,examEarned=0,examPossible=0,examAnswered=0,examMistakes=[];
 function normalise(v){return String(v??'').toLowerCase().trim().replace(/[.!?;:,]+$/g,'').replace(/\s+/g,' ');}
 function accepted(v,ans){const x=normalise(v);return (Array.isArray(ans)?ans:[ans]).some(a=>normalise(a)===x);}
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -482,7 +483,10 @@ function examTextMatch(value,acceptedValues){
  const v=clean(value);
  return !!v&&acceptedValues.some(a=>clean(a)===v);
 }
-\nfunction startSession(forceTen=false){\n if($('format-select').value==='exam'){startExamSimulation();return;}\n examMode=false;$('question-view').dataset.exam='false';
+
+function startSession(forceTen=false){
+ if($('format-select').value==='exam'){startExamSimulation();return;}
+ examMode=false;$('question-view').dataset.exam='false';
  const topic=$('topic-select').value,format=$('format-select').value,count=forceTen?'10':$('count-select').value;
  const isTheory=q=>q.theory===true||q.format==='definition';
  let pool=BANK.filter(q=>(topic==='all'||q.topic===topic)&&(
@@ -593,7 +597,8 @@ function finishExamSimulation(){
  $('summary-view').innerHTML='<div class="score" style="--angle:'+pct*3.6+'deg"><strong>'+pct+'%</strong></div><h2>Vizsgaszimuláció – eredmény</h2><p>'+examEarned+' / '+examPossible+' pont · '+examAnswered+' részfeladat</p><div class="result-stats"><div class="result-stat"><strong>'+examEarned+' / '+examPossible+'</strong><span>Ez a vizsgaszimuláció</span></div><div class="result-stat"><strong>'+pct+'%</strong><span>Elért százalék</span></div><div class="result-stat"><strong>'+examMistakes.length+'</strong><span>Javítandó részfeladat</span></div></div><div class="summary-section"><h3>Összesített statisztika – minden korábbi gyakorlás</h3><div class="result-stats"><div class="result-stat"><strong>'+(global.sessions||0)+'</strong><span>Gyakorlások</span></div><div class="result-stat"><strong>'+(global.answered||0)+'</strong><span>Megválaszolt kérdések</span></div><div class="result-stat"><strong>'+(global.answered?totalPct+'%':'—')+'</strong><span>Összesített pontosság</span></div></div></div><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap"><button class="primary" id="retry-btn">Új vizsgaszimuláció →</button><button class="quiet" id="back-btn">Vissza a beállításokhoz</button></div>'+review;
  $('retry-btn').addEventListener('click',startExamSimulation);$('back-btn').addEventListener('click',()=>{$('summary-view').classList.add('hidden');$('welcome-view').classList.remove('hidden');});
 }
-\nfunction startMistakes(){examMode=false;session=shuffle([...new Map(mistakes.map(m=>[m.q.id,m.q])).values()]);index=0;score=0;mistakes=[];answered=false;answeredCount=0;$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();}
+
+function startMistakes(){examMode=false;session=shuffle([...new Map(mistakes.map(m=>[m.q.id,m.q])).values()]);index=0;score=0;mistakes=[];answered=false;answeredCount=0;$('summary-view').classList.add('hidden');$('question-view').classList.remove('hidden');renderQuestion();}
 function showTab(which){
  const mat=which==='materials';$('materials-view').classList.toggle('hidden',!mat);$('practice-view').classList.toggle('hidden',mat);$('materials-tab').classList.toggle('active',mat);$('practice-tab').classList.toggle('active',!mat);
  window.scrollTo({top:0,behavior:'smooth'});
