@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.17.17",
-  "title": "Részletesebb tananyag a részleges hasonulásról",
-  "message": "A mássalhangzótörvények résznél részletes magyarázat található a részleges hasonulásról, annak típusairól és példáiról."
+  "version": "2026.12.17.18",
+  "title": "Pontosabb kulcsszavas keresés",
+  "message": "A kereső mostantól csak azokat a tananyagrészeket gyűjti össze, amelyekben az összes megadott kulcsszó szerepel; a véletlen részleges egyezések nem jelennek meg."
 }
