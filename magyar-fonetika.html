@@ -786,14 +786,19 @@ function searchStudyMaterial(query){
    if(!['P','LI'].includes(el.tagName))return;
    const text=el.textContent.trim();if(!text)return;
    const normalized=normalizeSearch(text);
-   const score=terms.reduce((n,term)=>n+(normalized.includes(term)?(term.length>4?3:1):0),0);
+   const headingNormalized=normalizeSearch(heading);
+   // Minden keresett kulcsszónak meg kell jelennie, teljes szókezdetként;
+   // így a közös, véletlen betűrészlet nem hoz be idegen találatokat.
+   const matchesTerm=term=>new RegExp('(^|[^a-z0-9])'+term+'[a-z0-9]*','i').test(normalized+' '+headingNormalized);
+   const matchedTerms=terms.filter(matchesTerm).length;
+   const score=matchedTerms===terms.length?terms.length*10+terms.join('').length:0;
    if(score)entries.push({heading,text,score});
   });
  });
  entries.sort((a,b)=>b.score-a.score);
  const relevant=[...new Map(entries.map(item=>[normalizeSearch(item.text),item])).values()];
  if(!relevant.length){$('study-search-results').innerHTML='<div class="search-empty">Nem találtam egyezést a tananyagban. Próbálj rövidebb vagy másik kulcsszót.</div>';return;}
- const noteItems=relevant.slice(0,14);
+ const noteItems=relevant;
  const note=noteItems.map(item=>item.text);
  const makeTarget=(text)=>{
   const exact=String(query).trim();
